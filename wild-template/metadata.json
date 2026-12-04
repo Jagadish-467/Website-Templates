@@ -1,0 +1,6 @@
+{
+  "name": "Wild — Travel Hero",
+  "description": "Travel hero experience for fictional rental brand Wild featuring animated stadium pill reveal and seamless scenic island video.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

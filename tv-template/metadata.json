@@ -1,0 +1,6 @@
+{
+  "name": "offline — Power Button Footer",
+  "description": "Everything you need to know before you finally log off. A cinematic interactive website footer with vintage computing aesthetics, CRT collapse, and power-off transitions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

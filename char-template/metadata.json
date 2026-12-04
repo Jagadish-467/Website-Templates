@@ -1,0 +1,6 @@
+{
+  "name": "TOONHUB - 3D Character Figurine Hero Carousel",
+  "description": "An interactive full-viewport 3D character figurine hero carousel with dynamic color shifting, smooth transitions, and tactile controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

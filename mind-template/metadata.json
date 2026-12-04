@@ -1,0 +1,6 @@
+{
+  "name": "Mindloop - The Platform for Meaningful Content",
+  "description": "Mindloop is a dark monochrome newsletter and content platform where curiosity meets clarity — connecting readers and writers in a distraction-free space.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

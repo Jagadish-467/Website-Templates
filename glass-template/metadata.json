@@ -1,0 +1,6 @@
+{
+  "name": "Facet — Designed in Glass",
+  "description": "WebGL hero for Facet, a real-time material studio, featuring smoked-glass shards, dynamic cut drift, physical optics, interactive tilt, and shatter transitions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

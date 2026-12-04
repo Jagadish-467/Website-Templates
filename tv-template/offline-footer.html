@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>offline — Everything you need to know before you finally log off</title>
+  <meta name="description" content="Everything you need to know before you finally log off. A cinematic interactive website footer." />
+  <meta property="og:title" content="offline — Everything you need to know before you finally log off" />
+  <meta property="og:description" content="Everything you need to know before you finally log off. A cinematic interactive website footer." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preload" href="https://fonts.gstatic.com/s/instrumentserif/v5/jizBRFtNs2ka5fXjeivQ4LroWlx-6zUTjnTLgNs.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+  <link rel="preload" href="https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+
+  <style>
+    @font-face {
+      font-family: 'Instrument Serif';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('https://fonts.gstatic.com/s/instrumentserif/v5/jizBRFtNs2ka5fXjeivQ4LroWlx-6zUTjnTLgNs.woff2') format('woff2');
+    }
+
+    @font-face {
+      font-family: 'Inter';
+      font-style: normal;
+      font-weight: 400 500;
+      font-display: swap;
+      src: url('https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2') format('woff2');
+    }
+
+    :root {
+      --u: calc(100vw / 1902);
+      --lit: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #080d16;
+      color: #ffffff;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .offline-footer-root {
+      position: relative;
+      width: 100vw;
+      min-height: 100svh;
+      height: 100svh;
+      overflow: hidden;
+      background-color: #080d16;
+      user-select: none;
+    }
+
+    .scene-media {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center bottom;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .phone-sky-canvas {
+      display: none;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      filter: blur(18px);
+      transform: scale(1.12);
+      transform-origin: center top;
+    }
+
+    .scene-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .top-tint {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 38%;
+      background: linear-gradient(180deg, rgba(4, 9, 18, 0.68) 0%, rgba(4, 9, 18, 0.42) 22%, rgba(4, 9, 18, 0.15) 32%, rgba(4, 9, 18, 0) 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .footer-grid {
+      position: absolute;
+      top: calc(78 * var(--u));
+      left: calc(105 * var(--u));
+      right: calc(105 * var(--u));
+      display: grid;
+      grid-template-columns: calc(528 * var(--u)) calc(404 * var(--u)) calc(404 * var(--u)) 1fr;
+      align-items: start;
+      color: #ffffff;
+      z-index: 4;
+    }
+
+    .rise-elem {
+      opacity: 0;
+      transform: translateY(calc(10 * var(--u)));
+      transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, opacity;
+    }
+
+    .entered .rise-elem:nth-child(1) {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 0ms;
+    }
+
+    .entered .rise-elem:nth-child(2) {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 60ms;
+    }
+
+    .entered .rise-elem:nth-child(3) {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 120ms;
+    }
+
+    .entered .rise-elem:nth-child(4) {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 180ms;
+    }
+
+    .brand-column {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .wordmark-button {
+      background: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: baseline;
+      color: #ffffff;
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: calc(58 * var(--u));
+      line-height: 1;
+      font-weight: 400;
+      text-align: left;
+      outline: none;
+      width: fit-content;
+    }
+
+    .wordmark-button:focus-visible {
+      outline: 2px solid rgba(255, 255, 255, 0.7);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    .power-o-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: calc(48 * var(--u));
+      height: calc(58 * var(--u));
+      margin-right: calc(2 * var(--u));
+      vertical-align: -0.1em;
+      transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), filter 0.25s ease;
+    }
+
+    .power-o-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .wordmark-button:hover .power-o-wrap {
+      filter: drop-shadow(0 0 calc(10 * var(--u)) rgba(255, 255, 255, 0.85));
+    }
+
+    .wordmark-button:active .power-o-wrap {
+      transform: scale(0.94);
+    }
+
+    .brand-tagline {
+      margin-top: calc(26 * var(--u));
+      font-family: 'Inter', sans-serif;
+      font-size: calc(19.5 * var(--u));
+      line-height: 1.5;
+      max-width: calc(300 * var(--u));
+      color: #ffffff;
+      font-weight: 400;
+    }
+
+    .brand-copyright {
+      margin-top: calc(34 * var(--u));
+      font-family: 'Inter', sans-serif;
+      font-size: calc(17 * var(--u));
+      line-height: 1.4;
+      color: rgba(255, 255, 255, 0.75);
+      font-weight: 400;
+    }
+
+    .link-column {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .link-heading {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: calc(35 * var(--u));
+      font-weight: 400;
+      line-height: 1.1;
+      margin: 0 0 calc(40 * var(--u)) 0;
+      color: #ffffff;
+    }
+
+    .link-list {
+      display: flex;
+      flex-direction: column;
+      gap: calc(19 * var(--u));
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .nav-link {
+      position: relative;
+      display: inline-block;
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      font-size: calc(19.5 * var(--u));
+      font-weight: 400;
+      line-height: 1.35;
+      width: fit-content;
+      transition: opacity 0.2s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: calc(-2 * var(--u));
+      width: 100%;
+      height: calc(1.6 * var(--u));
+      min-height: 1.5px;
+      background-color: #ffffff;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.32s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .nav-link:hover::after,
+    .nav-link:focus-visible::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .scene-video,
+      .scene-canvas,
+      .phone-sky-canvas {
+        display: none !important;
+      }
+      .scene-poster {
+        display: block !important;
+      }
+      .rise-elem {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      .nav-link::after {
+        transition: none !important;
+      }
+      .power-o-wrap {
+        transition: none !important;
+      }
+    }
+
+    @media (max-width: 760px) {
+      :root {
+        --u: 1px;
+      }
+
+      .offline-footer-root {
+        height: auto;
+        min-height: 100svh;
+        overflow-x: hidden;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding-bottom: calc(100vw * 0.95 * 0.8);
+      }
+
+      .phone-sky-canvas {
+        display: block;
+      }
+
+      .scene-media {
+        position: absolute;
+        inset: auto auto 0 50%;
+        transform: translateX(-50%);
+        width: 170%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        object-position: center bottom;
+        mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.6) 12%, #000000 25%);
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.6) 12%, #000000 25%);
+        z-index: 2;
+      }
+
+      .top-tint {
+        display: none;
+      }
+
+      .footer-grid {
+        position: relative;
+        top: auto;
+        left: auto;
+        right: auto;
+        padding: 44px 24px 32px 24px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        row-gap: 36px;
+        column-gap: 24px;
+        z-index: 5;
+      }
+
+      .brand-column {
+        grid-column: 1 / -1;
+      }
+
+      .wordmark-button {
+        font-size: 44px;
+      }
+
+      .power-o-wrap {
+        width: 36px;
+        height: 44px;
+        margin-right: 2px;
+      }
+
+      .brand-tagline {
+        font-size: 16px;
+        max-width: 100%;
+        margin-top: 14px;
+      }
+
+      .brand-copyright {
+        font-size: 13px;
+        margin-top: 18px;
+      }
+
+      .link-heading {
+        font-size: 26px;
+        margin-bottom: 18px;
+      }
+
+      .link-list {
+        gap: 13px;
+      }
+
+      .nav-link {
+        font-size: 15px;
+      }
+
+      .nav-link::after {
+        height: 1.5px;
+        bottom: -2px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <footer id="offline-footer" class="offline-footer-root" aria-label="offline product footer">
+    <!-- Background Video Scene -->
+    <video
+      id="scene-video"
+      class="scene-media scene-video"
+      playsinline
+      muted
+      poster="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/af6deff1-d678-4dc6-ae24-2880b16cdb20.jpg"
+      preload="auto"
+    >
+      <source media="(max-width: 900px)" src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/15017aa7-135b-471f-a8a1-42a208bc61b2.mp4" type="video/mp4" />
+      <source src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/abdab52e-bb1b-477d-ae7c-26c5f8915433.mp4" type="video/mp4" />
+    </video>
+
+    <!-- Poster fallback -->
+    <img
+      src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/af6deff1-d678-4dc6-ae24-2880b16cdb20.jpg"
+      alt="Vintage computer on grass"
+      class="scene-media scene-poster"
+      style="display: none;"
+    />
+
+    <!-- Phone Sky Canvas -->
+    <canvas id="phone-sky-canvas" class="phone-sky-canvas" aria-hidden="true"></canvas>
+
+    <!-- Foreground Animation Canvas -->
+    <canvas id="scene-canvas" class="scene-canvas" aria-hidden="true"></canvas>
+
+    <!-- Top Tint (top 38%) -->
+    <div class="top-tint" aria-hidden="true"></div>
+
+    <!-- Content Grid -->
+    <div class="footer-grid">
+      <!-- Brand Column -->
+      <div class="brand-column rise-elem">
+        <button
+          type="button"
+          id="power-button"
+          class="wordmark-button"
+          aria-pressed="false"
+          aria-label="Toggle offline power: currently online"
+        >
+          <span id="power-o-wrap" class="power-o-wrap" aria-hidden="true">
+            <svg class="power-o-svg" viewBox="0 0 50 62" focusable="false">
+              <defs>
+                <filter id="halo-glow" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur in="SourceGraphic" stdDeviation="3.6" result="blur" />
+                </filter>
+              </defs>
+              <g class="halo-glow-layer" style="opacity: var(--lit, 0);">
+                <circle cx="25" cy="35" r="21" fill="none" stroke="#ffffff" stroke-width="6" filter="url(#halo-glow)" />
+                <path d="M14.2 22.6 A19 19 0 1 0 35.8 22.6" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" filter="url(#halo-glow)" />
+                <path d="M25 6.5 V33" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" filter="url(#halo-glow)" />
+              </g>
+              <path d="M14.2 22.6 A19 19 0 1 0 35.8 22.6" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" />
+              <path d="M25 6.5 V33" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="wordmark-letters">ffline</span>
+        </button>
+
+        <p class="brand-tagline">
+          Everything you need to know before you finally log off
+        </p>
+
+        <p class="brand-copyright">
+          © 2026 OFFLINE, Inc. All rights reserved.
+        </p>
+      </div>
+
+      <!-- Platform Links -->
+      <div class="link-column rise-elem">
+        <h2 class="link-heading">Platform</h2>
+        <ul class="link-list">
+          <li><a href="#manifesto" class="nav-link">Manifesto</a></li>
+          <li><a href="#how-it-works" class="nav-link">How it works</a></li>
+          <li><a href="#pricing" class="nav-link">Pricing</a></li>
+          <li><a href="#faq" class="nav-link">FAQ</a></li>
+        </ul>
+      </div>
+
+      <!-- About Links -->
+      <div class="link-column rise-elem">
+        <h2 class="link-heading">About</h2>
+        <ul class="link-list">
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#careers" class="nav-link">Careers</a></li>
+          <li><a href="#privacy" class="nav-link">Privacy Policy</a></li>
+          <li><a href="#cookies" class="nav-link">Cookie Policy</a></li>
+        </ul>
+      </div>
+
+      <!-- Social Media Links -->
+      <div class="link-column rise-elem">
+        <h2 class="link-heading">Social Media</h2>
+        <ul class="link-list">
+          <li><a href="https://linkedin.com" target="_blank" rel="noreferrer" class="nav-link">LinkedIn</a></li>
+          <li><a href="https://instagram.com" target="_blank" rel="noreferrer" class="nav-link">Instagram</a></li>
+          <li><a href="https://tiktok.com" target="_blank" rel="noreferrer" class="nav-link">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const footer = document.getElementById('offline-footer');
+      const video = document.getElementById('scene-video');
+      const canvas = document.getElementById('scene-canvas');
+      const phoneSkyCanvas = document.getElementById('phone-sky-canvas');
+      const powerButton = document.getElementById('power-button');
+      const powerOWrap = document.getElementById('power-o-wrap');
+
+      const CLIP_W = 1920;
+      const CLIP_H = 1080;
+      const SCREEN_X1 = 806;
+      const SCREEN_Y1 = 505;
+      const SCREEN_X2 = 1077;
+      const SCREEN_Y2 = 724;
+      const COLLAPSE_POINT = { x: 945, y: 594 };
+
+      const STAR_GLINTS = [
+        { vx: 180, vy: 110, size: 2.8, phase: 0.2, speed: 1.4 },
+        { vx: 380, vy: 160, size: 3.4, phase: 1.7, speed: 1.1 },
+        { vx: 590, vy: 95, size: 2.4, phase: 2.9, speed: 1.6 },
+        { vx: 810, vy: 140, size: 3.6, phase: 0.8, speed: 0.9 },
+        { vx: 1120, vy: 105, size: 3.2, phase: 2.1, speed: 1.3 },
+        { vx: 1340, vy: 155, size: 2.6, phase: 3.4, speed: 1.5 },
+        { vx: 1510, vy: 85, size: 3.8, phase: 1.2, speed: 1.0 },
+        { vx: 1720, vy: 130, size: 2.5, phase: 2.8, speed: 1.7 },
+        { vx: 940, vy: 80, size: 3.0, phase: 0.5, speed: 1.2 },
+        { vx: 260, vy: 230, size: 2.7, phase: 1.9, speed: 1.4 },
+        { vx: 120, vy: 190, size: 2.9, phase: 0.7, speed: 1.3 },
+        { vx: 470, vy: 210, size: 3.1, phase: 2.4, speed: 1.1 },
+        { vx: 680, vy: 170, size: 2.3, phase: 3.1, speed: 1.8 },
+        { vx: 890, vy: 220, size: 3.5, phase: 1.5, speed: 0.9 },
+        { vx: 1040, vy: 185, size: 2.7, phase: 2.6, speed: 1.4 },
+        { vx: 1240, vy: 225, size: 3.3, phase: 0.3, speed: 1.2 },
+        { vx: 1430, vy: 180, size: 2.5, phase: 1.8, speed: 1.6 },
+        { vx: 1620, vy: 215, size: 3.7, phase: 2.2, speed: 1.0 },
+        { vx: 1810, vy: 190, size: 2.6, phase: 0.9, speed: 1.5 },
+        { vx: 70, vy: 80, size: 2.4, phase: 3.3, speed: 1.7 },
+        { vx: 1670, vy: 70, size: 3.0, phase: 1.1, speed: 1.3 },
+        { vx: 750, vy: 65, size: 2.8, phase: 2.5, speed: 1.2 },
+      ];
+
+      function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      let state = 'ONLINE_ARRIVAL';
+      let flightStarted = false;
+      let flightStartTime = 0;
+      const flightDuration = 780;
+      let landingActive = false;
+      let landingStartTime = 0;
+      const landingDuration = 900;
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function onArrival() {
+        footer.classList.add('entered');
+        if (!prefersReducedMotion) {
+          video.currentTime = 0.6;
+          video.play().catch(function () {});
+        } else {
+          state = 'ONLINE_IDLE';
+        }
+      }
+
+      if (prefersReducedMotion) {
+        onArrival();
+      } else {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              onArrival();
+              observer.disconnect();
+            }
+          });
+        }, { threshold: 0.35 });
+
+        observer.observe(footer);
+        const rect = footer.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+          onArrival();
+        }
+      }
+
+      video.addEventListener('timeupdate', function () {
+        const t = video.currentTime;
+        if ((state === 'ONLINE_ARRIVAL' || state === 'SWITCHING_ON') && t >= 2.3) {
+          video.pause();
+          state = 'ONLINE_IDLE';
+          powerButton.setAttribute('aria-pressed', 'false');
+          powerButton.setAttribute('aria-label', 'Toggle offline power: currently online');
+        }
+
+        if (state === 'SWITCHING_OFF') {
+          if (t >= 4.72 && !flightStarted) {
+            flightStarted = true;
+            flightStartTime = performance.now();
+          }
+          if (t >= 4.98 || video.ended) {
+            video.pause();
+            video.currentTime = 5.0;
+            state = 'OFFLINE_IDLE';
+            powerButton.setAttribute('aria-pressed', 'true');
+            powerButton.setAttribute('aria-label', 'Toggle offline power: currently offline');
+          }
+        }
+      });
+
+      powerButton.addEventListener('click', function () {
+        if (state === 'SWITCHING_OFF' || (flightStarted && !landingActive)) {
+          return;
+        }
+
+        if (state === 'ONLINE_IDLE') {
+          state = 'SWITCHING_OFF';
+          flightStarted = false;
+          landingActive = false;
+          video.play().catch(function () {});
+        } else if (state === 'OFFLINE_IDLE') {
+          state = 'SWITCHING_ON';
+          flightStarted = false;
+          landingActive = false;
+          footer.style.setProperty('--lit', '0');
+          video.currentTime = 0.6;
+          video.play().catch(function () {});
+        }
+      });
+
+      function render(now) {
+        if (!canvas || prefersReducedMotion) {
+          requestAnimationFrame(render);
+          return;
+        }
+
+        const rect = footer.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        const w = rect.width;
+        const h = rect.height;
+
+        if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+        }
+
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          requestAnimationFrame(render);
+          return;
+        }
+
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, w, h);
+
+        const scale = Math.max(w / CLIP_W, h / CLIP_H);
+        const rw = CLIP_W * scale;
+        const rh = CLIP_H * scale;
+        const ox = (w - rw) / 2;
+        const oy = h - rh;
+
+        const clipTime = video.currentTime || 2.3;
+
+        // Scanline in ONLINE_IDLE
+        if (state === 'ONLINE_IDLE') {
+          const sx = ox + SCREEN_X1 * scale;
+          const sy = oy + SCREEN_Y1 * scale;
+          const sw = (SCREEN_X2 - SCREEN_X1) * scale;
+          const sh = (SCREEN_Y2 - SCREEN_Y1) * scale;
+          const scanH = 52 * scale;
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.roundRect(sx, sy, sw, sh, 6 * scale);
+          ctx.clip();
+
+          const sweepProgress = (now % 1800) / 1800;
+          const scanY = sy - scanH + sweepProgress * (sh + scanH * 2);
+          const flicker = 0.82 + Math.random() * 0.28;
+
+          const grad = ctx.createLinearGradient(0, scanY, 0, scanY + scanH);
+          grad.addColorStop(0, 'rgba(255, 255, 255, 0)');
+          grad.addColorStop(0.5, 'rgba(255, 255, 255, ' + (0.10 * flicker).toFixed(3) + ')');
+          grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+          ctx.fillStyle = grad;
+          ctx.fillRect(sx, scanY, sw, scanH);
+          ctx.restore();
+        }
+
+        // Glints
+        let nightFactor = 0;
+        if (state === 'ONLINE_IDLE' || state === 'ONLINE_ARRIVAL') {
+          nightFactor = 0;
+        } else if (state === 'OFFLINE_IDLE') {
+          nightFactor = 1;
+        } else if (state === 'SWITCHING_OFF') {
+          nightFactor = Math.max(0, Math.min(1, (clipTime - 2.7) / (4.4 - 2.7)));
+        }
+
+        const activeCount = Math.round(10 + 12 * nightFactor);
+        for (let i = 0; i < activeCount; i++) {
+          const star = STAR_GLINTS[i];
+          const gx = ox + star.vx * scale;
+          const gy = oy + star.vy * scale;
+
+          if (gx < -20 || gx > w + 20 || gy < -20 || gy > h * 0.7) continue;
+
+          const twinkle = Math.sin((now / 1000) * star.speed * Math.PI + star.phase);
+          const baseAlpha = nightFactor > 0.5 ? 0.75 : 0.45;
+          const alpha = Math.max(0, baseAlpha + twinkle * 0.35);
+
+          if (alpha > 0.05) {
+            ctx.save();
+            const starSize = star.size * (1 + nightFactor * 0.35);
+            ctx.fillStyle = 'rgba(255, 255, 255, ' + alpha.toFixed(2) + ')';
+
+            ctx.beginPath();
+            ctx.arc(gx, gy, starSize * 0.35, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.moveTo(gx - starSize * 2.2, gy);
+            ctx.quadraticCurveTo(gx, gy, gx, gy - starSize * 0.35);
+            ctx.quadraticCurveTo(gx, gy, gx + starSize * 2.2, gy);
+            ctx.quadraticCurveTo(gx, gy, gx, gy + starSize * 0.35);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.moveTo(gx, gy - starSize * 2.2);
+            ctx.quadraticCurveTo(gx, gy, gx + starSize * 0.35, gy);
+            ctx.quadraticCurveTo(gx, gy, gx, gy + starSize * 2.2);
+            ctx.quadraticCurveTo(gx, gy, gx - starSize * 0.35, gy);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.restore();
+          }
+        }
+
+        // Flying Dot
+        if (flightStarted) {
+          const elapsed = now - flightStartTime;
+          const p = Math.min(1, elapsed / flightDuration);
+          const t = easeInOutCubic(p);
+
+          const startX = ox + COLLAPSE_POINT.x * scale;
+          const startY = oy + COLLAPSE_POINT.y * scale;
+
+          let targetX = 140;
+          let targetY = 95;
+          if (powerOWrap) {
+            const oBox = powerOWrap.getBoundingClientRect();
+            targetX = oBox.left + oBox.width / 2 - rect.left;
+            targetY = oBox.top + oBox.height / 2 - rect.top;
+          }
+
+          const cpX = (startX + targetX) * 0.48 - 40;
+          const cpY = Math.min(startY, targetY) - Math.abs(startY - targetY) * 0.32;
+
+          const dotX = (1 - t) * (1 - t) * startX + 2 * (1 - t) * t * cpX + t * t * targetX;
+          const dotY = (1 - t) * (1 - t) * startY + 2 * (1 - t) * t * cpY + t * t * targetY;
+
+          const bloom = Math.sin(p * Math.PI);
+          const coreRadius = 2.4 + bloom * 4.6;
+          const haloRadius = coreRadius * 6;
+
+          ctx.save();
+          const haloGrad = ctx.createRadialGradient(dotX, dotY, 0, dotX, dotY, haloRadius);
+          haloGrad.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
+          haloGrad.addColorStop(0.2, 'rgba(225, 240, 255, ' + (0.8 * (0.4 + bloom * 0.6)).toFixed(2) + ')');
+          haloGrad.addColorStop(0.55, 'rgba(160, 210, 255, ' + (0.35 * (0.3 + bloom * 0.7)).toFixed(2) + ')');
+          haloGrad.addColorStop(1, 'rgba(120, 180, 255, 0)');
+
+          ctx.fillStyle = haloGrad;
+          ctx.beginPath();
+          ctx.arc(dotX, dotY, haloRadius, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(dotX, dotY, coreRadius, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          if (p >= 1 && !landingActive) {
+            flightStarted = false;
+            landingActive = true;
+            landingStartTime = now;
+          }
+        }
+
+        // Landing glow
+        if (landingActive) {
+          const landingElapsed = now - landingStartTime;
+          const landingP = Math.min(1, landingElapsed / landingDuration);
+          const lit = 0.9 * (1 - landingP);
+          footer.style.setProperty('--lit', lit.toFixed(4));
+          if (landingP >= 1) {
+            landingActive = false;
+            footer.style.setProperty('--lit', '0');
+          }
+        }
+
+        // Phone Sky Mirror
+        if (w <= 760 && phoneSkyCanvas && video && video.readyState >= 2) {
+          if (phoneSkyCanvas.width !== 120 || phoneSkyCanvas.height !== 80) {
+            phoneSkyCanvas.width = 120;
+            phoneSkyCanvas.height = 80;
+          }
+          const skyCtx = phoneSkyCanvas.getContext('2d');
+          if (skyCtx) {
+            skyCtx.drawImage(video, 0, 0, video.videoWidth || 1920, 18, 0, 0, 120, 80);
+          }
+        }
+
+        ctx.restore();
+        requestAnimationFrame(render);
+      }
+
+      requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+</html>

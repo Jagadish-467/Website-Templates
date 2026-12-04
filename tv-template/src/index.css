@@ -1,0 +1,415 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/instrumentserif/v5/jizBRFtNs2ka5fXjeivQ4LroWlx-6zUTjnTLgNs.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2') format('woff2');
+}
+
+:root {
+  --u: calc(100vw / 1902);
+  --lit: 0;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: #0b111e;
+  color: #ffffff;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Base link reset */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Offline footer full-bleed scene container */
+.offline-footer-root {
+  position: relative;
+  width: 100vw;
+  min-height: 100svh;
+  height: 100svh;
+  overflow: hidden;
+  background-color: #080d16;
+  user-select: none;
+}
+
+/* Background video & poster */
+.scene-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Phone sky canvas behind video and text */
+.phone-sky-canvas {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  filter: blur(18px);
+  transform: scale(1.12);
+  transform-origin: center top;
+}
+
+/* Foreground interactive canvas for scanline, glints, and flying collapse dot */
+.scene-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Top tint: soft dark wash on the top 38% */
+.top-tint {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 38%;
+  background: linear-gradient(180deg, rgba(4, 9, 18, 0.68) 0%, rgba(4, 9, 18, 0.42) 22%, rgba(4, 9, 18, 0.15) 32%, rgba(4, 9, 18, 0) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Grid layout at 105u / 78u with cols 528u, 404u, 404u, rest */
+.footer-grid {
+  position: absolute;
+  top: calc(78 * var(--u));
+  left: calc(105 * var(--u));
+  right: calc(105 * var(--u));
+  display: grid;
+  grid-template-columns: calc(528 * var(--u)) calc(404 * var(--u)) calc(404 * var(--u)) 1fr;
+  align-items: start;
+  color: #ffffff;
+  z-index: 4;
+}
+
+/* Entrance rise animation (10u lift, 0.9s, staggered 60ms) */
+.rise-elem {
+  opacity: 0;
+  transform: translateY(calc(10 * var(--u)));
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.entered .rise-elem:nth-child(1) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0ms;
+}
+
+.entered .rise-elem:nth-child(2) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 60ms;
+}
+
+.entered .rise-elem:nth-child(3) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 120ms;
+}
+
+.entered .rise-elem:nth-child(4) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 180ms;
+}
+
+/* Brand column */
+.brand-column {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Wordmark button with power-o */
+.wordmark-button {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: baseline;
+  color: #ffffff;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: calc(58 * var(--u));
+  line-height: 1;
+  font-weight: 400;
+  text-align: left;
+  outline: none;
+  width: fit-content;
+}
+
+.wordmark-button:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.7);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* The power-o wrapper inside wordmark */
+.power-o-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(48 * var(--u));
+  height: calc(58 * var(--u));
+  margin-right: calc(2 * var(--u));
+  vertical-align: -0.1em;
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), filter 0.25s ease;
+}
+
+/* SVG power icon */
+.power-o-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Wordmark rest letters */
+.wordmark-letters {
+  letter-spacing: -0.01em;
+}
+
+/* Hover: soft white drop-shadow glow on the power-o */
+.wordmark-button:hover .power-o-wrap {
+  filter: drop-shadow(0 0 calc(10 * var(--u)) rgba(255, 255, 255, 0.85));
+}
+
+/* Press: the o scales to 0.94 */
+.wordmark-button:active .power-o-wrap {
+  transform: scale(0.94);
+}
+
+/* Tagline: 19.5u Inter at 1.5 line-height, max 300u wide */
+.brand-tagline {
+  margin-top: calc(26 * var(--u));
+  font-family: 'Inter', sans-serif;
+  font-size: calc(19.5 * var(--u));
+  line-height: 1.5;
+  max-width: calc(300 * var(--u));
+  color: #ffffff;
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+/* Copyright: 17u Inter, 34u below tagline */
+.brand-copyright {
+  margin-top: calc(34 * var(--u));
+  font-family: 'Inter', sans-serif;
+  font-size: calc(17 * var(--u));
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.75);
+  font-weight: 400;
+}
+
+/* Link columns */
+.link-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.link-heading {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: calc(35 * var(--u));
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 0 0 calc(40 * var(--u)) 0;
+  color: #ffffff;
+}
+
+.link-list {
+  display: flex;
+  flex-direction: column;
+  gap: calc(19 * var(--u));
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Links: Inter 19.5u with 1.6u underline wipe in from left, out to right */
+.nav-link {
+  position: relative;
+  display: inline-block;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  font-size: calc(19.5 * var(--u));
+  font-weight: 400;
+  line-height: 1.35;
+  width: fit-content;
+  transition: opacity 0.2s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: calc(-2 * var(--u));
+  width: 100%;
+  height: calc(1.6 * var(--u));
+  min-height: 1.5px;
+  background-color: #ffffff;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.32s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.nav-link:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.8);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Reduced Motion Mode */
+@media (prefers-reduced-motion: reduce) {
+  .scene-video,
+  .scene-canvas,
+  .phone-sky-canvas {
+    display: none !important;
+  }
+  .scene-poster {
+    display: block !important;
+  }
+  .rise-elem {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .nav-link::after {
+    transition: none !important;
+  }
+  .power-o-wrap {
+    transition: none !important;
+  }
+}
+
+/* Phone styles (screens <= 760px) */
+@media (max-width: 760px) {
+  :root {
+    --u: 1px;
+  }
+
+  .offline-footer-root {
+    height: auto;
+    min-height: 100svh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-bottom: calc(100vw * 0.95 * 0.8); /* about 80% of clip height */
+  }
+
+  .phone-sky-canvas {
+    display: block;
+  }
+
+  /* Clip sits at bottom at 170% width (16:9), top edge masked into sky */
+  .scene-media {
+    position: absolute;
+    inset: auto auto 0 50%;
+    transform: translateX(-50%);
+    width: 170%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center bottom;
+    mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.6) 12%, #000000 25%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.6) 12%, #000000 25%);
+    z-index: 2;
+  }
+
+  .top-tint {
+    display: none;
+  }
+
+  /* Text sits on top in two columns, with brand spanning both */
+  .footer-grid {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    padding: 44px 24px 32px 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    row-gap: 36px;
+    column-gap: 24px;
+    z-index: 5;
+  }
+
+  .brand-column {
+    grid-column: 1 / -1;
+  }
+
+  .wordmark-button {
+    font-size: 44px;
+  }
+
+  .power-o-wrap {
+    width: 36px;
+    height: 44px;
+    margin-right: 2px;
+  }
+
+  .brand-tagline {
+    font-size: 16px;
+    max-width: 100%;
+    margin-top: 14px;
+  }
+
+  .brand-copyright {
+    font-size: 13px;
+    margin-top: 18px;
+  }
+
+  .link-heading {
+    font-size: 26px;
+    margin-bottom: 18px;
+  }
+
+  .link-list {
+    gap: 13px;
+  }
+
+  .nav-link {
+    font-size: 15px;
+  }
+
+  .nav-link::after {
+    height: 1.5px;
+    bottom: -2px;
+  }
+}

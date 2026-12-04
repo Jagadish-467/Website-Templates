@@ -1,0 +1,6 @@
+{
+  "name": "3D Bank Card Carousel",
+  "description": "A high-performance interactive 3D horizontal cylinder carousel with volumetric animated bank cards and parallax tilt.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
