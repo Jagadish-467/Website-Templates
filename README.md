@@ -1,8 +1,145 @@
 # Templates Collection
 
-A curated collection of 13 interactive web & 3D frontend templates built with React, Vite, and Tailwind CSS.
+A curated collection of **13 interactive web & 3D frontend templates** built with React, Vite, Tailwind CSS, Three.js, and Motion.
 
-## Templates
+---
+
+## Visual Gallery
+
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <a href="./bee-template">
+        <img src="./bee-template/screenshots/preview.png" alt="Melli — Master 3D Artistry" width="100%" />
+        <br />
+        <strong>bee-template</strong>
+      </a>
+      <br />
+      <sub>Melli — Master 3D Artistry</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="./card-template">
+        <img src="./card-template/screenshots/preview.png" alt="3D Bank Card Carousel" width="100%" />
+        <br />
+        <strong>card-template</strong>
+      </a>
+      <br />
+      <sub>3D Bank Card Carousel</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="./char-template">
+        <img src="./char-template/screenshots/preview.png" alt="TOONHUB" width="100%" />
+        <br />
+        <strong>char-template</strong>
+      </a>
+      <br />
+      <sub>TOONHUB — 3D Character Carousel</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <a href="./glass-template">
+        <img src="./glass-template/screenshots/preview.png" alt="Facet — Designed in Glass" width="100%" />
+        <br />
+        <strong>glass-template</strong>
+      </a>
+      <br />
+      <sub>Facet — Designed in Glass</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="./iris-template">
+        <img src="./iris-template/screenshots/preview.png" alt="Iris — Smart AI Assistant" width="100%" />
+        <br />
+        <strong>iris-template</strong>
+      </a>
+      <br />
+      <sub>Iris — Smart AI Assistant</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="./jack-template">
+        <img src="./jack-template/screenshots/preview.png" alt="Jack — 3D Creator" width="100%" />
+        <br />
+        <strong>jack-template</strong>
+      </a>
+      <br />
+      <sub>Jack — 3D Creator Portfolio</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <a href="./mind-template">
+        <img src="./mind-template/screenshots/preview.png" alt="Mindloop" width="100%" />
+        <br />
+        <strong>mind-template</strong>
+      </a>
+      <br />
+      <sub>Mindloop — Content Platform</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="./most-transition-template">
+        <img src="./most-transition-template/screenshots/preview.png" alt="Mostar City" width="100%" />
+        <br />
+        <strong>most-transition-template</strong>
+      </a>
+      <br />
+      <sub>Mostar City — Transition Showcase</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="./planet-template">
+        <img src="./planet-template/screenshots/preview.png" alt="Planet Jumping" width="100%" />
+        <br />
+        <strong>planet-template</strong>
+      </a>
+      <br />
+      <sub>Planet Jumping — Space Portal</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <a href="./portfolio-template">
+        <img src="./portfolio-template/screenshots/preview.png" alt="Sushmita — The Series" width="100%" />
+        <br />
+        <strong>portfolio-template</strong>
+      </a>
+      <br />
+      <sub>Sushmita — Streaming Portfolio</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="./reel-template">
+        <img src="./reel-template/screenshots/preview.png" alt="Reelmark" width="100%" />
+        <br />
+        <strong>reel-template</strong>
+      </a>
+      <br />
+      <sub>Reelmark — Snackable Reels</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="./tv-template">
+        <img src="./tv-template/screenshots/preview.png" alt="offline" width="100%" />
+        <br />
+        <strong>tv-template</strong>
+      </a>
+      <br />
+      <sub>offline — Retro TV Experience</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <a href="./wild-template">
+        <img src="./wild-template/screenshots/preview.png" alt="Wild — Travel Hero" width="100%" />
+        <br />
+        <strong>wild-template</strong>
+      </a>
+      <br />
+      <sub>Wild — Travel Hero</sub>
+    </td>
+    <td colspan="2"></td>
+  </tr>
+</table>
+
+---
+
+## Templates Index
 
 | Template | Description | Tech Stack |
 | :--- | :--- | :--- |
@@ -19,6 +156,8 @@ A curated collection of 13 interactive web & 3D frontend templates built with Re
 | [reel-template](./reel-template) | **Reelmark**: Short-form reel showcase landing page | React 19, Vite, Tailwind CSS v4, Motion |
 | [tv-template](./tv-template) | **offline**: Retro TV / digital detox interactive experience | React 19, Vite, Tailwind CSS v4, Motion |
 | [wild-template](./wild-template) | **Wild — Travel Hero**: Travel & adventure hero template | React 19, Vite, Tailwind CSS v4, Motion |
+
+---
 
 ## Download a Single Template
 

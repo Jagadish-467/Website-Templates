@@ -1,6 +1,21 @@
-# Iris — Smart AI Assistant (`iris-template`)
+# Iris — Smart AI Assistant
 
-Smart AI assistant landing page with 3D visuals built with React, Vite, Tailwind CSS, Three.js, and Motion.
+> Smart AI assistant landing page with 3D visuals built with **React 19**, **Vite**, **Tailwind CSS v4**, **Three.js**, and **Motion**.
+
+---
+
+## Preview
+
+![Iris — Smart AI Assistant Preview](./screenshots/preview.png)
+
+---
+
+## Tech Stack
+
+- **Framework:** React 19 + TypeScript
+- **Build Tool:** Vite
+- **Styling:** Tailwind CSS v4
+- **3D & Motion:** Three.js, Motion, Lucide React
 
 ## Getting Started
 
@@ -9,9 +24,11 @@ npm install
 npm run dev
 ```
 
-## Scripts
+## Available Scripts
 
-- `npm run dev` — Start development server
-- `npm run build` — Build for production
-- `npm run preview` — Preview production build
-- `npm run lint` — Run TypeScript type check (`tsc --noEmit`)
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Start the local development server |
+| `npm run build` | Build the production bundle |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run TypeScript type checking (`tsc --noEmit`) |

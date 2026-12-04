@@ -1,5 +1,7 @@
 # SUSHMITA — THE SERIES
 
+![Sushmita — The Series Preview](./screenshots/preview.png)
+
 A cinematic, streaming-inspired portfolio for **Sushmita Dasari**: Full-Stack Developer and B.Tech AI & ML student.
 Every section is an episode, every project is an Original, and the whole site plays like a series.
 

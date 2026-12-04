@@ -1,6 +1,24 @@
-# Jack — 3D Creator (`jack-template`)
+# Jack — 3D Creator
 
-3D creator portfolio template built with React, Vite, Tailwind CSS, and Framer Motion.
+> 3D creator portfolio template built with **React 19**, **Vite**, **Tailwind CSS v4**, and **Framer Motion**.
+
+---
+
+## Preview
+
+![Jack — 3D Creator Hero](./screenshots/preview.png)
+
+### Scroll Section
+![Jack — 3D Creator Section](./screenshots/section.png)
+
+---
+
+## Tech Stack
+
+- **Framework:** React 19 + TypeScript
+- **Build Tool:** Vite
+- **Styling:** Tailwind CSS v4
+- **Animation & Icons:** Framer Motion, Motion, Lucide React
 
 ## Getting Started
 
@@ -9,9 +27,11 @@ npm install
 npm run dev
 ```
 
-## Scripts
+## Available Scripts
 
-- `npm run dev` — Start development server
-- `npm run build` — Build for production
-- `npm run preview` — Preview production build
-- `npm run lint` — Run TypeScript type check (`tsc --noEmit`)
+| Command | Description |
+| :--- | :--- |
+| `npm run dev` | Start the local development server |
+| `npm run build` | Build the production bundle |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run TypeScript type checking (`tsc --noEmit`) |
