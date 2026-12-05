@@ -1,0 +1,330 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Black Ops One";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/blackopsone/v21/qWcsB6-ypo7xBdr6Xshe96H3aDvbtw.woff2")
+    format("woff2");
+}
+
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459Wlhyw.woff2")
+    format("woff2");
+}
+
+:root {
+  --stage: #ebe1d7;
+  --ink: #fff;
+  --band: #0b0b0c;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  margin: 0;
+  padding: 0;
+  background: #0b0b0c;
+  overflow-x: clip;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #0b0b0c;
+  color: var(--ink);
+  font-family: "Montserrat", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.track {
+  position: relative;
+  width: 100%;
+  height: 260svh;
+}
+
+main.hero {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--stage);
+  --u: calc(100vw / 1440);
+}
+
+/* Fallback plates (hidden unless 9s timeout or load failure) */
+.world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  display: none;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.world.is-fallback {
+  display: block;
+}
+
+.world img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.world .plate-night {
+  opacity: 0;
+  will-change: opacity;
+}
+
+/* WebGL2 / 2D piece layer */
+#layers {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  will-change: clip-path;
+}
+
+#layers canvas.street-gl {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.piece-2d {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.piece-2d canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Ledge band + NOCHE VIVA title */
+.band {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 2;
+  background-color: var(--band);
+  background-size: cover;
+  background-position: 50% 0;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  transform: translate3d(0, 102vh, 0);
+  will-change: transform;
+}
+
+h1.title {
+  position: absolute;
+  right: 3vw;
+  margin: 0;
+  font-family: "Black Ops One", Impact, sans-serif;
+  font-weight: 400;
+  line-height: 1;
+  color: #f4f2ee;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  text-shadow:
+    0 0 18px rgba(255, 255, 255, 0.22),
+    0 0 2px rgba(255, 255, 255, 0.5);
+  user-select: none;
+}
+
+/* Split facade halves */
+.half {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  z-index: 3;
+  overflow: hidden;
+  background: var(--stage);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.half.l {
+  left: 0;
+}
+
+.half.r {
+  right: 0;
+}
+
+.half img {
+  position: absolute;
+  max-width: none;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Top navigation */
+nav.nv-nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: max(14px, calc(34 * var(--u))) max(20px, calc(70 * var(--u))) 0;
+  font-family: "Montserrat", system-ui, -apple-system, sans-serif;
+  font-weight: 400;
+  font-size: max(12px, calc(15 * var(--u)));
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  text-shadow: 0 1px 10px rgba(40, 30, 20, 0.28);
+}
+
+.nv-nav-group {
+  display: flex;
+  align-items: center;
+  gap: max(18px, calc(78 * var(--u)));
+}
+
+.nv-nav-link {
+  color: inherit;
+  text-decoration: none;
+  padding: 6px 0;
+  line-height: 1.2;
+  min-width: 24px;
+  text-align: center;
+  white-space: nowrap;
+  transition: opacity 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nv-nav-link:hover {
+  opacity: 0.78;
+}
+
+.nv-nav-link:focus-visible,
+.nv-nav-logo:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.85);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+.nv-nav-logo {
+  position: absolute;
+  left: 50%;
+  top: calc(22 * var(--u));
+  transform: translateX(-50%);
+  width: calc(44 * var(--u));
+  height: calc(50 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  filter: drop-shadow(0 1px 6px rgba(40, 30, 20, 0.25));
+  transition: opacity 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nv-nav-logo:hover {
+  opacity: 0.85;
+}
+
+.nv-nav-logo svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Responsive: <= 820px */
+@media (max-width: 820px) {
+  nav.nv-nav {
+    flex-wrap: wrap;
+    padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 0;
+    font-size: 12px;
+  }
+
+  .nv-nav-logo {
+    position: static;
+    transform: none;
+    order: -1;
+    width: 100%;
+    height: auto;
+    margin-bottom: 10px;
+  }
+
+  .nv-nav-logo svg {
+    width: 30px;
+    height: 34px;
+  }
+
+  .nv-nav-group {
+    gap: 16px;
+  }
+}
+
+/* Responsive: <= 360px */
+@media (max-width: 360px) {
+  nav.nv-nav {
+    font-size: 11px;
+  }
+
+  .nv-nav-group {
+    gap: 12px;
+  }
+}
+
+/* Responsive: Landscape phones (max-height: 500px) */
+@media (max-height: 500px) and (min-width: 480px) {
+  nav.nv-nav {
+    flex-wrap: nowrap;
+    padding: 10px max(20px, calc(70 * var(--u))) 0;
+    font-size: 12px;
+  }
+
+  .nv-nav-logo {
+    position: absolute;
+    left: 50%;
+    top: 6px;
+    transform: translateX(-50%);
+    order: 0;
+    width: 28px;
+    height: 32px;
+    margin-bottom: 0;
+  }
+
+  .nv-nav-logo svg {
+    width: 28px;
+    height: 32px;
+  }
+
+  .nv-nav-group {
+    gap: 18px;
+  }
+}

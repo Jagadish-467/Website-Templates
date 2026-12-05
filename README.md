@@ -98,13 +98,13 @@ A growing collection of interactive web and 3D UI templates — each self-contai
   </tr>
   <tr>
     <td align="center" width="33%">
-      <a href="./portfolio-template">
-        <img src="./portfolio-template/screenshots/preview.png" alt="Sushmita — The Series" width="100%" />
+      <a href="./noche-viva-template">
+        <img src="./noche-viva-template/screenshots/preview.png" alt="Noche Viva — Havana After Dark" width="100%" />
         <br />
-        <strong>portfolio-template</strong>
+        <strong>noche-viva-template</strong>
       </a>
       <br />
-      <sub>Sushmita — Streaming Portfolio</sub>
+      <sub>Noche Viva — WebGL2 Street Scroll</sub>
     </td>
     <td align="center" width="33%">
       <a href="./reel-template">
@@ -200,7 +200,7 @@ A growing collection of interactive web and 3D UI templates — each self-contai
 | [mind-template](./mind-template) | **Mindloop**: Content platform landing page with HLS video support | React 19, Vite, Tailwind CSS v4, Framer Motion, HLS.js | [Live ↗](https://3dweb-templates.vercel.app/mind-template/) |
 | [mostar-template](./mostar-template) | **Mostar City**: Page & section transition showcase | React 19, Vite, Tailwind CSS v4, Motion | [Live ↗](https://3dweb-templates.vercel.app/mostar-template/) |
 | [planet-template](./planet-template) | **Planet Jumping**: Immersive space portal experience | React 19, Vite, Tailwind CSS v4, Motion | [Live ↗](https://3dweb-templates.vercel.app/planet-template/) |
-| [portfolio-template](./portfolio-template) | **Sushmita — The Series**: Editorial portfolio with smooth scrolling | React 18, Vite, Tailwind CSS v4, Framer Motion, Lenis | [Live ↗](https://3dweb-templates.vercel.app/portfolio-template/) |
+| [noche-viva-template](./noche-viva-template) | **Noche Viva — Havana After Dark**: WebGL2 facade split & day-to-night street scroll | WebGL2, React 19, Vite, Tailwind CSS v4 | [Live ↗](https://3dweb-templates.vercel.app/noche-viva-template/) |
 | [reel-template](./reel-template) | **Reelmark**: Short-form reel showcase landing page | React 19, Vite, Tailwind CSS v4, Motion | [Live ↗](https://3dweb-templates.vercel.app/reel-template/) |
 | [tv-template](./tv-template) | **offline**: Retro TV / digital detox interactive experience | React 19, Vite, Tailwind CSS v4, Motion | [Live ↗](https://3dweb-templates.vercel.app/tv-template/) |
 | [wild-template](./wild-template) | **Wild — Travel Hero**: Travel & adventure hero template | React 19, Vite, Tailwind CSS v4, Motion | [Live ↗](https://3dweb-templates.vercel.app/wild-template/) |
