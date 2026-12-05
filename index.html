@@ -438,6 +438,17 @@
         font-weight: 500;
       }
 
+      .liq-word {
+        display: inline-block;
+        white-space: nowrap;
+      }
+
+      .liq-ch {
+        display: inline-block;
+        will-change: transform, color, text-shadow;
+        transition: color 0.18s ease;
+      }
+
       .hero-lead {
         margin: 26px auto 34px;
         max-width: 560px;
@@ -2414,6 +2425,144 @@
 
       render();
       requestAnimationFrame(() => moveIndicator(document.querySelector(".filter-btn.active")));
+
+      // Liquid Letter Physics on Headings
+      (() => {
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const fine = window.matchMedia("(pointer: fine)").matches;
+        if (!fine || reduced) return;
+
+        const targets = document.querySelectorAll(".hero-display, .section-title");
+        const chars = [];
+
+        function splitNode(node) {
+          if (node.nodeType === Node.TEXT_NODE) {
+            const text = node.textContent;
+            if (!text.trim()) return document.createTextNode(text);
+            const frag = document.createDocumentFragment();
+            const parts = text.split(/(\s+)/);
+            for (const part of parts) {
+              if (!part) continue;
+              if (/^\s+$/.test(part)) {
+                frag.appendChild(document.createTextNode(part));
+              } else {
+                const w = document.createElement("span");
+                w.className = "liq-word";
+                for (const ch of part) {
+                  const s = document.createElement("span");
+                  s.className = "liq-ch";
+                  s.textContent = ch;
+                  w.appendChild(s);
+                  chars.push({ el: s, x: 0, y: 0, vx: 0, vy: 0, sc: 1, rot: 0, cx: 0, cy: 0 });
+                }
+                frag.appendChild(w);
+              }
+            }
+            return frag;
+          }
+          if (node.nodeType === Node.ELEMENT_NODE && node.tagName !== "BR") {
+            const clone = node.cloneNode(false);
+            node.childNodes.forEach((c) => clone.appendChild(splitNode(c)));
+            return clone;
+          }
+          return node.cloneNode(true);
+        }
+
+        targets.forEach((el) => {
+          el.setAttribute("aria-label", el.textContent.replace(/\s+/g, " ").trim());
+          const frag = document.createDocumentFragment();
+          el.childNodes.forEach((c) => frag.appendChild(splitNode(c)));
+          el.innerHTML = "";
+          el.appendChild(frag);
+        });
+
+        function measureChars() {
+          for (const c of chars) {
+            const r = c.el.getBoundingClientRect();
+            c.cx = r.left + r.width / 2 + window.scrollX;
+            c.cy = r.top + r.height / 2 + window.scrollY;
+          }
+        }
+
+        measureChars();
+        window.addEventListener("resize", measureChars);
+
+        let mx = -9999;
+        let my = -9999;
+        let mvx = 0;
+        let mvy = 0;
+
+        window.addEventListener(
+          "pointermove",
+          (e) => {
+            if (document.body.classList.contains("modal-open")) {
+              mx = -9999;
+              my = -9999;
+              return;
+            }
+            const nx = e.clientX + window.scrollX;
+            const ny = e.clientY + window.scrollY;
+            mvx = mx < -1000 ? 0 : (nx - mx) * 0.35;
+            mvy = my < -1000 ? 0 : (ny - my) * 0.35;
+            mx = nx;
+            my = ny;
+          },
+          { passive: true }
+        );
+
+        document.addEventListener("mouseleave", () => {
+          mx = -9999;
+          my = -9999;
+        });
+
+        const radius = 125;
+        function tick() {
+          if (!document.body.classList.contains("modal-open")) {
+            for (const c of chars) {
+              const dx = c.cx - mx;
+              const dy = c.cy - my;
+              const dist = Math.hypot(dx, dy);
+
+              let tx = 0;
+              let ty = 0;
+              let tsc = 1;
+              let trot = 0;
+              let glow = 0;
+
+              if (dist < radius && mx > -1000) {
+                const f = Math.pow(1 - dist / radius, 1.8);
+                const nx = dx / (dist || 1);
+                const ny = dy / (dist || 1);
+                tx = nx * f * 18 + mvx * f * 0.45;
+                ty = ny * f * 16 - f * 7 + mvy * f * 0.45;
+                tsc = 1 + f * 0.16;
+                trot = nx * f * 8;
+                glow = f;
+              }
+
+              // Spring physics for fluid liquid settle
+              c.vx = (c.vx + (tx - c.x) * 0.22) * 0.72;
+              c.vy = (c.vy + (ty - c.y) * 0.22) * 0.72;
+              c.x += c.vx;
+              c.y += c.vy;
+              c.sc += (tsc - c.sc) * 0.22;
+              c.rot += (trot - c.rot) * 0.22;
+
+              if (Math.abs(c.x) > 0.05 || Math.abs(c.y) > 0.05 || Math.abs(c.sc - 1) > 0.002) {
+                c.el.style.transform = `translate3d(${c.x.toFixed(2)}px, ${c.y.toFixed(2)}px, 0) rotate(${c.rot.toFixed(2)}deg) scale(${c.sc.toFixed(3)})`;
+                c.el.style.textShadow = glow > 0.08 ? `0 0 ${(glow * 24).toFixed(1)}px rgba(96, 165, 250, ${(glow * 0.65).toFixed(2)})` : "";
+                c.el.style.color = glow > 0.22 ? "#bfdbfe" : "";
+              } else if (c.el.style.transform) {
+                c.el.style.transform = "";
+                c.el.style.textShadow = "";
+                c.el.style.color = "";
+              }
+            }
+          }
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      })();
     </script>
   </body>
 </html>
