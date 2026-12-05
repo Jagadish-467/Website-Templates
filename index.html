@@ -326,6 +326,23 @@
         transform: translate(-50%, -50%) scale(0.84);
       }
 
+      .cursor.is-text .cursor-dot {
+        transform: translate(-50%, -50%) scale(0.65);
+        background: #ffffff;
+        box-shadow: 0 0 16px rgba(191, 219, 254, 1);
+      }
+
+      .cursor.is-text .cursor-orbit {
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        border: 1.5px solid rgba(147, 197, 253, 0.75);
+        background: radial-gradient(circle, rgba(96, 165, 250, 0.18) 0%, rgba(191, 219, 254, 0.05) 62%, transparent 100%);
+        backdrop-filter: brightness(1.18) saturate(1.25);
+        -webkit-backdrop-filter: brightness(1.18) saturate(1.25);
+        box-shadow: 0 0 28px rgba(96, 165, 250, 0.32), inset 0 0 16px rgba(191, 219, 254, 0.2);
+      }
+
       /* Split Architectural Floating Header */
       .topbar {
         position: fixed;
@@ -2956,6 +2973,7 @@
         const ripples = [];
         const bubbles = [];
         let wasHover = false;
+        let wasText = false;
 
         function spawnBubbleEffect(x, y, mode) {
           if (x < -1000) return;
@@ -3029,16 +3047,26 @@
             }
 
             const hoverTarget = e.target.closest("a, button, [data-preview], [data-prompt], [data-cursor]");
+            const textTarget = !hoverTarget && e.target.closest(".hero-display, .hero-lead, .section-title");
             const isHover = Boolean(hoverTarget);
+            const isText = Boolean(textTarget);
+
             if (isHover) {
               cursor.classList.add("is-hover");
+              cursor.classList.remove("is-text");
               cursorLabel.textContent = hoverTarget.dataset.cursor || "View";
               if (!wasHover) spawnBubbleEffect(e.clientX, e.clientY, "create");
-            } else {
+            } else if (isText) {
               cursor.classList.remove("is-hover");
+              cursor.classList.add("is-text");
+              if (!wasText) spawnBubbleEffect(e.clientX, e.clientY, "create");
               if (wasHover) spawnBubbleEffect(e.clientX, e.clientY, "burst");
+            } else {
+              cursor.classList.remove("is-hover", "is-text");
+              if (wasHover || wasText) spawnBubbleEffect(e.clientX, e.clientY, "burst");
             }
             wasHover = isHover;
+            wasText = isText;
           },
           { passive: true }
         );
@@ -3052,11 +3080,13 @@
         window.addEventListener("pointerup", () => cursor.classList.remove("is-down"));
         document.addEventListener("mouseleave", () => {
           wasHover = false;
-          cursor.classList.remove("is-visible", "is-hover");
+          wasText = false;
+          cursor.classList.remove("is-visible", "is-hover", "is-text");
         });
         window.addEventListener("blur", () => {
           wasHover = false;
-          cursor.classList.remove("is-visible", "is-hover");
+          wasText = false;
+          cursor.classList.remove("is-visible", "is-hover", "is-text");
         });
 
         function loop() {
