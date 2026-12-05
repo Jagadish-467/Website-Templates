@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>3DWeb Studio — Spatial &amp; Interactive Web Templates</title>
+    <title>3DWeb Index — Interactive Web &amp; WebGL Templates</title>
     <meta
       name="description"
       content="18 self-contained 3D, WebGL2, shader, and kinetic motion web templates. Live interactive previews, source code, and recreation prompts."
@@ -11,30 +11,29 @@
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f5f7fa'/%3E%3Cstop offset='100%25' stop-color='%2360a5fa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23050508'/%3E%3Cpath d='M32 10 L52 21.5 L52 42.5 L32 54 L12 42.5 L12 21.5 Z' fill='none' stroke='url(%23g)' stroke-width='2.5' stroke-linejoin='round'/%3E%3Cpath d='M32 10 L32 32 M32 32 L52 21.5 M32 32 L12 21.5 M32 32 L32 54' fill='none' stroke='url(%23g)' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f3f5f8'/%3E%3Cstop offset='100%25' stop-color='%2360a5fa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2307080a'/%3E%3Cpath d='M32 10 L52 21.5 L52 42.5 L32 54 L12 42.5 L12 21.5 Z' fill='none' stroke='url(%23g)' stroke-width='2.5' stroke-linejoin='round'/%3E%3Cpath d='M32 10 L32 32 M32 32 L52 21.5 M32 32 L12 21.5 M32 32 L32 54' fill='none' stroke='url(%23g)' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
     <style>
       :root {
-        --bg: #050508;
-        --bg-elev: #0b0b10;
-        --bg-card: #0e0e14;
+        --bg: #07080a;
+        --bg-elev: #0d0f13;
+        --bg-card: #111318;
         --surface: rgba(255, 255, 255, 0.035);
         --surface-strong: rgba(255, 255, 255, 0.075);
-        --border: rgba(255, 255, 255, 0.09);
-        --border-bright: rgba(96, 165, 250, 0.42);
-        --text: #f5f7fa;
-        --text-muted: #98a1b2;
-        --text-dim: #5e6676;
-        --gold: #60a5fa;
-        --gold-soft: #bfdbfe;
-        --gold-deep: #3b82f6;
-        --emerald: #34d399;
+        --border: rgba(255, 255, 255, 0.085);
+        --border-bright: rgba(147, 197, 253, 0.38);
+        --text: #f3f5f8;
+        --text-muted: #8f97a6;
+        --text-dim: #58606e;
+        --accent: #60a5fa;
+        --accent-soft: #bfdbfe;
+        --accent-deep: #2563eb;
         --spot-color: #60a5fa;
         --ease: cubic-bezier(0.22, 1, 0.36, 1);
       }
@@ -45,16 +44,15 @@
         box-sizing: border-box;
       }
 
-      /* Custom Selection */
       ::selection {
         background: rgba(96, 165, 250, 0.28);
         color: #ffffff;
       }
 
-      /* Custom Scrollbar (Firefox & WebKit) */
+      /* Custom Scrollbar */
       * {
         scrollbar-width: thin;
-        scrollbar-color: rgba(147, 197, 253, 0.32) #06060a;
+        scrollbar-color: rgba(147, 197, 253, 0.28) #07080a;
       }
 
       ::-webkit-scrollbar {
@@ -63,21 +61,19 @@
       }
 
       ::-webkit-scrollbar-track {
-        background: #06060a;
-        border-left: 1px solid rgba(255, 255, 255, 0.04);
+        background: #07080a;
       }
 
       ::-webkit-scrollbar-thumb {
-        background: linear-gradient(180deg, rgba(147, 197, 253, 0.45), rgba(59, 130, 246, 0.28));
+        background: rgba(147, 197, 253, 0.28);
         border-radius: 999px;
-        border: 2px solid #06060a;
+        border: 2px solid #07080a;
       }
 
       ::-webkit-scrollbar-thumb:hover {
-        background: linear-gradient(180deg, rgba(191, 219, 254, 0.8), rgba(96, 165, 250, 0.55));
+        background: rgba(147, 197, 253, 0.55);
       }
 
-      /* Custom Focus Ring */
       :focus-visible {
         outline: 2px solid rgba(96, 165, 250, 0.72);
         outline-offset: 3px;
@@ -100,16 +96,26 @@
         position: relative;
       }
 
+      /* Use custom cursor ONLY on desktop when modal is NOT open */
       @media (pointer: fine) {
-        body,
-        a,
-        button,
-        input {
+        body:not(.modal-open),
+        body:not(.modal-open) a,
+        body:not(.modal-open) button,
+        body:not(.modal-open) input {
           cursor: none;
         }
       }
 
-      /* Ambient Interactive Spatial Canvas + Architectural Grid + Grain */
+      body.modal-open {
+        overflow: hidden;
+      }
+
+      body.modal-open .cursor {
+        opacity: 0 !important;
+        visibility: hidden;
+      }
+
+      /* Subtle Ambient Canvas */
       #ambientCanvas {
         position: fixed;
         inset: 0;
@@ -119,48 +125,25 @@
         pointer-events: none;
       }
 
-      .arch-grid {
-        position: fixed;
-        inset: 0;
-        z-index: 0;
-        pointer-events: none;
-        background-image:
-          linear-gradient(to right, rgba(244, 239, 230, 0.024) 1px, transparent 1px),
-          linear-gradient(to bottom, rgba(244, 239, 230, 0.024) 1px, transparent 1px);
-        background-size: 96px 96px;
-        mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 20%, transparent 90%);
-        -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 20%, transparent 90%);
-      }
-
-      .noise-overlay {
-        position: fixed;
-        inset: 0;
-        z-index: 1;
-        pointer-events: none;
-        opacity: 0.032;
-        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      }
-
       .scroll-progress {
         position: fixed;
         top: 0;
         left: 0;
         height: 2px;
         width: 0%;
-        background: linear-gradient(90deg, var(--gold-deep), var(--gold), var(--gold-soft));
-        box-shadow: 0 0 12px rgba(229, 185, 118, 0.45);
+        background: linear-gradient(90deg, var(--accent-deep), var(--accent), var(--accent-soft));
         z-index: 120;
         pointer-events: none;
       }
 
-      /* Custom Kinetic Cursor */
+      /* Custom Minimal Cursor */
       .cursor {
         position: fixed;
         inset: 0;
         pointer-events: none;
-        z-index: 220;
+        z-index: 130;
         opacity: 0;
-        transition: opacity 0.2s ease;
+        transition: opacity 0.18s ease;
       }
 
       .cursor.is-visible {
@@ -172,39 +155,38 @@
         width: 6px;
         height: 6px;
         border-radius: 50%;
-        background: var(--gold-soft);
+        background: var(--text);
         transform: translate(-50%, -50%);
-        transition: transform 0.2s var(--ease), opacity 0.2s ease;
+        transition: opacity 0.18s ease;
       }
 
       .cursor-orbit {
         position: fixed;
-        width: 34px;
-        height: 34px;
+        width: 32px;
+        height: 32px;
         border-radius: 50%;
-        border: 1px solid rgba(229, 185, 118, 0.42);
+        border: 1px solid rgba(255, 255, 255, 0.34);
         transform: translate(-50%, -50%);
         display: flex;
         align-items: center;
         justify-content: center;
         transition:
-          width 0.28s var(--ease),
-          height 0.28s var(--ease),
-          background 0.28s var(--ease),
-          border-color 0.28s var(--ease);
-        backdrop-filter: blur(2px);
+          width 0.24s var(--ease),
+          height 0.24s var(--ease),
+          background 0.24s var(--ease),
+          border-color 0.24s var(--ease);
       }
 
       .cursor-label {
         font-family: "JetBrains Mono", monospace;
         font-size: 9px;
         font-weight: 500;
-        letter-spacing: 0.1em;
+        letter-spacing: 0.08em;
         text-transform: uppercase;
-        color: #050507;
+        color: #07080a;
         opacity: 0;
-        transform: scale(0.8);
-        transition: opacity 0.2s ease, transform 0.2s var(--ease);
+        transform: scale(0.85);
+        transition: opacity 0.16s ease, transform 0.18s var(--ease);
         white-space: nowrap;
       }
 
@@ -213,12 +195,11 @@
       }
 
       .cursor.is-hover .cursor-orbit {
-        width: 70px;
-        height: 28px;
+        width: 66px;
+        height: 26px;
         border-radius: 999px;
-        background: var(--gold-soft);
-        border-color: var(--gold-soft);
-        box-shadow: 0 6px 24px rgba(229, 185, 118, 0.35);
+        background: var(--text);
+        border-color: var(--text);
       }
 
       .cursor.is-hover .cursor-label {
@@ -226,113 +207,73 @@
         transform: scale(1);
       }
 
-      /* Layout Shell */
+      /* Shell */
       .shell {
         position: relative;
         z-index: 2;
-        max-width: 1380px;
+        max-width: 1360px;
         margin: 0 auto;
         padding: 0 28px;
       }
 
-      /* Floating Top Navbar */
+      /* Topbar */
       .topbar {
         position: sticky;
         top: 16px;
         z-index: 60;
         margin: 16px auto 0;
-        max-width: 1324px;
+        max-width: 1304px;
         padding: 10px 14px 10px 20px;
         border-radius: 999px;
-        background: rgba(11, 11, 15, 0.74);
-        backdrop-filter: blur(22px) saturate(150%);
-        -webkit-backdrop-filter: blur(22px) saturate(150%);
+        background: rgba(13, 15, 19, 0.78);
+        backdrop-filter: blur(20px) saturate(150%);
+        -webkit-backdrop-filter: blur(20px) saturate(150%);
         border: 1px solid var(--border);
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 16px;
-        box-shadow: 0 20px 54px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(244, 239, 230, 0.06);
+        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
       }
 
       .brand {
         display: inline-flex;
         align-items: center;
-        gap: 11px;
+        gap: 10px;
         text-decoration: none;
         color: var(--text);
-        font-family: "Syne", sans-serif;
-        font-weight: 700;
-        font-size: 14px;
-        letter-spacing: -0.01em;
+        font-family: "Space Grotesk", sans-serif;
+        font-weight: 600;
+        font-size: 15px;
+        letter-spacing: -0.02em;
       }
 
       .brand-mark {
-        width: 28px;
-        height: 28px;
-        border-radius: 9px;
-        background: linear-gradient(135deg, rgba(229, 185, 118, 0.22), rgba(244, 239, 230, 0.06));
-        border: 1px solid rgba(229, 185, 118, 0.35);
+        width: 26px;
+        height: 26px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.14);
         display: grid;
         place-items: center;
-      }
-
-      .brand-dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: var(--emerald);
-        box-shadow: 0 0 12px var(--emerald);
-        animation: pulseDot 2.4s ease-in-out infinite;
-      }
-
-      @keyframes pulseDot {
-        0%,
-        100% {
-          opacity: 1;
-          transform: scale(1);
-        }
-        50% {
-          opacity: 0.45;
-          transform: scale(0.8);
-        }
       }
 
       .nav-links {
         display: flex;
         align-items: center;
-        gap: 26px;
+        gap: 28px;
       }
 
       .nav-link {
-        position: relative;
         color: var(--text-muted);
         text-decoration: none;
-        font-size: 13px;
+        font-size: 13.5px;
         font-weight: 500;
         transition: color 0.2s ease;
       }
 
-      .nav-link::after {
-        content: "";
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: -4px;
-        height: 1px;
-        background: var(--gold);
-        transform: scaleX(0);
-        transform-origin: right;
-        transition: transform 0.28s var(--ease);
-      }
-
       .nav-link:hover {
         color: var(--text);
-      }
-
-      .nav-link:hover::after {
-        transform: scaleX(1);
-        transform-origin: left;
       }
 
       .nav-actions {
@@ -358,118 +299,73 @@
         font-weight: 500;
         text-decoration: none;
         transition:
-          transform 0.25s var(--ease),
-          background 0.25s ease,
-          border-color 0.25s ease,
-          box-shadow 0.25s ease;
+          transform 0.22s var(--ease),
+          background 0.2s ease,
+          border-color 0.2s ease;
       }
 
       .btn-pill:hover {
         transform: translateY(-1px);
         background: var(--surface-strong);
-        border-color: var(--border-bright);
+        border-color: rgba(255, 255, 255, 0.2);
       }
 
       .btn-pill--solid {
-        background: #f5f7fa;
-        color: #050508;
-        border-color: #f5f7fa;
+        background: var(--text);
+        color: #07080a;
+        border-color: var(--text);
         font-weight: 600;
       }
 
       .btn-pill--solid:hover {
         background: #ffffff;
         border-color: #ffffff;
-        box-shadow: 0 10px 30px rgba(96, 165, 250, 0.24);
       }
 
       .btn-pill--lg {
-        height: 46px;
-        padding: 0 24px;
+        height: 44px;
+        padding: 0 22px;
         font-size: 14px;
       }
 
-      /* Hero Section */
+      /* Hero */
       .hero {
-        padding: 68px 0 42px;
+        padding: 64px 0 44px;
         display: grid;
-        grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
         align-items: center;
-        gap: 56px;
+        gap: 52px;
       }
 
-      .hero-eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        padding: 6px 14px 6px 10px;
-        border-radius: 999px;
-        background: rgba(96, 165, 250, 0.08);
-        border: 1px solid rgba(96, 165, 250, 0.24);
+      .hero-kicker {
         font-family: "JetBrains Mono", monospace;
-        font-size: 11px;
-        letter-spacing: 0.07em;
+        font-size: 11.5px;
+        letter-spacing: 0.1em;
         text-transform: uppercase;
-        color: var(--gold-soft);
-        margin-bottom: 24px;
+        color: var(--accent-soft);
+        margin-bottom: 18px;
       }
 
       .hero-title {
         margin: 0;
-        font-family: "Syne", sans-serif;
-        font-weight: 800;
-        font-size: clamp(44px, 5.6vw, 82px);
-        line-height: 0.95;
+        font-family: "Space Grotesk", sans-serif;
+        font-weight: 700;
+        font-size: clamp(42px, 5.2vw, 72px);
+        line-height: 1.01;
         letter-spacing: -0.04em;
+        color: var(--text);
       }
 
-      .hero-title .line {
-        display: block;
-        overflow: hidden;
-      }
-
-      .hero-title .line-inner {
-        display: inline-block;
-        animation: riseUp 0.9s var(--ease) backwards;
-      }
-
-      .hero-title .line:nth-child(2) .line-inner {
-        animation-delay: 0.1s;
-      }
-
-      .hero-title .line:nth-child(3) .line-inner {
-        animation-delay: 0.2s;
-      }
-
-      .hero-title .serif-italic {
-        font-family: "Instrument Serif", Georgia, serif;
-        font-weight: 400;
-        font-style: italic;
-        font-size: 1.13em;
-        letter-spacing: -0.02em;
-        background: linear-gradient(120deg, #ffffff 10%, #bfdbfe 55%, #60a5fa 95%);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-        padding-right: 8px;
-      }
-
-      @keyframes riseUp {
-        from {
-          opacity: 0;
-          transform: translateY(105%);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
+      .hero-title span {
+        color: var(--text-muted);
+        font-weight: 500;
       }
 
       .hero-sub {
-        margin: 24px 0 32px;
-        max-width: 540px;
-        font-size: 17px;
-        line-height: 1.65;
+        margin: 22px 0 30px;
+        max-width: 500px;
+        font-size: 16.5px;
+        line-height: 1.6;
         color: var(--text-muted);
       }
 
@@ -478,39 +374,12 @@
         flex-wrap: wrap;
         align-items: center;
         gap: 12px;
-        margin-bottom: 36px;
       }
 
-      .hero-metrics {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 16px;
-        max-width: 480px;
-        padding-top: 24px;
-        border-top: 1px solid var(--border);
-      }
-
-      .metric-val {
-        font-family: "Syne", sans-serif;
-        font-size: 26px;
-        font-weight: 700;
-        letter-spacing: -0.03em;
-        color: var(--gold-soft);
-      }
-
-      .metric-label {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 11px;
-        color: var(--text-dim);
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
-        margin-top: 2px;
-      }
-
-      /* Interactive 3D Spatial Deck (Hero Right) */
+      /* Hero Interactive Stage */
       .hero-stage {
         position: relative;
-        height: 460px;
+        height: 420px;
         perspective: 1400px;
         display: flex;
         align-items: center;
@@ -518,31 +387,12 @@
         overflow: hidden;
       }
 
-      .stage-reticle {
-        position: absolute;
-        inset: 14px;
-        border-radius: 28px;
-        border: 1px dashed rgba(244, 239, 230, 0.08);
-        pointer-events: none;
-      }
-
-      .stage-coord {
-        position: absolute;
-        top: 24px;
-        left: 28px;
-        font-family: "JetBrains Mono", monospace;
-        font-size: 10px;
-        letter-spacing: 0.1em;
-        color: var(--text-dim);
-        pointer-events: none;
-      }
-
       .stage-glow {
         position: absolute;
-        width: 420px;
-        height: 420px;
+        width: 380px;
+        height: 380px;
         border-radius: 50%;
-        background: radial-gradient(circle, rgba(229, 185, 118, 0.25) 0%, rgba(184, 137, 70, 0.08) 45%, transparent 72%);
+        background: radial-gradient(circle, rgba(96, 165, 250, 0.2) 0%, transparent 70%);
         filter: blur(44px);
         pointer-events: none;
         transition: background 0.6s ease;
@@ -552,7 +402,7 @@
         position: relative;
         width: 100%;
         max-width: 500px;
-        height: 345px;
+        height: 335px;
         transform-style: preserve-3d;
         transition: transform 0.25s var(--ease);
       }
@@ -560,16 +410,15 @@
       .deck-card {
         position: absolute;
         inset: 0;
-        border-radius: 22px;
+        border-radius: 20px;
         overflow: hidden;
-        border: 1px solid rgba(244, 239, 230, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.14);
         background: var(--bg-card);
-        box-shadow: 0 34px 85px rgba(0, 0, 0, 0.72);
+        box-shadow: 0 30px 76px rgba(0, 0, 0, 0.65);
         transition:
-          transform 0.65s var(--ease),
-          opacity 0.55s ease,
-          filter 0.55s ease,
-          border-color 0.3s ease;
+          transform 0.6s var(--ease),
+          opacity 0.5s ease,
+          filter 0.5s ease;
         user-select: none;
       }
 
@@ -583,8 +432,8 @@
       .deck-card-meta {
         position: absolute;
         inset: auto 0 0 0;
-        padding: 52px 20px 18px;
-        background: linear-gradient(to top, rgba(5, 5, 7, 0.95) 18%, rgba(5, 5, 7, 0.5) 65%, transparent);
+        padding: 48px 20px 18px;
+        background: linear-gradient(to top, rgba(7, 8, 10, 0.94) 18%, rgba(7, 8, 10, 0.48) 65%, transparent);
         display: flex;
         align-items: flex-end;
         justify-content: space-between;
@@ -596,20 +445,20 @@
         font-size: 10px;
         letter-spacing: 0.08em;
         text-transform: uppercase;
-        color: var(--gold-soft);
+        color: var(--accent-soft);
         margin-bottom: 4px;
       }
 
       .deck-card-title {
-        font-family: "Syne", sans-serif;
+        font-family: "Space Grotesk", sans-serif;
         font-size: 18px;
-        font-weight: 700;
+        font-weight: 600;
         letter-spacing: -0.02em;
       }
 
       .deck-controls {
         position: absolute;
-        bottom: 18px;
+        bottom: 12px;
         left: 50%;
         transform: translateX(-50%);
         display: flex;
@@ -617,9 +466,9 @@
         gap: 10px;
         padding: 6px 12px;
         border-radius: 999px;
-        background: rgba(11, 11, 15, 0.84);
+        background: rgba(13, 15, 19, 0.85);
         border: 1px solid var(--border);
-        backdrop-filter: blur(14px);
+        backdrop-filter: blur(12px);
         z-index: 10;
       }
 
@@ -633,28 +482,27 @@
         display: grid;
         place-items: center;
         font-size: 13px;
-        transition: background 0.2s ease, border-color 0.2s ease;
+        transition: background 0.2s ease;
       }
 
       .deck-btn:hover {
         background: var(--surface-strong);
-        border-color: var(--border-bright);
       }
 
       .deck-counter {
         font-family: "JetBrains Mono", monospace;
         font-size: 11px;
-        color: var(--gold-soft);
+        color: var(--text-muted);
         min-width: 44px;
         text-align: center;
       }
 
-      /* Kinetic Marquee */
+      /* Marquee */
       .marquee-wrap {
-        margin: 18px 0 56px;
+        margin: 12px 0 52px;
         border-top: 1px solid var(--border);
         border-bottom: 1px solid var(--border);
-        padding: 14px 0;
+        padding: 13px 0;
         overflow: hidden;
         mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
         -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
@@ -664,7 +512,7 @@
         display: flex;
         width: max-content;
         gap: 32px;
-        animation: marquee 42s linear infinite;
+        animation: marquee 44s linear infinite;
       }
 
       .marquee-wrap:hover .marquee-track {
@@ -684,14 +532,14 @@
       }
 
       .marquee-item:hover {
-        color: var(--gold-soft);
+        color: var(--text);
       }
 
       .marquee-sep {
         width: 4px;
         height: 4px;
         border-radius: 50%;
-        background: var(--gold);
+        background: var(--accent);
       }
 
       @keyframes marquee {
@@ -703,16 +551,15 @@
         }
       }
 
-      /* Featured Spotlight Cinema Banner */
+      /* Featured Spotlight */
       .spotlight {
         position: relative;
-        margin-bottom: 64px;
-        border-radius: 26px;
+        margin-bottom: 56px;
+        border-radius: 24px;
         border: 1px solid var(--border);
-        background: linear-gradient(145deg, rgba(244, 239, 230, 0.035), rgba(244, 239, 230, 0.008));
-        padding: 30px;
+        background: var(--bg-elev);
+        padding: 28px;
         overflow: hidden;
-        box-shadow: inset 0 1px 0 rgba(244, 239, 230, 0.05);
       }
 
       .spotlight::before {
@@ -720,7 +567,7 @@
         position: absolute;
         inset: -1px;
         border-radius: inherit;
-        background: radial-gradient(680px circle at 82% 50%, color-mix(in srgb, var(--spot-color) 18%, transparent), transparent 65%);
+        background: radial-gradient(640px circle at 82% 50%, color-mix(in srgb, var(--spot-color) 16%, transparent), transparent 65%);
         pointer-events: none;
         transition: background 0.6s ease;
       }
@@ -730,43 +577,40 @@
         z-index: 1;
         display: grid;
         grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-        gap: 36px;
+        gap: 34px;
         align-items: center;
       }
 
       .spot-kicker {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
         font-family: "JetBrains Mono", monospace;
         font-size: 11px;
         letter-spacing: 0.08em;
         text-transform: uppercase;
         color: var(--spot-color);
-        margin-bottom: 14px;
+        margin-bottom: 12px;
       }
 
       .spot-title {
         margin: 0 0 12px;
-        font-family: "Syne", sans-serif;
-        font-size: clamp(26px, 3vw, 38px);
+        font-family: "Space Grotesk", sans-serif;
+        font-size: clamp(26px, 3vw, 36px);
         font-weight: 700;
         line-height: 1.08;
         letter-spacing: -0.03em;
       }
 
       .spot-desc {
-        margin: 0 0 22px;
+        margin: 0 0 20px;
         font-size: 15px;
-        line-height: 1.65;
+        line-height: 1.6;
         color: var(--text-muted);
       }
 
       .spot-tags {
         display: flex;
         flex-wrap: wrap;
-        gap: 8px;
-        margin-bottom: 26px;
+        gap: 7px;
+        margin-bottom: 24px;
       }
 
       .tag {
@@ -790,7 +634,7 @@
         display: flex;
         align-items: center;
         gap: 8px;
-        margin-top: 26px;
+        margin-top: 24px;
       }
 
       .spot-dot {
@@ -799,23 +643,23 @@
         border-radius: 999px;
         border: none;
         padding: 0;
-        background: rgba(244, 239, 230, 0.14);
+        background: rgba(255, 255, 255, 0.14);
         transition: width 0.35s var(--ease), background 0.35s ease;
       }
 
       .spot-dot.active {
-        width: 48px;
+        width: 46px;
         background: var(--spot-color);
       }
 
       .spot-visual {
         position: relative;
         aspect-ratio: 16 / 10;
-        border-radius: 18px;
+        border-radius: 16px;
         overflow: hidden;
-        border: 1px solid rgba(244, 239, 230, 0.14);
-        background: #07070a;
-        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: #07080a;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
       }
 
       .spot-visual img {
@@ -823,7 +667,7 @@
         height: 100%;
         object-fit: cover;
         display: block;
-        transition: transform 0.7s var(--ease), opacity 0.35s ease;
+        transition: transform 0.65s var(--ease);
       }
 
       .spot-visual:hover img {
@@ -833,21 +677,20 @@
       /* Sticky Command Dock */
       .command-dock {
         position: sticky;
-        top: 78px;
+        top: 76px;
         z-index: 45;
-        margin-bottom: 26px;
+        margin-bottom: 24px;
         padding: 10px 14px;
         border-radius: 18px;
-        background: rgba(11, 11, 15, 0.82);
-        backdrop-filter: blur(20px) saturate(150%);
-        -webkit-backdrop-filter: blur(20px) saturate(150%);
+        background: rgba(13, 15, 19, 0.84);
+        backdrop-filter: blur(18px) saturate(150%);
+        -webkit-backdrop-filter: blur(18px) saturate(150%);
         border: 1px solid var(--border);
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
         gap: 12px;
-        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
       }
 
       .filter-bar {
@@ -867,8 +710,8 @@
         bottom: 4px;
         left: 4px;
         border-radius: 999px;
-        background: #f5f7fa;
-        transition: transform 0.32s var(--ease), width 0.32s var(--ease);
+        background: var(--text);
+        transition: transform 0.3s var(--ease), width 0.3s var(--ease);
         z-index: 0;
       }
 
@@ -887,7 +730,7 @@
       }
 
       .filter-btn.active {
-        color: #050507;
+        color: #07080a;
         font-weight: 600;
       }
 
@@ -901,13 +744,13 @@
 
       .search-box {
         position: relative;
-        flex: 0 1 290px;
+        flex: 0 1 280px;
       }
 
       .search-box input {
         width: 100%;
         height: 36px;
-        padding: 0 38px 0 34px;
+        padding: 0 36px 0 34px;
         border-radius: 999px;
         border: 1px solid var(--border);
         background: var(--surface);
@@ -936,7 +779,7 @@
         left: 12px;
         top: 50%;
         transform: translateY(-50%);
-        color: var(--gold);
+        color: var(--text-dim);
         font-size: 13px;
         pointer-events: none;
       }
@@ -949,7 +792,7 @@
         padding: 2px 6px;
         border-radius: 5px;
         border: 1px solid var(--border);
-        background: rgba(244, 239, 230, 0.04);
+        background: rgba(255, 255, 255, 0.04);
         font-family: "JetBrains Mono", monospace;
         font-size: 10px;
         color: var(--text-dim);
@@ -976,11 +819,10 @@
       }
 
       .view-btn.active {
-        background: rgba(229, 185, 118, 0.16);
-        color: var(--gold-soft);
+        background: rgba(96, 165, 250, 0.16);
+        color: var(--accent-soft);
       }
 
-      /* Gallery Header Meta */
       .gallery-meta {
         display: flex;
         align-items: center;
@@ -993,12 +835,12 @@
         letter-spacing: 0.08em;
       }
 
-      /* Gallery Grid */
+      /* Grid */
       .grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 22px;
-        margin-bottom: 96px;
+        margin-bottom: 92px;
       }
 
       .grid.is-list {
@@ -1010,20 +852,19 @@
         --mx: 50%;
         --my: 50%;
         position: relative;
-        border-radius: 20px;
+        border-radius: 18px;
         border: 1px solid var(--border);
         background: var(--bg-card);
         overflow: hidden;
         display: flex;
         flex-direction: column;
         opacity: 0;
-        transform: translateY(24px);
-        transform-style: preserve-3d;
+        transform: translateY(20px);
         transition:
-          opacity 0.6s var(--ease),
-          transform 0.5s var(--ease),
-          border-color 0.3s ease,
-          box-shadow 0.35s var(--ease);
+          opacity 0.55s var(--ease),
+          transform 0.45s var(--ease),
+          border-color 0.25s ease,
+          box-shadow 0.3s var(--ease);
       }
 
       .card.visible {
@@ -1035,16 +876,17 @@
         content: "";
         position: absolute;
         inset: 0;
-        background: radial-gradient(420px circle at var(--mx) var(--my), rgba(96, 165, 250, 0.14), transparent 52%);
+        background: radial-gradient(380px circle at var(--mx) var(--my), rgba(96, 165, 250, 0.12), transparent 52%);
         opacity: 0;
-        transition: opacity 0.35s ease;
+        transition: opacity 0.3s ease;
         pointer-events: none;
         z-index: 0;
       }
 
       .card:hover {
         border-color: var(--border-bright);
-        box-shadow: 0 28px 66px rgba(0, 0, 0, 0.62);
+        transform: translateY(-3px);
+        box-shadow: 0 24px 56px rgba(0, 0, 0, 0.55);
       }
 
       .card:hover::before {
@@ -1061,7 +903,7 @@
       .thumb {
         position: relative;
         aspect-ratio: 16 / 10;
-        background: #07070a;
+        background: #07080a;
         overflow: hidden;
         border-bottom: 1px solid var(--border);
         z-index: 1;
@@ -1071,7 +913,6 @@
         width: 240px;
         flex-shrink: 0;
         border-radius: 12px;
-        border-bottom: none;
         border: 1px solid var(--border);
       }
 
@@ -1080,7 +921,7 @@
         height: 100%;
         object-fit: cover;
         display: block;
-        transition: transform 0.65s var(--ease), opacity 0.45s ease;
+        transition: transform 0.6s var(--ease), opacity 0.4s ease;
       }
 
       .thumb .alt-img {
@@ -1090,24 +931,24 @@
       }
 
       .card:hover .thumb .main-img {
-        transform: scale(1.045);
+        transform: scale(1.04);
       }
 
       .card:hover .thumb .alt-img {
         opacity: 1;
-        transform: scale(1.045);
+        transform: scale(1.04);
       }
 
       .thumb-overlay {
         position: absolute;
         inset: 0;
-        padding: 14px;
+        padding: 12px;
         display: flex;
         align-items: flex-end;
         justify-content: space-between;
-        background: linear-gradient(to top, rgba(5, 5, 7, 0.88) 0%, transparent 55%);
+        background: linear-gradient(to top, rgba(7, 8, 10, 0.86) 0%, transparent 55%);
         opacity: 0;
-        transition: opacity 0.25s ease;
+        transition: opacity 0.22s ease;
       }
 
       .card:hover .thumb-overlay {
@@ -1117,9 +958,9 @@
       .thumb-chip {
         padding: 6px 12px;
         border-radius: 999px;
-        border: 1px solid rgba(244, 239, 230, 0.24);
-        background: rgba(11, 11, 15, 0.84);
-        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        background: rgba(13, 15, 19, 0.85);
+        backdrop-filter: blur(8px);
         color: var(--text);
         font-size: 11.5px;
         font-weight: 500;
@@ -1128,14 +969,14 @@
       }
 
       .thumb-chip:hover {
-        background: var(--gold-soft);
-        color: #050507;
+        background: var(--text);
+        color: #07080a;
       }
 
       .card-body {
         position: relative;
         z-index: 1;
-        padding: 20px;
+        padding: 18px 20px 20px;
         display: flex;
         flex-direction: column;
         flex: 1;
@@ -1155,9 +996,9 @@
 
       .card-title {
         margin: 0;
-        font-family: "Syne", sans-serif;
+        font-family: "Space Grotesk", sans-serif;
         font-size: 17px;
-        font-weight: 700;
+        font-weight: 600;
         letter-spacing: -0.02em;
         line-height: 1.25;
       }
@@ -1165,8 +1006,7 @@
       .card-num {
         font-family: "JetBrains Mono", monospace;
         font-size: 11px;
-        color: var(--gold);
-        opacity: 0.72;
+        color: var(--text-dim);
         padding-top: 2px;
       }
 
@@ -1198,7 +1038,7 @@
         align-items: center;
         justify-content: center;
         height: 34px;
-        padding: 0 13px;
+        padding: 0 12px;
         border-radius: 10px;
         font-family: inherit;
         font-size: 12.5px;
@@ -1209,16 +1049,15 @@
       }
 
       .btn-primary {
-        background: #f5f7fa;
-        color: #050508;
-        border-color: #f5f7fa;
+        background: var(--text);
+        color: #07080a;
+        border-color: var(--text);
         font-weight: 600;
         flex: 1;
       }
 
       .btn-primary:hover {
         background: #ffffff;
-        box-shadow: 0 8px 24px rgba(96, 165, 250, 0.22);
         transform: translateY(-1px);
       }
 
@@ -1229,19 +1068,19 @@
 
       .btn-secondary:hover {
         background: var(--surface-strong);
-        border-color: var(--border-bright);
+        border-color: rgba(255, 255, 255, 0.22);
       }
 
       .empty {
         grid-column: 1 / -1;
         text-align: center;
         padding: 64px 24px;
-        border-radius: 20px;
+        border-radius: 18px;
         border: 1px dashed var(--border);
         color: var(--text-muted);
       }
 
-      /* Custom Back-to-Top Orbital Ring */
+      /* Back to top ring */
       .to-top {
         position: fixed;
         right: 24px;
@@ -1251,15 +1090,15 @@
         height: 44px;
         border-radius: 50%;
         border: 1px solid var(--border);
-        background: rgba(11, 11, 15, 0.85);
+        background: rgba(13, 15, 19, 0.88);
         backdrop-filter: blur(12px);
-        color: var(--gold-soft);
+        color: var(--text);
         display: grid;
         place-items: center;
         opacity: 0;
         transform: translateY(12px);
         pointer-events: none;
-        transition: opacity 0.28s ease, transform 0.28s var(--ease), border-color 0.2s ease;
+        transition: opacity 0.25s ease, transform 0.25s var(--ease), border-color 0.2s ease;
       }
 
       .to-top.visible {
@@ -1281,20 +1120,21 @@
         pointer-events: none;
       }
 
-      /* Quick View Modal */
+      /* Quick View Modal (uses native cursor cleanly) */
       .modal {
         position: fixed;
         inset: 0;
-        z-index: 150;
-        background: rgba(3, 3, 5, 0.84);
-        backdrop-filter: blur(20px);
+        z-index: 200;
+        background: rgba(4, 5, 7, 0.85);
+        backdrop-filter: blur(18px);
         display: flex;
         align-items: center;
         justify-content: center;
         padding: 24px;
         opacity: 0;
         pointer-events: none;
-        transition: opacity 0.28s ease;
+        transition: opacity 0.24s ease;
+        cursor: auto;
       }
 
       .modal.open {
@@ -1302,18 +1142,27 @@
         pointer-events: auto;
       }
 
+      .modal * {
+        cursor: auto;
+      }
+
+      .modal a,
+      .modal button {
+        cursor: pointer;
+      }
+
       .modal-card {
         width: min(1240px, 100%);
-        height: min(86vh, 860px);
-        border-radius: 22px;
-        border: 1px solid var(--border-bright);
+        height: min(88vh, 880px);
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
         background: var(--bg-elev);
         display: flex;
         flex-direction: column;
         overflow: hidden;
-        transform: translateY(14px) scale(0.985);
-        transition: transform 0.35s var(--ease);
-        box-shadow: 0 40px 120px rgba(0, 0, 0, 0.82);
+        transform: translateY(12px) scale(0.988);
+        transition: transform 0.3s var(--ease);
+        box-shadow: 0 36px 110px rgba(0, 0, 0, 0.82);
       }
 
       .modal.open .modal-card {
@@ -1327,13 +1176,14 @@
         align-items: center;
         justify-content: space-between;
         gap: 12px;
-        background: rgba(244, 239, 230, 0.02);
+        background: rgba(255, 255, 255, 0.02);
       }
 
       .modal-title {
-        font-family: "Syne", sans-serif;
+        font-family: "Space Grotesk", sans-serif;
         font-size: 15px;
-        font-weight: 700;
+        font-weight: 600;
+        letter-spacing: -0.01em;
       }
 
       .modal-tabs {
@@ -1359,8 +1209,8 @@
 
       .modal-tab.active,
       .vp-btn.active {
-        background: linear-gradient(135deg, var(--gold-soft), var(--gold));
-        color: #050507;
+        background: var(--text);
+        color: #07080a;
         font-weight: 600;
       }
 
@@ -1375,9 +1225,9 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        background: #040406;
+        background: #050608;
         overflow: hidden;
-        padding: 0;
+        position: relative;
       }
 
       .modal-frame {
@@ -1385,7 +1235,7 @@
         height: 100%;
         border: none;
         background: #000;
-        transition: width 0.35s var(--ease), border-radius 0.35s ease;
+        transition: width 0.3s var(--ease), border-radius 0.3s ease;
       }
 
       .prompt-pane {
@@ -1393,7 +1243,7 @@
         flex: 1;
         overflow: auto;
         padding: 28px;
-        background: #08080c;
+        background: #090a0d;
       }
 
       .prompt-pane.active {
@@ -1407,7 +1257,7 @@
         font-family: "JetBrains Mono", monospace;
         font-size: 13px;
         line-height: 1.7;
-        color: #ded8ce;
+        color: #d6dbe4;
       }
 
       .modal-foot {
@@ -1417,7 +1267,7 @@
         align-items: center;
         justify-content: space-between;
         gap: 12px;
-        background: rgba(244, 239, 230, 0.02);
+        background: rgba(255, 255, 255, 0.02);
       }
 
       .degit-box {
@@ -1434,13 +1284,13 @@
         border-radius: 8px;
         background: var(--surface);
         border: 1px solid var(--border);
-        color: var(--gold-soft);
+        color: var(--accent-soft);
       }
 
       /* Footer */
       .footer {
         border-top: 1px solid var(--border);
-        padding: 40px 0 56px;
+        padding: 36px 0 52px;
         display: flex;
         flex-wrap: wrap;
         align-items: center;
@@ -1455,7 +1305,7 @@
         border-radius: 6px;
         background: var(--surface);
         border: 1px solid var(--border);
-        color: var(--gold-soft);
+        color: var(--accent-soft);
         font-family: "JetBrains Mono", monospace;
         font-size: 12px;
       }
@@ -1466,7 +1316,7 @@
       }
 
       .footer a:hover {
-        color: var(--gold-soft);
+        color: var(--text);
       }
 
       /* Responsive */
@@ -1474,10 +1324,10 @@
         .hero {
           grid-template-columns: 1fr;
           gap: 36px;
-          padding-top: 44px;
+          padding-top: 40px;
         }
         .hero-stage {
-          height: 390px;
+          height: 360px;
         }
         .spotlight-grid {
           grid-template-columns: 1fr;
@@ -1507,29 +1357,14 @@
           font-size: 15px;
           margin: 16px 0 24px;
         }
-        .hero-metrics {
-          gap: 12px;
-          padding-top: 18px;
-        }
-        .metric-val {
-          font-size: 21px;
-        }
         .hero-stage {
-          height: 290px;
-        }
-        .stage-reticle {
-          inset: 6px;
-          border-radius: 20px;
-        }
-        .stage-coord {
-          top: 16px;
-          left: 18px;
+          height: 270px;
         }
         .deck {
-          height: 215px;
+          height: 210px;
         }
         .deck-controls {
-          bottom: 10px;
+          bottom: 8px;
         }
         .spotlight {
           padding: 20px;
@@ -1607,8 +1442,6 @@
   </head>
   <body>
     <canvas id="ambientCanvas" aria-hidden="true"></canvas>
-    <div class="arch-grid" aria-hidden="true"></div>
-    <div class="noise-overlay" aria-hidden="true"></div>
     <div class="scroll-progress" id="scrollProgress"></div>
 
     <div class="cursor" id="cursor" aria-hidden="true">
@@ -1620,8 +1453,13 @@
 
     <nav class="topbar" aria-label="Primary navigation">
       <a class="brand" href="#top" data-cursor="Home">
-        <span class="brand-mark"><span class="brand-dot"></span></span>
-        <span>3DWeb Studio</span>
+        <span class="brand-mark">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 2L21 7v10l-9 5-9-5V7l9-5z" />
+            <path d="M12 22V12M12 12l9-5M12 12L3 7" />
+          </svg>
+        </span>
+        <span>3DWeb Index</span>
       </a>
       <div class="nav-links">
         <a class="nav-link" href="#spotlight" data-cursor="Jump">Featured</a>
@@ -1630,49 +1468,28 @@
       </div>
       <div class="nav-actions">
         <button class="btn-pill" id="randomBtn" type="button" data-cursor="Roll">Surprise Me</button>
-        <a class="btn-pill btn-pill--solid" href="#catalog" data-cursor="Browse">Explore 18</a>
+        <a class="btn-pill btn-pill--solid" href="#catalog" data-cursor="Browse">All 18 Templates</a>
       </div>
     </nav>
 
     <div class="shell" id="top">
       <header class="hero">
         <div>
-          <div class="hero-eyebrow">
-            <span class="brand-dot"></span>
-            <span id="countBadge">18 Live Templates · Self-Contained</span>
-          </div>
+          <div class="hero-kicker" id="countBadge">INDEX 2026 — 18 INTERACTIVE BUILDS</div>
           <h1 class="hero-title">
-            <span class="line"><span class="line-inner">Spatial Web</span></span>
-            <span class="line"><span class="line-inner"><span class="serif-italic">Crafted</span> in</span></span>
-            <span class="line"><span class="line-inner">Real-Time.</span></span>
+            Interactive Web, <span>Built in 3D &amp; Motion.</span>
           </h1>
           <p class="hero-sub">
-            A curated gallery of 18 production-ready 3D, WebGL2, shader, and kinetic scroll templates.
-            Every piece ships with its own live build, source directory, and recreation prompt.
+            A curated collection of 18 self-contained Three.js, WebGL2, shader, and kinetic scroll templates.
+            Every piece ships with its own live build, source code, and recreation prompt.
           </p>
           <div class="hero-cta">
-            <a class="btn-pill btn-pill--solid btn-pill--lg" href="#catalog" data-cursor="Explore">Browse All Templates</a>
-            <button class="btn-pill btn-pill--lg" id="heroSurpriseBtn" type="button" data-cursor="Launch">Launch Random Demo ↗</button>
-          </div>
-          <div class="hero-metrics">
-            <div>
-              <div class="metric-val">18</div>
-              <div class="metric-label">Live Builds</div>
-            </div>
-            <div>
-              <div class="metric-val">60fps</div>
-              <div class="metric-label">WebGL2 / Motion</div>
-            </div>
-            <div>
-              <div class="metric-val">1 Cmd</div>
-              <div class="metric-label">npx degit ready</div>
-            </div>
+            <a class="btn-pill btn-pill--solid btn-pill--lg" href="#catalog" data-cursor="Explore">Browse Collection</a>
+            <button class="btn-pill btn-pill--lg" id="heroSurpriseBtn" type="button" data-cursor="Launch">Open Random Demo ↗</button>
           </div>
         </div>
 
         <div class="hero-stage" id="heroStage">
-          <div class="stage-reticle" aria-hidden="true"></div>
-          <div class="stage-coord" aria-hidden="true">SPATIAL // DECK_05</div>
           <div class="stage-glow" id="stageGlow"></div>
           <div class="deck" id="heroDeck"></div>
           <div class="deck-controls">
@@ -1692,10 +1509,7 @@
       <section class="spotlight" id="spotlight" aria-label="Featured template spotlight">
         <div class="spotlight-grid">
           <div>
-            <div class="spot-kicker">
-              <span class="brand-dot" style="background: var(--spot-color); box-shadow: 0 0 12px var(--spot-color);"></span>
-              <span id="spotKicker">Featured Showcase · 01 / 05</span>
-            </div>
+            <div class="spot-kicker" id="spotKicker">Featured Showcase · 01 / 05</div>
             <h2 class="spot-title" id="spotTitle">Melto — Wrapped Ice Cream Cones</h2>
             <p class="spot-desc" id="spotDesc"></p>
             <div class="spot-tags" id="spotTags"></div>
@@ -1744,7 +1558,7 @@
 
       <footer class="footer">
         <div>
-          <strong style="color: var(--text);">3DWeb Studio</strong> — 18 self-contained interactive templates.
+          <strong style="color: var(--text);">3DWeb Index</strong> — 18 self-contained interactive templates.
         </div>
         <div>
           Clone any folder with <code>npx degit Jagadish-467/Website-Templates/&lt;folder&gt;</code> ·
@@ -1756,7 +1570,7 @@
 
     <button class="to-top" id="toTopBtn" type="button" aria-label="Back to top" data-cursor="Top">
       <svg viewBox="0 0 44 44" aria-hidden="true">
-        <circle cx="22" cy="22" r="20" fill="none" stroke="rgba(96,165,250,0.18)" stroke-width="1.5" />
+        <circle cx="22" cy="22" r="20" fill="none" stroke="rgba(147,197,253,0.18)" stroke-width="1.5" />
         <circle id="toTopRing" cx="22" cy="22" r="20" fill="none" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="125.6" stroke-dashoffset="125.6" stroke-linecap="round" />
       </svg>
       <span>↑</span>
@@ -1775,6 +1589,7 @@
             <button class="vp-btn active" type="button" data-width="100%">Desktop</button>
             <button class="vp-btn" type="button" data-width="768px">Tablet</button>
             <button class="vp-btn" type="button" data-width="390px">Mobile</button>
+            <button class="btn-pill" id="modalReloadBtn" type="button" title="Reload demo">↻ Reload</button>
             <a class="btn-pill btn-pill--solid" id="modalFullLink" href="#">Open Fullscreen ↗</a>
             <button class="btn-pill" id="modalClose" type="button" aria-label="Close modal">✕</button>
           </div>
@@ -1806,7 +1621,7 @@
           tags: ["Three.js", "React 19", "Tailwind"],
           cat: ["3d", "motion"],
           hasSection: true,
-          accent: "#e5b976",
+          accent: "#fbbf24",
         },
         {
           id: "melto-icecream-template",
@@ -1832,7 +1647,7 @@
           desc: "Live-cut smoked glass WebGL shards with cursor glow, shatter physics, and homography.",
           tags: ["Three.js", "WebGL", "Shaders"],
           cat: ["3d", "video"],
-          accent: "#7dd3fc",
+          accent: "#60a5fa",
         },
         {
           id: "iris-template",
@@ -1840,7 +1655,7 @@
           desc: "Interactive 3D robot mascot whose head, visor eyes, and pupils track your cursor.",
           tags: ["Three.js", "Bloom", "React 19"],
           cat: ["3d"],
-          accent: "#d8b4fe",
+          accent: "#a78bfa",
         },
         {
           id: "card-template",
@@ -1948,7 +1763,7 @@
         "iris-template",
       ].map((id) => TEMPLATES.find((t) => t.id === id));
 
-      // Populate kinetic marquee
+      // Marquee
       const marqueeTrack = document.getElementById("marqueeTrack");
       const marqueeHtml = TEMPLATES.map(
         (t) => `<a class="marquee-item" href="./${t.id}/"><span class="marquee-sep"></span><span>${t.title}</span></a>`
@@ -1988,24 +1803,24 @@
             card.style.zIndex = "5";
             card.style.filter = "brightness(1)";
           } else if (offset === 1) {
-            card.style.transform = "translate3d(34px, 16px, -40px) rotate(2.5deg) scale(0.94)";
+            card.style.transform = "translate3d(32px, 14px, -40px) rotate(2deg) scale(0.94)";
             card.style.opacity = "0.78";
             card.style.zIndex = "4";
             card.style.filter = "brightness(0.75)";
           } else if (offset === 2) {
-            card.style.transform = "translate3d(64px, 30px, -110px) rotate(5deg) scale(0.88)";
-            card.style.opacity = "0.48";
+            card.style.transform = "translate3d(58px, 26px, -110px) rotate(4deg) scale(0.88)";
+            card.style.opacity = "0.45";
             card.style.zIndex = "3";
             card.style.filter = "brightness(0.55)";
           } else {
-            card.style.transform = "translate3d(-30px, 16px, -140px) rotate(-2deg) scale(0.84)";
+            card.style.transform = "translate3d(-30px, 14px, -140px) rotate(-2deg) scale(0.84)";
             card.style.opacity = "0";
             card.style.zIndex = "1";
           }
         });
         deckCounter.textContent = `${String(deckIndex + 1).padStart(2, "0")} / 0${total}`;
         const cur = FEATURED[deckIndex];
-        stageGlow.style.background = `radial-gradient(circle, ${cur.accent || "#e5b976"}3d 0%, rgba(184, 137, 70, 0.08) 48%, transparent 72%)`;
+        stageGlow.style.background = `radial-gradient(circle, ${cur.accent || "#60a5fa"}33 0%, transparent 72%)`;
       }
 
       heroDeck.addEventListener("click", () => openPreview(FEATURED[deckIndex].id, "live"));
@@ -2027,7 +1842,7 @@
         const r = heroStage.getBoundingClientRect();
         const nx = (e.clientX - r.left) / r.width - 0.5;
         const ny = (e.clientY - r.top) / r.height - 0.5;
-        heroDeck.style.transform = `rotateY(${nx * 14}deg) rotateX(${-ny * 10}deg)`;
+        heroDeck.style.transform = `rotateY(${nx * 12}deg) rotateX(${-ny * 9}deg)`;
       });
 
       heroStage.addEventListener("pointerleave", () => {
@@ -2036,11 +1851,13 @@
 
       updateDeck();
       setInterval(() => {
-        deckIndex = (deckIndex + 1) % FEATURED.length;
-        updateDeck();
+        if (!document.body.classList.contains("modal-open")) {
+          deckIndex = (deckIndex + 1) % FEATURED.length;
+          updateDeck();
+        }
       }, 5200);
 
-      // Spotlight Logic
+      // Spotlight
       let spotIndex = 0;
       const spotKicker = document.getElementById("spotKicker");
       const spotTitle = document.getElementById("spotTitle");
@@ -2056,7 +1873,7 @@
       function renderSpotlight(idx) {
         spotIndex = idx;
         const t = FEATURED[idx];
-        document.documentElement.style.setProperty("--spot-color", t.accent || "#e5b976");
+        document.documentElement.style.setProperty("--spot-color", t.accent || "#60a5fa");
         spotKicker.textContent = `Featured Showcase · 0${idx + 1} / 0${FEATURED.length}`;
         spotTitle.textContent = t.title;
         spotDesc.textContent = t.desc;
@@ -2074,7 +1891,9 @@
       }
 
       setInterval(() => {
-        renderSpotlight((spotIndex + 1) % FEATURED.length);
+        if (!document.body.classList.contains("modal-open")) {
+          renderSpotlight((spotIndex + 1) % FEATURED.length);
+        }
       }, 6500);
 
       // Catalog Grid / List + Filter + Search
@@ -2083,7 +1902,6 @@
       const searchKbd = document.getElementById("searchKbd");
       const filterBtns = document.querySelectorAll(".filter-btn");
       const filterIndicator = document.getElementById("filterIndicator");
-      const countBadge = document.getElementById("countBadge");
       const resultsCount = document.getElementById("resultsCount");
       let activeFilter = "all";
 
@@ -2128,7 +1946,6 @@
           return matchesCat && matchesQ;
         });
 
-        countBadge.textContent = `${TEMPLATES.length} Live Templates · Self-Contained`;
         resultsCount.textContent = `Showing ${items.length} of ${TEMPLATES.length} templates`;
 
         if (!items.length) {
@@ -2176,32 +1993,14 @@
         observeCards();
       }
 
-      // Card specular light + gentle 3D tilt
       grid.addEventListener("pointermove", (e) => {
         const card = e.target.closest(".card");
         if (!card || grid.classList.contains("is-list")) return;
         const r = card.getBoundingClientRect();
-        const x = e.clientX - r.left;
-        const y = e.clientY - r.top;
-        card.style.setProperty("--mx", `${x}px`);
-        card.style.setProperty("--my", `${y}px`);
-        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          const rx = ((y / r.height) - 0.5) * -4;
-          const ry = ((x / r.width) - 0.5) * 4;
-          card.style.transform = `perspective(900px) translateY(-4px) rotateX(${rx}deg) rotateY(${ry}deg)`;
-        }
+        card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+        card.style.setProperty("--my", `${e.clientY - r.top}px`);
       });
 
-      grid.addEventListener(
-        "pointerleave",
-        (e) => {
-          const card = e.target.closest(".card");
-          if (card) card.style.transform = "";
-        },
-        true
-      );
-
-      // View toggle
       const viewGridBtn = document.getElementById("viewGridBtn");
       const viewListBtn = document.getElementById("viewListBtn");
       viewGridBtn.addEventListener("click", () => {
@@ -2215,17 +2014,20 @@
         viewGridBtn.classList.remove("active");
       });
 
-      // Modal Logic
+      // Quick View Modal (fixes cursor freeze + preserves native iframe interaction)
       const modal = document.getElementById("previewModal");
       const modalTitle = document.getElementById("modalTitle");
       const modalFrame = document.getElementById("modalFrame");
       const modalFullLink = document.getElementById("modalFullLink");
+      const modalReloadBtn = document.getElementById("modalReloadBtn");
       const livePane = document.getElementById("livePane");
       const promptPane = document.getElementById("promptPane");
       const promptText = document.getElementById("promptText");
       const degitCmd = document.getElementById("degitCmd");
       const copyPromptBtn = document.getElementById("copyPromptBtn");
       const copyDegitBtn = document.getElementById("copyDegitBtn");
+      const cursorEl = document.getElementById("cursor");
+      let currentModalId = null;
 
       function setModalTab(tab) {
         document.querySelectorAll(".modal-tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
@@ -2241,12 +2043,18 @@
       async function openPreview(id, tab = "live") {
         const t = TEMPLATES.find((x) => x.id === id);
         if (!t) return;
+        currentModalId = t.id;
         modalTitle.textContent = t.title;
         modalFullLink.href = `./${t.id}/`;
         degitCmd.textContent = `npx degit Jagadish-467/Website-Templates/${t.id} my-${t.id}`;
         modalFrame.src = `./${t.id}/`;
         setModalTab(tab);
+
+        // Immediately hide parent custom cursor & restore native cursor for modal/iframe
+        cursorEl.classList.remove("is-visible", "is-hover");
+        document.body.classList.add("modal-open");
         modal.classList.add("open");
+
         promptText.textContent = "Loading prompt...";
         try {
           const res = await fetch(`./${t.id}/prompt.md`);
@@ -2258,8 +2066,16 @@
 
       function closePreview() {
         modal.classList.remove("open");
+        document.body.classList.remove("modal-open");
         modalFrame.src = "about:blank";
+        currentModalId = null;
       }
+
+      modalReloadBtn.addEventListener("click", () => {
+        if (currentModalId) {
+          modalFrame.src = `./${currentModalId}/?t=${Date.now()}`;
+        }
+      });
 
       document.getElementById("modalClose").addEventListener("click", closePreview);
       modal.addEventListener("click", (e) => {
@@ -2275,8 +2091,8 @@
           document.querySelectorAll(".vp-btn").forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
           modalFrame.style.width = btn.dataset.width;
-          modalFrame.style.borderRadius = btn.dataset.width === "100%" ? "0" : "16px";
-          modalFrame.style.border = btn.dataset.width === "100%" ? "none" : "1px solid rgba(229,185,118,0.28)";
+          modalFrame.style.borderRadius = btn.dataset.width === "100%" ? "0" : "14px";
+          modalFrame.style.border = btn.dataset.width === "100%" ? "none" : "1px solid rgba(255,255,255,0.14)";
         });
       });
 
@@ -2336,7 +2152,7 @@
         moveIndicator(document.querySelector(".filter-btn.active"));
       });
 
-      // Scroll progress hairline & Back-to-top Orbital Ring
+      // Scroll progress & Back-to-top ring
       const scrollProgress = document.getElementById("scrollProgress");
       const toTopBtn = document.getElementById("toTopBtn");
       const toTopRing = document.getElementById("toTopRing");
@@ -2354,7 +2170,7 @@
         { passive: true }
       );
 
-      // Ambient Interactive Spatial Particle + Champagne Aurora Field
+      // Ambient Particles + Soft Radial Field
       (() => {
         const canvas = document.getElementById("ambientCanvas");
         const ctx = canvas.getContext("2d");
@@ -2373,13 +2189,13 @@
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         }
 
-        const stars = Array.from({ length: 68 }, () => ({
+        const stars = Array.from({ length: 56 }, () => ({
           x: Math.random(),
           y: Math.random(),
-          r: 0.7 + Math.random() * 1.4,
-          vx: (Math.random() - 0.5) * 0.00016,
-          vy: (Math.random() - 0.5) * 0.00016,
-          a: 0.14 + Math.random() * 0.38,
+          r: 0.6 + Math.random() * 1.2,
+          vx: (Math.random() - 0.5) * 0.00014,
+          vy: (Math.random() - 0.5) * 0.00014,
+          a: 0.12 + Math.random() * 0.32,
         }));
 
         window.addEventListener(
@@ -2399,16 +2215,10 @@
           mouse.y += (mouse.ty - mouse.y) * 0.05;
           ctx.clearRect(0, 0, w, h);
 
-          const g1 = ctx.createRadialGradient(w * (0.24 + mouse.x * 0.14), h * (0.18 + mouse.y * 0.1), 0, w * 0.3, h * 0.2, Math.max(w, h) * 0.55);
-          g1.addColorStop(0, "rgba(96, 165, 250, 0.12)");
-          g1.addColorStop(1, "rgba(5, 5, 8, 0)");
+          const g1 = ctx.createRadialGradient(w * (0.25 + mouse.x * 0.12), h * (0.18 + mouse.y * 0.08), 0, w * 0.3, h * 0.2, Math.max(w, h) * 0.55);
+          g1.addColorStop(0, "rgba(96, 165, 250, 0.08)");
+          g1.addColorStop(1, "rgba(7, 8, 10, 0)");
           ctx.fillStyle = g1;
-          ctx.fillRect(0, 0, w, h);
-
-          const g2 = ctx.createRadialGradient(w * (0.8 - mouse.x * 0.12), h * 0.34, 0, w * 0.78, h * 0.34, Math.max(w, h) * 0.48);
-          g2.addColorStop(0, "rgba(191, 219, 254, 0.06)");
-          g2.addColorStop(1, "rgba(5, 5, 8, 0)");
-          ctx.fillStyle = g2;
           ctx.fillRect(0, 0, w, h);
 
           for (const s of stars) {
@@ -2416,8 +2226,8 @@
               s.x = (s.x + s.vx + 1) % 1;
               s.y = (s.y + s.vy + 1) % 1;
             }
-            const px = s.x * w + (mouse.x - 0.5) * 28 * s.r;
-            const py = s.y * h + (mouse.y - 0.5) * 28 * s.r;
+            const px = s.x * w + (mouse.x - 0.5) * 22 * s.r;
+            const py = s.y * h + (mouse.y - 0.5) * 22 * s.r;
             ctx.beginPath();
             ctx.arc(px, py, s.r, 0, Math.PI * 2);
             ctx.fillStyle = `rgba(219, 234, 254, ${s.a})`;
@@ -2430,7 +2240,7 @@
         draw();
       })();
 
-      // Custom Minimal Orbit Cursor
+      // Custom Minimal Orbit Cursor (never freezes on modal/iframe/window leave)
       (() => {
         const cursor = document.getElementById("cursor");
         const cursorDot = document.getElementById("cursorDot");
@@ -2446,6 +2256,10 @@
         window.addEventListener(
           "pointermove",
           (e) => {
+            if (document.body.classList.contains("modal-open")) {
+              cursor.classList.remove("is-visible", "is-hover");
+              return;
+            }
             mouse.x = e.clientX;
             mouse.y = e.clientY;
             if (orbit.x < -1000) {
@@ -2467,12 +2281,13 @@
           { passive: true }
         );
 
-        document.addEventListener("mouseleave", () => cursor.classList.remove("is-visible"));
+        document.addEventListener("mouseleave", () => cursor.classList.remove("is-visible", "is-hover"));
+        window.addEventListener("blur", () => cursor.classList.remove("is-visible", "is-hover"));
 
         function loop() {
-          if (orbit.x > -1000) {
-            orbit.x += (mouse.x - orbit.x) * 0.18;
-            orbit.y += (mouse.y - orbit.y) * 0.18;
+          if (orbit.x > -1000 && !document.body.classList.contains("modal-open")) {
+            orbit.x += (mouse.x - orbit.x) * 0.2;
+            orbit.y += (mouse.y - orbit.y) * 0.2;
             cursorOrbit.style.left = `${orbit.x}px`;
             cursorOrbit.style.top = `${orbit.y}px`;
           }
