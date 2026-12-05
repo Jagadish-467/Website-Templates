@@ -349,14 +349,24 @@ export default function App() {
         const backVid = backVideosRefs.current[i];
 
         if (absOffset > 2.8) {
-          if (card.style.display !== 'none') card.style.display = 'none';
+          if (card.style.visibility !== 'hidden') {
+            card.style.visibility = 'hidden';
+            card.style.pointerEvents = 'none';
+          }
           if (frontVid && !frontVid.paused) frontVid.pause();
           if (backVid && !backVid.paused) backVid.pause();
           continue;
         } else {
-          if (card.style.display !== 'block') card.style.display = 'block';
-          // Ensure front video plays for visible cards
-          if (frontVid && frontVid.paused) frontVid.play().catch(() => {});
+          if (card.style.visibility !== 'visible') {
+            card.style.visibility = 'visible';
+            card.style.pointerEvents = 'auto';
+          }
+          // Ensure front video plays only for the active/adjacent cards
+          if (absOffset < 1.2) {
+            if (frontVid && frontVid.paused) frontVid.play().catch(() => {});
+          } else if (frontVid && !frontVid.paused) {
+            frontVid.pause();
+          }
         }
 
         let y = 0;
@@ -550,7 +560,7 @@ export default function App() {
                         loop
                         muted
                         playsInline
-                        preload="auto"
+                        preload="metadata"
                         className="absolute inset-0 w-full h-full object-cover rounded-[16px]"
                       />
 
@@ -639,8 +649,8 @@ export default function App() {
 
                         {/* Double intersecting circle Brand Logo - Bottom Right */}
                         <div className="absolute right-5 sm:right-6 bottom-5 sm:bottom-6 flex -space-x-3 items-center opacity-90 drop-shadow-sm">
-                          <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-white/20 backdrop-blur-[2px] border border-white/20" />
-                          <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-white/40 backdrop-blur-[2px] border border-white/20" />
+                          <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-white/20 border border-white/25" />
+                          <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-white/40 border border-white/25" />
                         </div>
                       </div>
                     </div>
@@ -662,36 +672,14 @@ export default function App() {
                         boxShadow: 'inset 0 1px 1px rgba(255,255,255,0.2), 0 20px 40px rgba(0,0,0,0.8)',
                       }}
                     >
-                      {/* Blurred frosted backdrop texture */}
+                      {/* Frosted dark metallic backdrop (GPU-fast, zero per-frame video blur) */}
                       <div
                         className="absolute inset-0 pointer-events-none"
                         style={{
-                          background: `radial-gradient(circle at 75% 20%, ${CARD_COLORS[i % CARD_COLORS.length]}44, #080808 80%)`,
+                          background: `radial-gradient(circle at 75% 20%, ${CARD_COLORS[i % CARD_COLORS.length]}55, #0a0b0e 78%)`,
                         }}
                       />
-
-                      {/* Video with GPU-accelerated blur */}
-                      <div
-                        className="absolute inset-0 pointer-events-none overflow-hidden"
-                        style={{
-                          filter: 'blur(12px)',
-                          transform: 'scale(1.15) translateZ(0)',
-                        }}
-                      >
-                        <video
-                          ref={(el) => { backVideosRefs.current[i] = el; }}
-                          src={videoSrc}
-                          autoPlay
-                          loop
-                          muted
-                          playsInline
-                          preload="auto"
-                          className="absolute inset-0 w-full h-full object-cover opacity-60"
-                        />
-                      </div>
-
-                      {/* Dark frosted overlay layer */}
-                      <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px]" />
+                      <div className="absolute inset-0 bg-gradient-to-br from-white/[0.06] via-transparent to-black/50 pointer-events-none" />
 
                       {/* Magnetic stripe */}
                       <div className="absolute left-0 right-0 top-4 sm:top-5 h-7 sm:h-9 bg-black/90 shadow-inner z-10 flex items-center justify-end px-4">
