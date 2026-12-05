@@ -385,10 +385,11 @@
         padding: 104px 32px 32px;
         overflow: hidden;
         border-bottom: 1px solid var(--border);
+        z-index: 2;
       }
 
       #webglHero {
-        position: absolute;
+        position: fixed;
         inset: 0;
         width: 100%;
         height: 100%;
@@ -403,7 +404,7 @@
         pointer-events: none;
         background:
           radial-gradient(ellipse 75% 65% at 50% 45%, transparent 25%, rgba(5, 6, 8, 0.72) 100%),
-          linear-gradient(to bottom, rgba(5, 6, 8, 0.5) 0%, transparent 22%, transparent 72%, #050608 100%);
+          linear-gradient(to bottom, rgba(5, 6, 8, 0.5) 0%, transparent 22%, transparent 72%, rgba(5, 6, 8, 0.85) 100%);
       }
 
       .hero-center {
@@ -502,7 +503,15 @@
         padding: 88px 0 28px;
         overflow: hidden;
         border-bottom: 1px solid var(--border);
-        background: radial-gradient(ellipse 75% 65% at 50% 50%, rgba(96, 165, 250, 0.09), transparent 72%);
+        background: transparent;
+        z-index: 2;
+      }
+
+      .stage-section .section-header,
+      .stage-section .coverflow-viewport,
+      .stage-section .cf-controls {
+        position: relative;
+        z-index: 2;
       }
 
       .section-header {
@@ -648,6 +657,12 @@
       }
 
       /* Catalog Archive */
+      .catalog-wrap {
+        position: relative;
+        z-index: 2;
+        background: var(--bg);
+      }
+
       .shell {
         position: relative;
         z-index: 2;
@@ -1456,8 +1471,9 @@
       </div>
     </header>
 
+    <canvas id="webglHero" aria-hidden="true"></canvas>
+
     <section class="hero-full" id="top">
-      <canvas id="webglHero" aria-hidden="true"></canvas>
       <div class="hero-vignette" aria-hidden="true"></div>
 
       <div class="hero-center">
@@ -1482,6 +1498,7 @@
     </section>
 
     <section class="stage-section" id="reel" aria-label="3D featured coverflow">
+      <div class="hero-vignette" aria-hidden="true"></div>
       <div class="section-header">
         <div>
           <div class="section-kicker">Featured Reel</div>
@@ -1503,6 +1520,7 @@
       </div>
     </section>
 
+    <div class="catalog-wrap">
     <div class="shell" id="catalog">
       <div class="command-dock">
         <div class="filter-bar" role="tablist" aria-label="Filter templates by category">
@@ -1540,6 +1558,7 @@
           <a href="#top" data-scroll="top">Back to top ↑</a>
         </div>
       </footer>
+    </div>
     </div>
 
     <button class="to-top" id="toTopBtn" type="button" aria-label="Back to top" data-cursor="Top">
@@ -2268,7 +2287,8 @@
 
         const start = performance.now();
         function frame(now) {
-          if (!document.body.classList.contains("modal-open")) {
+          const pastReel = window.scrollY > window.innerHeight * 1.95;
+          if (!document.body.classList.contains("modal-open") && !pastReel) {
             mouse.x += (mouse.tx - mouse.x) * 0.06;
             mouse.y += (mouse.ty - mouse.y) * 0.06;
             gl.uniform2f(uRes, canvas.width, canvas.height);
