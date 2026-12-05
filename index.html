@@ -3,24 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Website Templates — Live Showcase</title>
+    <title>3D &amp; Interactive Web Templates — Live Showcase</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
     <style>
       :root {
-        --bg: #09090b;
-        --card: #121216;
-        --card-hover: #18181d;
+        --bg: #050508;
+        --surface: rgba(18, 18, 24, 0.72);
+        --surface-hover: rgba(26, 26, 36, 0.88);
         --border: rgba(255, 255, 255, 0.08);
-        --border-hover: rgba(255, 255, 255, 0.18);
-        --text: #fafafa;
-        --muted: #a1a1aa;
+        --border-bright: rgba(255, 255, 255, 0.2);
+        --text: #f4f4f7;
+        --muted: #9898a8;
         --accent: #8b5cf6;
-        --accent-soft: rgba(139, 92, 246, 0.14);
+        --accent-2: #38bdf8;
+        --accent-3: #10b981;
       }
 
       * {
@@ -29,151 +30,357 @@
         padding: 0;
       }
 
+      html {
+        scroll-behavior: smooth;
+      }
+
       body {
         font-family: "Inter", system-ui, -apple-system, sans-serif;
         background: var(--bg);
         color: var(--text);
         -webkit-font-smoothing: antialiased;
         min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      /* Ambient Aurora & Grid Backdrop */
+      .backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        overflow: hidden;
+      }
+
+      .aurora {
+        position: absolute;
+        width: 72vw;
+        height: 72vw;
+        max-width: 960px;
+        max-height: 960px;
+        border-radius: 50%;
+        filter: blur(110px);
+        opacity: 0.22;
+        will-change: transform;
+      }
+
+      .aurora--1 {
+        top: -28%;
+        left: -12%;
+        background: radial-gradient(circle, #7c3aed 0%, transparent 70%);
+        animation: drift1 18s ease-in-out infinite alternate;
+      }
+
+      .aurora--2 {
+        top: -15%;
+        right: -18%;
+        background: radial-gradient(circle, #2563eb 0%, transparent 70%);
+        animation: drift2 22s ease-in-out infinite alternate;
+      }
+
+      .aurora--3 {
+        bottom: -35%;
+        left: 25%;
+        background: radial-gradient(circle, #10b981 0%, transparent 70%);
+        opacity: 0.12;
+        animation: drift1 25s ease-in-out infinite alternate-reverse;
+      }
+
+      .grid-overlay {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        background-size: 56px 56px;
+        mask-image: radial-gradient(ellipse 80% 65% at 50% 15%, #000 35%, transparent 100%);
+        -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 15%, #000 35%, transparent 100%);
+      }
+
+      @keyframes drift1 {
+        0% { transform: translate(0, 0) scale(1); }
+        100% { transform: translate(8%, 10%) scale(1.12); }
+      }
+
+      @keyframes drift2 {
+        0% { transform: translate(0, 0) scale(1.05); }
+        100% { transform: translate(-10%, 8%) scale(0.95); }
       }
 
       .container {
-        max-width: 1280px;
+        position: relative;
+        z-index: 1;
+        max-width: 1320px;
         margin: 0 auto;
-        padding: 48px 24px 80px;
+        padding: 36px 24px 96px;
       }
 
-      header {
+      /* Top Nav */
+      .topbar {
         display: flex;
-        flex-direction: column;
-        gap: 16px;
-        margin-bottom: 36px;
-      }
-
-      .header-top {
-        display: flex;
-        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
         gap: 16px;
+        margin-bottom: 56px;
+        opacity: 0;
+        transform: translateY(-12px);
+        animation: fadeDown 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       }
 
-      h1 {
-        font-size: clamp(28px, 4vw, 44px);
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: "Plus Jakarta Sans", sans-serif;
         font-weight: 700;
-        letter-spacing: -0.03em;
+        font-size: 16px;
+        letter-spacing: -0.02em;
+        color: var(--text);
+        text-decoration: none;
       }
 
-      .subtitle {
-        color: var(--muted);
-        font-size: 15px;
-        max-width: 640px;
-        line-height: 1.6;
+      .brand-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #a78bfa, #38bdf8);
+        box-shadow: 0 0 16px rgba(139, 92, 246, 0.8);
       }
 
       .repo-link {
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        padding: 10px 16px;
+        padding: 9px 16px;
         border-radius: 999px;
         border: 1px solid var(--border);
-        background: var(--card);
+        background: rgba(255, 255, 255, 0.04);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
         color: var(--text);
         text-decoration: none;
         font-size: 13px;
         font-weight: 500;
-        transition: border-color 0.2s, background 0.2s;
+        transition: border-color 0.25s, background 0.25s, transform 0.25s;
       }
 
       .repo-link:hover {
-        border-color: var(--border-hover);
-        background: var(--card-hover);
+        border-color: var(--border-bright);
+        background: rgba(255, 255, 255, 0.09);
+        transform: translateY(-1px);
       }
 
+      /* Hero */
+      .hero {
+        text-align: center;
+        max-width: 780px;
+        margin: 0 auto 52px;
+      }
+
+      .pill-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(139, 92, 246, 0.35);
+        background: rgba(139, 92, 246, 0.1);
+        color: #d8b4fe;
+        font-size: 12.5px;
+        font-weight: 500;
+        margin-bottom: 22px;
+        opacity: 0;
+        transform: translateY(14px);
+        animation: fadeUp 0.7s 0.08s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      .pill-pulse {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #a78bfa;
+        box-shadow: 0 0 0 0 rgba(167, 139, 250, 0.7);
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0% { box-shadow: 0 0 0 0 rgba(167, 139, 250, 0.65); }
+        70% { box-shadow: 0 0 0 8px rgba(167, 139, 250, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(167, 139, 250, 0); }
+      }
+
+      h1 {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: clamp(34px, 5.4vw, 64px);
+        font-weight: 800;
+        line-height: 1.06;
+        letter-spacing: -0.035em;
+        margin-bottom: 18px;
+        background: linear-gradient(180deg, #ffffff 0%, #c4c4d4 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        opacity: 0;
+        filter: blur(8px);
+        transform: translateY(18px);
+        animation: heroReveal 0.85s 0.16s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      .subtitle {
+        color: var(--muted);
+        font-size: clamp(15px, 1.8vw, 18px);
+        line-height: 1.6;
+        max-width: 600px;
+        margin: 0 auto;
+        opacity: 0;
+        transform: translateY(14px);
+        animation: fadeUp 0.75s 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      /* Controls */
       .controls {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
-        margin-bottom: 28px;
+        gap: 14px;
+        margin-bottom: 30px;
+        padding: 10px 12px;
+        border-radius: 18px;
+        border: 1px solid var(--border);
+        background: rgba(15, 15, 22, 0.65);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        opacity: 0;
+        transform: translateY(14px);
+        animation: fadeUp 0.75s 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       }
 
       .filters {
         display: flex;
         flex-wrap: wrap;
-        gap: 8px;
+        gap: 6px;
       }
 
       .filter-btn {
-        padding: 7px 14px;
-        border-radius: 999px;
-        border: 1px solid var(--border);
+        padding: 8px 15px;
+        border-radius: 12px;
+        border: 1px solid transparent;
         background: transparent;
         color: var(--muted);
+        font-family: inherit;
         font-size: 13px;
         font-weight: 500;
         cursor: pointer;
-        transition: all 0.2s;
+        transition: color 0.2s, background 0.2s, border-color 0.2s, transform 0.15s;
       }
 
       .filter-btn:hover {
         color: var(--text);
-        border-color: var(--border-hover);
+        background: rgba(255, 255, 255, 0.05);
       }
 
       .filter-btn.active {
-        background: var(--text);
-        color: var(--bg);
-        border-color: var(--text);
+        background: #fff;
+        color: #09090b;
+        font-weight: 600;
+      }
+
+      .search-wrap {
+        position: relative;
+        flex: 1;
+        max-width: 280px;
+        min-width: 200px;
       }
 
       .search {
         width: 100%;
-        max-width: 280px;
-        padding: 9px 14px;
-        border-radius: 999px;
+        padding: 9px 36px 9px 14px;
+        border-radius: 12px;
         border: 1px solid var(--border);
-        background: var(--card);
+        background: rgba(255, 255, 255, 0.04);
         color: var(--text);
+        font-family: inherit;
         font-size: 13px;
         outline: none;
-        transition: border-color 0.2s;
+        transition: border-color 0.2s, background 0.2s;
       }
 
       .search:focus {
         border-color: var(--accent);
+        background: rgba(255, 255, 255, 0.07);
       }
 
+      .search-kbd {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 11px;
+        color: var(--muted);
+        border: 1px solid var(--border);
+        padding: 1px 6px;
+        border-radius: 5px;
+        pointer-events: none;
+      }
+
+      /* Grid & Cards */
       .grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-        gap: 22px;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 24px;
+        perspective: 1200px;
       }
 
       .card {
+        --mx: 50%;
+        --my: 50%;
+        position: relative;
         display: flex;
         flex-direction: column;
-        background: var(--card);
+        background: var(--surface);
         border: 1px solid var(--border);
-        border-radius: 16px;
+        border-radius: 20px;
         overflow: hidden;
-        transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        transform-style: preserve-3d;
+        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+        opacity: 0;
+        animation: cardIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: radial-gradient(
+          420px circle at var(--mx) var(--my),
+          rgba(139, 92, 246, 0.16),
+          transparent 55%
+        );
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+        z-index: 2;
+      }
+
+      .card:hover::before {
+        opacity: 1;
       }
 
       .card:hover {
-        transform: translateY(-4px);
-        border-color: var(--border-hover);
-        background: var(--card-hover);
+        border-color: var(--border-bright);
+        box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.7), 0 0 32px -12px rgba(139, 92, 246, 0.25);
       }
 
       .thumb {
         position: relative;
         aspect-ratio: 16 / 10;
         overflow: hidden;
-        background: #050507;
+        background: #06060a;
         border-bottom: 1px solid var(--border);
+        display: block;
       }
 
       .thumb img {
@@ -181,14 +388,38 @@
         height: 100%;
         object-fit: cover;
         display: block;
-        transition: transform 0.4s ease;
+        transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
       }
 
       .card:hover .thumb img {
-        transform: scale(1.03);
+        transform: scale(1.05);
+      }
+
+      .thumb-badge {
+        position: absolute;
+        right: 12px;
+        bottom: 12px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: rgba(9, 9, 14, 0.78);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        color: #fff;
+        font-size: 11.5px;
+        font-weight: 600;
+        opacity: 0;
+        transform: translateY(6px);
+        transition: opacity 0.25s ease, transform 0.25s ease;
+      }
+
+      .card:hover .thumb-badge {
+        opacity: 1;
+        transform: translateY(0);
       }
 
       .card-body {
+        position: relative;
+        z-index: 3;
         display: flex;
         flex-direction: column;
         flex: 1;
@@ -197,15 +428,16 @@
       }
 
       .card-title {
-        font-size: 17px;
-        font-weight: 600;
-        letter-spacing: -0.01em;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 17.5px;
+        font-weight: 700;
+        letter-spacing: -0.015em;
       }
 
       .card-desc {
         font-size: 13.5px;
         color: var(--muted);
-        line-height: 1.5;
+        line-height: 1.55;
       }
 
       .tags {
@@ -220,35 +452,40 @@
         font-weight: 500;
         padding: 3px 9px;
         border-radius: 999px;
-        background: rgba(255, 255, 255, 0.05);
-        color: #d4d4d8;
+        background: rgba(255, 255, 255, 0.055);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        color: #d4d4dd;
       }
 
       .actions {
         display: flex;
-        gap: 10px;
+        gap: 8px;
         margin-top: auto;
-        padding-top: 10px;
+        padding-top: 12px;
       }
 
       .btn {
         flex: 1;
         text-align: center;
-        padding: 9px 14px;
+        padding: 9px 12px;
         border-radius: 10px;
-        font-size: 13px;
+        font-size: 12.5px;
         font-weight: 600;
         text-decoration: none;
-        transition: opacity 0.2s, background 0.2s;
+        transition: transform 0.18s ease, opacity 0.18s ease, background 0.18s ease;
+      }
+
+      .btn:active {
+        transform: scale(0.97);
       }
 
       .btn-primary {
-        background: var(--text);
-        color: var(--bg);
+        background: #ffffff;
+        color: #09090b;
       }
 
       .btn-primary:hover {
-        opacity: 0.9;
+        opacity: 0.92;
       }
 
       .btn-secondary {
@@ -258,35 +495,104 @@
       }
 
       .btn-secondary:hover {
-        background: rgba(255, 255, 255, 0.11);
+        background: rgba(255, 255, 255, 0.12);
       }
 
-      @media (max-width: 600px) {
+      .empty {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 64px 20px;
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      footer {
+        margin-top: 72px;
+        padding-top: 28px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      footer a {
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      footer a:hover {
+        text-decoration: underline;
+      }
+
+      @keyframes fadeDown {
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes fadeUp {
+        to { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes heroReveal {
+        to { opacity: 1; filter: blur(0); transform: translateY(0); }
+      }
+      @keyframes cardIn {
+        from { opacity: 0; transform: translateY(18px) scale(0.98); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+
+      @media (max-width: 640px) {
         .grid {
           grid-template-columns: 1fr;
         }
-        .search {
+        .search-wrap {
           max-width: 100%;
+        }
+        .topbar {
+          margin-bottom: 36px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
         }
       }
     </style>
   </head>
   <body>
+    <div class="backdrop" aria-hidden="true">
+      <div class="aurora aurora--1"></div>
+      <div class="aurora aurora--2"></div>
+      <div class="aurora aurora--3"></div>
+      <div class="grid-overlay"></div>
+    </div>
+
     <div class="container">
-      <header>
-        <div class="header-top">
-          <h1>Website Templates</h1>
-          <a
-            class="repo-link"
-            href="https://github.com/Jagadish-467/Website-Templates"
-            target="_blank"
-            rel="noreferrer"
-          >
-            View on GitHub ↗
-          </a>
+      <nav class="topbar">
+        <a class="brand" href="./">
+          <span class="brand-dot"></span>
+          <span>Website Templates</span>
+        </a>
+        <a
+          class="repo-link"
+          href="https://github.com/Jagadish-467/Website-Templates"
+          target="_blank"
+          rel="noreferrer"
+        >
+          GitHub Repository ↗
+        </a>
+      </nav>
+
+      <header class="hero">
+        <div class="pill-badge">
+          <span class="pill-pulse"></span>
+          <span id="countBadge">13 Live Templates · Open Source</span>
         </div>
+        <h1>Interactive Web &amp; 3D UI Templates</h1>
         <p class="subtitle">
-          A growing collection of interactive web and 3D UI templates — each self-contained with its own code, live preview, and prompt.
+          A growing collection of self-contained React, Three.js, and motion templates. Preview any template live or grab its code and prompt.
         </p>
       </header>
 
@@ -297,20 +603,28 @@
           <button class="filter-btn" data-filter="motion">Scroll &amp; Motion</button>
           <button class="filter-btn" data-filter="video">Video &amp; Media</button>
         </div>
-        <input
-          type="search"
-          id="search"
-          class="search"
-          placeholder="Search templates..."
-          aria-label="Search templates"
-        />
+        <div class="search-wrap">
+          <input
+            type="search"
+            id="search"
+            class="search"
+            placeholder="Search templates..."
+            aria-label="Search templates"
+          />
+          <span class="search-kbd">/</span>
+        </div>
       </div>
 
       <main class="grid" id="grid"></main>
+
+      <footer>
+        <span>Built by <a href="https://github.com/Jagadish-467" target="_blank" rel="noreferrer">Jagadish</a></span>
+        <span>Single-repo collection · Each template includes code, README &amp; prompt</span>
+      </footer>
     </div>
 
     <script>
-      const REPO_BASE = "https://github.com/Jagadish-467/Website-Templates/tree/main";
+      const REPO_BASE = "https://github.com/Jagadish-467/Website-Templates";
       const TEMPLATES = [
         {
           id: "bee-template",
@@ -408,7 +722,31 @@
       const grid = document.getElementById("grid");
       const searchInput = document.getElementById("search");
       const filterBtns = document.querySelectorAll(".filter-btn");
+      const countBadge = document.getElementById("countBadge");
       let activeFilter = "all";
+
+      function attachCardEffects() {
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduced) return;
+
+        document.querySelectorAll(".card").forEach((card) => {
+          card.addEventListener("pointermove", (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty("--mx", `${x}px`);
+            card.style.setProperty("--my", `${y}px`);
+
+            const rx = ((y / rect.height) - 0.5) * -5;
+            const ry = ((x / rect.width) - 0.5) * 5;
+            card.style.transform = `translateY(-4px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+          });
+
+          card.addEventListener("pointerleave", () => {
+            card.style.transform = "";
+          });
+        });
+      }
 
       function render() {
         const q = searchInput.value.trim().toLowerCase();
@@ -423,12 +761,20 @@
           return matchesCat && matchesQ;
         });
 
+        countBadge.textContent = `${items.length} Live Template${items.length === 1 ? "" : "s"} · Open Source`;
+
+        if (!items.length) {
+          grid.innerHTML = `<div class="empty">No templates matched "${q}". Try clearing the search or filter.</div>`;
+          return;
+        }
+
         grid.innerHTML = items
           .map(
-            (t) => `
-          <article class="card">
+            (t, i) => `
+          <article class="card" style="animation-delay: ${Math.min(i * 45, 400)}ms">
             <a class="thumb" href="./${t.id}/">
               <img src="./${t.id}/screenshots/preview.png" alt="${t.title}" loading="lazy" />
+              <span class="thumb-badge">Open Live ↗</span>
             </a>
             <div class="card-body">
               <h2 class="card-title">${t.title}</h2>
@@ -438,13 +784,16 @@
               </div>
               <div class="actions">
                 <a class="btn btn-primary" href="./${t.id}/">Live Demo</a>
-                <a class="btn btn-secondary" href="${REPO_BASE}/${t.id}" target="_blank" rel="noreferrer">Code</a>
+                <a class="btn btn-secondary" href="${REPO_BASE}/tree/main/${t.id}" target="_blank" rel="noreferrer">Code</a>
+                <a class="btn btn-secondary" href="${REPO_BASE}/blob/main/${t.id}/prompt.md" target="_blank" rel="noreferrer">Prompt</a>
               </div>
             </div>
           </article>
         `
           )
           .join("");
+
+        attachCardEffects();
       }
 
       filterBtns.forEach((btn) => {
@@ -457,6 +806,14 @@
       });
 
       searchInput.addEventListener("input", render);
+
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "/" && document.activeElement !== searchInput) {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      });
+
       render();
     </script>
   </body>

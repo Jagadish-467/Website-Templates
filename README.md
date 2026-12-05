@@ -2,7 +2,7 @@
 
 A growing collection of interactive web and 3D UI templates — each self-contained with its own code, live preview, and prompt.
 
-> Deployed as a single unified showcase on Vercel (`/` for the gallery, `/<template-name>/` for each live template).
+> **[🚀 Live Showcase](https://3dweb-templates.vercel.app/)** — browse and launch every template from one root link (`https://3dweb-templates.vercel.app/<template-name>/`).
 
 ---
 
@@ -143,21 +143,21 @@ A growing collection of interactive web and 3D UI templates — each self-contai
 
 ## Templates Index
 
-| Template | Description | Tech Stack |
-| :--- | :--- | :--- |
-| [bee-template](./bee-template) | **Melli — Master 3D Artistry**: Interactive 3D artistry showcase | React 19, Vite, Tailwind CSS v4, Three.js, Motion |
-| [card-template](./card-template) | **3D Bank Card Carousel**: Interactive 3D bank card carousel | React 19, Vite, Tailwind CSS v4, Motion |
-| [char-template](./char-template) | **TOONHUB**: 3D character figurine hero carousel | React 19, Vite, Tailwind CSS v4, Motion |
-| [glass-template](./glass-template) | **Facet — Designed in Glass**: Glassmorphism & 3D visual showcase | React 19, Vite, Tailwind CSS v4, Three.js, Motion |
-| [iris-template](./iris-template) | **Iris — Smart AI Assistant**: AI assistant landing page with 3D visuals | React 19, Vite, Tailwind CSS v4, Three.js, Motion |
-| [jack-template](./jack-template) | **Jack — 3D Creator**: 3D creator portfolio template | React 19, Vite, Tailwind CSS v4, Framer Motion |
-| [mind-template](./mind-template) | **Mindloop**: Content platform landing page with HLS video support | React 19, Vite, Tailwind CSS v4, Framer Motion, HLS.js |
-| [most-transition-template](./most-transition-template) | **Mostar City**: Page & section transition showcase | React 19, Vite, Tailwind CSS v4, Motion |
-| [planet-template](./planet-template) | **Planet Jumping**: Immersive space portal experience | React 19, Vite, Tailwind CSS v4, Motion |
-| [portfolio-template](./portfolio-template) | **Sushmita — The Series**: Editorial portfolio with smooth scrolling | React 18, Vite, Tailwind CSS v4, Framer Motion, Lenis |
-| [reel-template](./reel-template) | **Reelmark**: Short-form reel showcase landing page | React 19, Vite, Tailwind CSS v4, Motion |
-| [tv-template](./tv-template) | **offline**: Retro TV / digital detox interactive experience | React 19, Vite, Tailwind CSS v4, Motion |
-| [wild-template](./wild-template) | **Wild — Travel Hero**: Travel & adventure hero template | React 19, Vite, Tailwind CSS v4, Motion |
+| Template | Description | Tech Stack | Live Demo |
+| :--- | :--- | :--- | :--- |
+| [bee-template](./bee-template) | **Melli — Master 3D Artistry**: Interactive 3D artistry showcase | React 19, Vite, Tailwind CSS v4, Three.js, Motion | [Live ↗](https://3dweb-templates.vercel.app/bee-template/) |
+| [card-template](./card-template) | **3D Bank Card Carousel**: Interactive 3D bank card carousel | React 19, Vite, Tailwind CSS v4, Motion | [Live ↗](https://3dweb-templates.vercel.app/card-template/) |
+| [char-template](./char-template) | **TOONHUB**: 3D character figurine hero carousel | React 19, Vite, Tailwind CSS v4, Motion | [Live ↗](https://3dweb-templates.vercel.app/char-template/) |
+| [glass-template](./glass-template) | **Facet — Designed in Glass**: Glassmorphism & 3D visual showcase | React 19, Vite, Tailwind CSS v4, Three.js, Motion | [Live ↗](https://3dweb-templates.vercel.app/glass-template/) |
+| [iris-template](./iris-template) | **Iris — Smart AI Assistant**: AI assistant landing page with 3D visuals | React 19, Vite, Tailwind CSS v4, Three.js, Motion | [Live ↗](https://3dweb-templates.vercel.app/iris-template/) |
+| [jack-template](./jack-template) | **Jack — 3D Creator**: 3D creator portfolio template | React 19, Vite, Tailwind CSS v4, Framer Motion | [Live ↗](https://3dweb-templates.vercel.app/jack-template/) |
+| [mind-template](./mind-template) | **Mindloop**: Content platform landing page with HLS video support | React 19, Vite, Tailwind CSS v4, Framer Motion, HLS.js | [Live ↗](https://3dweb-templates.vercel.app/mind-template/) |
+| [most-transition-template](./most-transition-template) | **Mostar City**: Page & section transition showcase | React 19, Vite, Tailwind CSS v4, Motion | [Live ↗](https://3dweb-templates.vercel.app/most-transition-template/) |
+| [planet-template](./planet-template) | **Planet Jumping**: Immersive space portal experience | React 19, Vite, Tailwind CSS v4, Motion | [Live ↗](https://3dweb-templates.vercel.app/planet-template/) |
+| [portfolio-template](./portfolio-template) | **Sushmita — The Series**: Editorial portfolio with smooth scrolling | React 18, Vite, Tailwind CSS v4, Framer Motion, Lenis | [Live ↗](https://3dweb-templates.vercel.app/portfolio-template/) |
+| [reel-template](./reel-template) | **Reelmark**: Short-form reel showcase landing page | React 19, Vite, Tailwind CSS v4, Motion | [Live ↗](https://3dweb-templates.vercel.app/reel-template/) |
+| [tv-template](./tv-template) | **offline**: Retro TV / digital detox interactive experience | React 19, Vite, Tailwind CSS v4, Motion | [Live ↗](https://3dweb-templates.vercel.app/tv-template/) |
+| [wild-template](./wild-template) | **Wild — Travel Hero**: Travel & adventure hero template | React 19, Vite, Tailwind CSS v4, Motion | [Live ↗](https://3dweb-templates.vercel.app/wild-template/) |
 
 ---
 
