@@ -218,17 +218,33 @@
         white-space: nowrap;
       }
 
+      @keyframes bubbleCreate {
+        0% {
+          transform: translate(-50%, -50%) scale(0.38);
+        }
+        48% {
+          transform: translate(-50%, -50%) scale(1.14, 0.9);
+        }
+        76% {
+          transform: translate(-50%, -50%) scale(0.95, 1.06);
+        }
+        100% {
+          transform: translate(-50%, -50%) scale(1);
+        }
+      }
+
       .cursor.is-hover .cursor-dot {
         opacity: 0;
       }
 
       .cursor.is-hover .cursor-orbit {
-        width: 74px;
-        height: 28px;
+        width: 78px;
+        height: 30px;
         border-radius: 999px;
         background: linear-gradient(135deg, #f4f6fa, #bfdbfe);
         border-color: #bfdbfe;
-        box-shadow: 0 8px 26px rgba(96, 165, 250, 0.35);
+        box-shadow: 0 8px 26px rgba(96, 165, 250, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        animation: bubbleCreate 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
       }
 
       .cursor.is-hover .cursor-orbit::before,
@@ -2400,6 +2416,45 @@
         const orbit = { x: -9999, y: -9999 };
         const particles = [];
         const ripples = [];
+        const bubbles = [];
+        let wasHover = false;
+
+        function spawnBubbleEffect(x, y, mode) {
+          if (x < -1000) return;
+          if (mode === "create") {
+            ripples.push({ x, y, r: 8, vr: 2.0, life: 1, maxW: 1.5 });
+            for (let i = 0; i < 8; i++) {
+              const a = (Math.PI * 2 * i) / 8 + (Math.random() - 0.5) * 0.4;
+              const spd = 1.1 + Math.random() * 1.4;
+              bubbles.push({
+                x: x + Math.cos(a) * 10,
+                y: y + Math.sin(a) * 6,
+                vx: Math.cos(a) * spd,
+                vy: Math.sin(a) * spd - 0.35,
+                r: 2.2 + Math.random() * 2.6,
+                hollow: i % 2 === 0,
+                life: 1,
+                decay: 0.036,
+              });
+            }
+          } else {
+            ripples.push({ x, y, r: 16, vr: 3.1, life: 1, maxW: 1.8 });
+            for (let i = 0; i < 14; i++) {
+              const a = (Math.PI * 2 * i) / 14 + (Math.random() - 0.5) * 0.35;
+              const spd = 1.8 + Math.random() * 2.4;
+              bubbles.push({
+                x: x + Math.cos(a) * 14,
+                y: y + Math.sin(a) * 8,
+                vx: Math.cos(a) * spd,
+                vy: Math.sin(a) * spd - 0.25,
+                r: 1.6 + Math.random() * 2.8,
+                hollow: i % 3 === 0,
+                life: 1,
+                decay: 0.042,
+              });
+            }
+          }
+        }
 
         window.addEventListener(
           "pointermove",
@@ -2436,12 +2491,16 @@
             }
 
             const hoverTarget = e.target.closest("a, button, [data-preview], [data-prompt], [data-cursor]");
-            if (hoverTarget) {
+            const isHover = Boolean(hoverTarget);
+            if (isHover) {
               cursor.classList.add("is-hover");
               cursorLabel.textContent = hoverTarget.dataset.cursor || "View";
+              if (!wasHover) spawnBubbleEffect(e.clientX, e.clientY, "create");
             } else {
               cursor.classList.remove("is-hover");
+              if (wasHover) spawnBubbleEffect(e.clientX, e.clientY, "burst");
             }
+            wasHover = isHover;
           },
           { passive: true }
         );
@@ -2449,12 +2508,18 @@
         window.addEventListener("pointerdown", (e) => {
           if (document.body.classList.contains("modal-open")) return;
           cursor.classList.add("is-down");
-          ripples.push({ x: e.clientX, y: e.clientY, r: 6, life: 1 });
+          ripples.push({ x: e.clientX, y: e.clientY, r: 6, vr: 2.3, life: 1, maxW: 1.4 });
         });
 
         window.addEventListener("pointerup", () => cursor.classList.remove("is-down"));
-        document.addEventListener("mouseleave", () => cursor.classList.remove("is-visible", "is-hover"));
-        window.addEventListener("blur", () => cursor.classList.remove("is-visible", "is-hover"));
+        document.addEventListener("mouseleave", () => {
+          wasHover = false;
+          cursor.classList.remove("is-visible", "is-hover");
+        });
+        window.addEventListener("blur", () => {
+          wasHover = false;
+          cursor.classList.remove("is-visible", "is-hover");
+        });
 
         function loop() {
           ctx.clearRect(0, 0, w, h);
@@ -2492,9 +2557,33 @@
             ctx.fill();
           }
 
+          for (let i = bubbles.length - 1; i >= 0; i--) {
+            const b = bubbles[i];
+            b.x += b.vx;
+            b.y += b.vy;
+            b.vx *= 0.94;
+            b.vy = b.vy * 0.94 - 0.02;
+            b.life -= b.decay;
+            if (b.life <= 0) {
+              bubbles.splice(i, 1);
+              continue;
+            }
+            const br = Math.max(0.4, b.r * (0.5 + b.life * 0.6));
+            ctx.beginPath();
+            ctx.arc(b.x, b.y, br, 0, Math.PI * 2);
+            if (b.hollow) {
+              ctx.strokeStyle = `rgba(191, 219, 254, ${b.life * 0.85})`;
+              ctx.lineWidth = 1.1;
+              ctx.stroke();
+            } else {
+              ctx.fillStyle = `rgba(96, 165, 250, ${b.life * 0.72})`;
+              ctx.fill();
+            }
+          }
+
           for (let i = ripples.length - 1; i >= 0; i--) {
             const rp = ripples[i];
-            rp.r += 2.2;
+            rp.r += rp.vr || 2.2;
             rp.life -= 0.05;
             if (rp.life <= 0) {
               ripples.splice(i, 1);
@@ -2503,7 +2592,7 @@
             ctx.beginPath();
             ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
             ctx.strokeStyle = `rgba(96, 165, 250, ${rp.life * 0.65})`;
-            ctx.lineWidth = 1.4;
+            ctx.lineWidth = rp.maxW || 1.4;
             ctx.stroke();
           }
 
