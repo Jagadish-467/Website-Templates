@@ -33,7 +33,7 @@ interface FigurineData {
 
 const IMAGES: FigurineData[] = [
   {
-    src: 'https://fifth-gentle-45902158.figma.site/_components/v2/4de492f6d9cf8244ad5293233e5c6f52407d42fc/1.02464a56.png',
+    src: './figurines/1.webp',
     bg: '#F4845F',
     panel: '#F79B7F',
     title: 'SOLAR DINO',
@@ -47,7 +47,7 @@ const IMAGES: FigurineData[] = [
       'A blazing prehistoric streetwear scout engineered with thermal reactor plating, high-definition graffiti detailing, and signature flame accents.',
   },
   {
-    src: 'https://fifth-gentle-45902158.figma.site/_components/v2/4de492f6d9cf8244ad5293233e5c6f52407d42fc/2.b977faab.png',
+    src: './figurines/2.webp',
     bg: '#6BBF7A',
     panel: '#85CC92',
     title: 'MOSSY SENTINEL',
@@ -61,7 +61,7 @@ const IMAGES: FigurineData[] = [
       'Forged from subterranean lichen-infused stone, sculpted with ancient biomechanical contours and moss-flecked streetwear armor.',
   },
   {
-    src: 'https://fifth-gentle-45902158.figma.site/_components/v2/4de492f6d9cf8244ad5293233e5c6f52407d42fc/3.4df853b4.png',
+    src: './figurines/3.webp',
     bg: '#E882B4',
     panel: '#ED9DC4',
     title: 'NEO BLUSH BOT',
@@ -75,7 +75,7 @@ const IMAGES: FigurineData[] = [
       'Ultra-stylized cybernetic companion featuring radiant magenta highlights, magnetic display accessories, and weighted counterbalanced base.',
   },
   {
-    src: 'https://fifth-gentle-45902158.figma.site/_components/v2/4de492f6d9cf8244ad5293233e5c6f52407d42fc/4.4457fbce.png',
+    src: './figurines/4.webp',
     bg: '#6EB5FF',
     panel: '#8DC4FF',
     title: 'AERO MECHA',
