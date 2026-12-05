@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Website Templates — Live Showcase</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #09090b;
+        --card: #121216;
+        --card-hover: #18181d;
+        --border: rgba(255, 255, 255, 0.08);
+        --border-hover: rgba(255, 255, 255, 0.18);
+        --text: #fafafa;
+        --muted: #a1a1aa;
+        --accent: #8b5cf6;
+        --accent-soft: rgba(139, 92, 246, 0.14);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Inter", system-ui, -apple-system, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+        min-height: 100vh;
+      }
+
+      .container {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 48px 24px 80px;
+      }
+
+      header {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-bottom: 36px;
+      }
+
+      .header-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      h1 {
+        font-size: clamp(28px, 4vw, 44px);
+        font-weight: 700;
+        letter-spacing: -0.03em;
+      }
+
+      .subtitle {
+        color: var(--muted);
+        font-size: 15px;
+        max-width: 640px;
+        line-height: 1.6;
+      }
+
+      .repo-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 16px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--card);
+        color: var(--text);
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 500;
+        transition: border-color 0.2s, background 0.2s;
+      }
+
+      .repo-link:hover {
+        border-color: var(--border-hover);
+        background: var(--card-hover);
+      }
+
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 28px;
+      }
+
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .filter-btn {
+        padding: 7px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .filter-btn:hover {
+        color: var(--text);
+        border-color: var(--border-hover);
+      }
+
+      .filter-btn.active {
+        background: var(--text);
+        color: var(--bg);
+        border-color: var(--text);
+      }
+
+      .search {
+        width: 100%;
+        max-width: 280px;
+        padding: 9px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--card);
+        color: var(--text);
+        font-size: 13px;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+
+      .search:focus {
+        border-color: var(--accent);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+        gap: 22px;
+      }
+
+      .card {
+        display: flex;
+        flex-direction: column;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+        transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-4px);
+        border-color: var(--border-hover);
+        background: var(--card-hover);
+      }
+
+      .thumb {
+        position: relative;
+        aspect-ratio: 16 / 10;
+        overflow: hidden;
+        background: #050507;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.4s ease;
+      }
+
+      .card:hover .thumb img {
+        transform: scale(1.03);
+      }
+
+      .card-body {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        padding: 18px 20px 20px;
+        gap: 10px;
+      }
+
+      .card-title {
+        font-size: 17px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      .card-desc {
+        font-size: 13.5px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 2px;
+      }
+
+      .tag {
+        font-size: 11px;
+        font-weight: 500;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.05);
+        color: #d4d4d8;
+      }
+
+      .actions {
+        display: flex;
+        gap: 10px;
+        margin-top: auto;
+        padding-top: 10px;
+      }
+
+      .btn {
+        flex: 1;
+        text-align: center;
+        padding: 9px 14px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: opacity 0.2s, background 0.2s;
+      }
+
+      .btn-primary {
+        background: var(--text);
+        color: var(--bg);
+      }
+
+      .btn-primary:hover {
+        opacity: 0.9;
+      }
+
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text);
+        border: 1px solid var(--border);
+      }
+
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.11);
+      }
+
+      @media (max-width: 600px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .search {
+          max-width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="header-top">
+          <h1>Website Templates</h1>
+          <a
+            class="repo-link"
+            href="https://github.com/Jagadish-467/Website-Templates"
+            target="_blank"
+            rel="noreferrer"
+          >
+            View on GitHub ↗
+          </a>
+        </div>
+        <p class="subtitle">
+          A growing collection of interactive web and 3D UI templates — each self-contained with its own code, live preview, and prompt.
+        </p>
+      </header>
+
+      <div class="controls">
+        <div class="filters" id="filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="3d">3D &amp; WebGL</button>
+          <button class="filter-btn" data-filter="motion">Scroll &amp; Motion</button>
+          <button class="filter-btn" data-filter="video">Video &amp; Media</button>
+        </div>
+        <input
+          type="search"
+          id="search"
+          class="search"
+          placeholder="Search templates..."
+          aria-label="Search templates"
+        />
+      </div>
+
+      <main class="grid" id="grid"></main>
+    </div>
+
+    <script>
+      const REPO_BASE = "https://github.com/Jagadish-467/Website-Templates/tree/main";
+      const TEMPLATES = [
+        {
+          id: "bee-template",
+          title: "Melli — Master 3D Artistry",
+          desc: "Scroll-driven 3D bumblebee with procedural iridescent wings and parallax flowers.",
+          tags: ["Three.js", "React 19", "Tailwind"],
+          cat: ["3d", "motion"],
+        },
+        {
+          id: "card-template",
+          title: "3D Bank Card Carousel",
+          desc: "Magnetic-spring 3D cylinder bank card carousel with flip, glare, and drag inertia.",
+          tags: ["CSS 3D", "React 19", "Motion"],
+          cat: ["3d", "motion"],
+        },
+        {
+          id: "char-template",
+          title: "TOONHUB — 3D Character Carousel",
+          desc: "2.5D character figurine carousel with color-shifting stage and blister-pack modal.",
+          tags: ["React 19", "Tailwind", "Motion"],
+          cat: ["3d", "motion"],
+        },
+        {
+          id: "glass-template",
+          title: "Facet — Designed in Glass",
+          desc: "Live-cut smoked glass WebGL shards with cursor glow, shatter physics, and homography.",
+          tags: ["Three.js", "WebGL", "Shaders"],
+          cat: ["3d"],
+        },
+        {
+          id: "iris-template",
+          title: "Iris — Smart AI Assistant",
+          desc: "Interactive 3D robot mascot whose head, visor eyes, and pupils track your cursor.",
+          tags: ["Three.js", "Bloom", "React 19"],
+          cat: ["3d"],
+        },
+        {
+          id: "jack-template",
+          title: "Jack — 3D Creator Portfolio",
+          desc: "Dark portfolio with magnetic portrait, scroll marquee, and sticky stacked project cards.",
+          tags: ["Framer Motion", "React 19", "Tailwind"],
+          cat: ["motion"],
+        },
+        {
+          id: "mind-template",
+          title: "Mindloop — Content Platform",
+          desc: "Monochrome editorial landing page with liquid glass, word-by-word reveal, and HLS video.",
+          tags: ["HLS.js", "Framer Motion", "Tailwind"],
+          cat: ["motion", "video"],
+        },
+        {
+          id: "most-transition-template",
+          title: "Mostar City — Transition Showcase",
+          desc: "Choreographed layered parallax scroll journey with infinite sights slider.",
+          tags: ["Parallax", "Scroll", "React 19"],
+          cat: ["motion"],
+        },
+        {
+          id: "planet-template",
+          title: "Planet Jumping — Space Portal",
+          desc: "Canvas-masked fake-3D portal window with video preloader and planetary transitions.",
+          tags: ["Canvas 2D", "Video", "Motion"],
+          cat: ["3d", "video"],
+        },
+        {
+          id: "portfolio-template",
+          title: "Sushmita — The Series",
+          desc: "Streaming-inspired developer portfolio with Lenis smooth scroll and episode rails.",
+          tags: ["Lenis", "Framer Motion", "React 18"],
+          cat: ["motion"],
+        },
+        {
+          id: "reel-template",
+          title: "Reelmark — Snackable Reels",
+          desc: "Cylindrical arched video carousel driven by a single synced 5×2 video grid.",
+          tags: ["Canvas/Clip", "Video", "Motion"],
+          cat: ["video", "motion"],
+        },
+        {
+          id: "tv-template",
+          title: "offline — Retro TV Footer",
+          desc: "Cinematic CRT power-button footer that transitions day-to-night with flying light orb.",
+          tags: ["Canvas", "Video", "Interactive"],
+          cat: ["video", "motion"],
+        },
+        {
+          id: "wild-template",
+          title: "Wild — Travel Hero",
+          desc: "Hairline-to-stadium pill reveal animation with looping floating island video.",
+          tags: ["Web Animations", "Video", "Tailwind"],
+          cat: ["video", "motion"],
+        },
+      ];
+
+      const grid = document.getElementById("grid");
+      const searchInput = document.getElementById("search");
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      let activeFilter = "all";
+
+      function render() {
+        const q = searchInput.value.trim().toLowerCase();
+        const items = TEMPLATES.filter((t) => {
+          const matchesCat = activeFilter === "all" || t.cat.includes(activeFilter);
+          const matchesQ =
+            !q ||
+            t.id.toLowerCase().includes(q) ||
+            t.title.toLowerCase().includes(q) ||
+            t.desc.toLowerCase().includes(q) ||
+            t.tags.some((tag) => tag.toLowerCase().includes(q));
+          return matchesCat && matchesQ;
+        });
+
+        grid.innerHTML = items
+          .map(
+            (t) => `
+          <article class="card">
+            <a class="thumb" href="./${t.id}/">
+              <img src="./${t.id}/screenshots/preview.png" alt="${t.title}" loading="lazy" />
+            </a>
+            <div class="card-body">
+              <h2 class="card-title">${t.title}</h2>
+              <p class="card-desc">${t.desc}</p>
+              <div class="tags">
+                ${t.tags.map((tag) => `<span class="tag">${tag}</span>`).join("")}
+              </div>
+              <div class="actions">
+                <a class="btn btn-primary" href="./${t.id}/">Live Demo</a>
+                <a class="btn btn-secondary" href="${REPO_BASE}/${t.id}" target="_blank" rel="noreferrer">Code</a>
+              </div>
+            </div>
+          </article>
+        `
+          )
+          .join("");
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeFilter = btn.dataset.filter;
+          render();
+        });
+      });
+
+      searchInput.addEventListener("input", render);
+      render();
+    </script>
+  </body>
+</html>

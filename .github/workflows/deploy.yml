@@ -1,0 +1,69 @@
+name: Deploy Templates to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Build root showcase and all templates
+        run: |
+          mkdir -p _site
+          touch _site/.nojekyll
+          cp index.html _site/index.html
+
+          for dir in *-template; do
+            if [ -f "$dir/package.json" ]; then
+              echo "=== Building $dir ==="
+              (
+                cd "$dir"
+                npm install --no-audit --no-fund
+                npx vite build --base="/Website-Templates/$dir/"
+              )
+              mkdir -p "_site/$dir"
+              cp -r "$dir/dist/." "_site/$dir/"
+              if [ -d "$dir/screenshots" ]; then
+                mkdir -p "_site/$dir/screenshots"
+                cp -r "$dir/screenshots/." "_site/$dir/screenshots/"
+              fi
+            fi
+          done
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
