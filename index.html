@@ -396,11 +396,12 @@
       /* 3D Perspective Coverflow Stage — Full-Viewport Section */
       .stage-section {
         position: relative;
-        min-height: 100svh;
+        height: 100svh;
+        min-height: 680px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        padding: 96px 0 44px;
+        padding: 84px 0 28px;
         overflow: hidden;
         border-bottom: 1px solid var(--border);
         background: radial-gradient(ellipse 75% 65% at 50% 50%, rgba(96, 165, 250, 0.09), transparent 72%);
@@ -409,12 +410,13 @@
       .section-header {
         max-width: 1360px;
         width: 100%;
-        margin: 0 auto 24px;
+        margin: 0 auto 12px;
         padding: 0 32px;
         display: flex;
         align-items: flex-end;
         justify-content: space-between;
         gap: 20px;
+        flex-shrink: 0;
       }
 
       .section-kicker {
@@ -437,7 +439,7 @@
       .coverflow-viewport {
         position: relative;
         flex: 1;
-        min-height: 440px;
+        min-height: 0;
         perspective: 1700px;
         display: flex;
         align-items: center;
@@ -456,10 +458,10 @@
         position: absolute;
         left: 50%;
         top: 50%;
-        width: min(680px, 80vw);
+        width: min(620px, 76vw, 72svh);
         aspect-ratio: 16 / 10;
-        margin-left: calc(min(680px, 80vw) / -2);
-        margin-top: calc(min(680px, 80vw) * 0.625 / -2);
+        margin-left: calc(min(620px, 76vw, 72svh) / -2);
+        margin-top: calc(min(620px, 76vw, 72svh) * 0.625 / -2);
         border-radius: 20px;
         overflow: hidden;
         border: 1px solid rgba(255, 255, 255, 0.14);
@@ -515,7 +517,10 @@
         align-items: center;
         justify-content: center;
         gap: 14px;
-        margin-top: 24px;
+        margin-top: 14px;
+        flex-shrink: 0;
+        position: relative;
+        z-index: 20;
       }
 
       .cf-btn {
@@ -1230,6 +1235,7 @@
           gap: 8px;
         }
         .stage-section {
+          height: auto;
           min-height: auto;
           padding: 64px 0 44px;
         }
