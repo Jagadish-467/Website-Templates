@@ -78,10 +78,10 @@ A growing collection of interactive web and 3D UI templates — each self-contai
       <sub>Mindloop — Content Platform</sub>
     </td>
     <td align="center" width="33%">
-      <a href="./most-transition-template">
-        <img src="./most-transition-template/screenshots/preview.png" alt="Mostar City" width="100%" />
+      <a href="./mostar-template">
+        <img src="./mostar-template/screenshots/preview.png" alt="Mostar City" width="100%" />
         <br />
-        <strong>most-transition-template</strong>
+        <strong>mostar-template</strong>
       </a>
       <br />
       <sub>Mostar City — Transition Showcase</sub>
@@ -198,7 +198,7 @@ A growing collection of interactive web and 3D UI templates — each self-contai
 | [iris-template](./iris-template) | **Iris — Smart AI Assistant**: AI assistant landing page with 3D visuals | React 19, Vite, Tailwind CSS v4, Three.js, Motion | [Live ↗](https://3dweb-templates.vercel.app/iris-template/) |
 | [jack-template](./jack-template) | **Jack — 3D Creator**: 3D creator portfolio template | React 19, Vite, Tailwind CSS v4, Framer Motion | [Live ↗](https://3dweb-templates.vercel.app/jack-template/) |
 | [mind-template](./mind-template) | **Mindloop**: Content platform landing page with HLS video support | React 19, Vite, Tailwind CSS v4, Framer Motion, HLS.js | [Live ↗](https://3dweb-templates.vercel.app/mind-template/) |
-| [most-transition-template](./most-transition-template) | **Mostar City**: Page & section transition showcase | React 19, Vite, Tailwind CSS v4, Motion | [Live ↗](https://3dweb-templates.vercel.app/most-transition-template/) |
+| [mostar-template](./mostar-template) | **Mostar City**: Page & section transition showcase | React 19, Vite, Tailwind CSS v4, Motion | [Live ↗](https://3dweb-templates.vercel.app/mostar-template/) |
 | [planet-template](./planet-template) | **Planet Jumping**: Immersive space portal experience | React 19, Vite, Tailwind CSS v4, Motion | [Live ↗](https://3dweb-templates.vercel.app/planet-template/) |
 | [portfolio-template](./portfolio-template) | **Sushmita — The Series**: Editorial portfolio with smooth scrolling | React 18, Vite, Tailwind CSS v4, Framer Motion, Lenis | [Live ↗](https://3dweb-templates.vercel.app/portfolio-template/) |
 | [reel-template](./reel-template) | **Reelmark**: Short-form reel showcase landing page | React 19, Vite, Tailwind CSS v4, Motion | [Live ↗](https://3dweb-templates.vercel.app/reel-template/) |

@@ -1,4 +1,4 @@
-# Prompt — Mostar City — Cinematic Scroll Page (`most-transition-template`)
+# Prompt — Mostar City — Cinematic Scroll Page (`mostar-template`)
 
 ```text
 PROMPT — Recreate "Mostar city" cinematic scroll page exactly
