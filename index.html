@@ -1958,25 +1958,26 @@
         requestAnimationFrame(() => moveNavPill(activeBtn, false));
         window.addEventListener("resize", () => moveNavPill(activeBtn, false));
 
-        if ("IntersectionObserver" in window) {
-          const io = new IntersectionObserver(
-            (entries) => {
-              entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                  let nextBtn = null;
-                  navBtns.forEach((b) => {
-                    const match = b.dataset.nav === entry.target.id;
-                    b.classList.toggle("is-active", match);
-                    if (match) nextBtn = b;
-                  });
-                  if (nextBtn && nextBtn !== activeBtn) moveNavPill(nextBtn, true);
-                }
-              });
-            },
-            { threshold: 0.45 }
-          );
-          sections.forEach((s) => io.observe(s));
+        function syncActiveSection() {
+          const threshold = window.innerHeight * 0.42;
+          const reelEl = document.getElementById("reel");
+          const catalogEl = document.getElementById("catalog");
+          let id = "top";
+          if (catalogEl && catalogEl.getBoundingClientRect().top <= threshold) id = "catalog";
+          else if (reelEl && reelEl.getBoundingClientRect().top <= threshold) id = "reel";
+
+          let nextBtn = null;
+          navBtns.forEach((b) => {
+            const match = b.dataset.nav === id;
+            b.classList.toggle("is-active", match);
+            if (match) nextBtn = b;
+          });
+          if (nextBtn && nextBtn !== activeBtn) moveNavPill(nextBtn, true);
         }
+
+        window.addEventListener("scroll", syncActiveSection, { passive: true });
+        window.addEventListener("resize", syncActiveSection);
+        syncActiveSection();
       })();
 
       updateCoverflow();
