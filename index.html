@@ -18,7 +18,7 @@
     <style>
       :root {
         --bg: #040407;
-        --surface: rgba(16, 16, 24, 0.72);
+        --surface: rgba(15, 15, 22, 0.72);
         --border: rgba(255, 255, 255, 0.085);
         --border-bright: rgba(255, 255, 255, 0.24);
         --text: #f5f5f9;
@@ -46,6 +46,135 @@
         overflow-x: hidden;
       }
 
+      @media (pointer: fine) {
+        body, a, button, input {
+          cursor: none !important;
+        }
+      }
+
+      /* Scroll Progress Hairline */
+      .scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        z-index: 90;
+        background: linear-gradient(90deg, #8b5cf6, #38bdf8, #10b981);
+        transform-origin: 0 50%;
+        transform: scaleX(0);
+        pointer-events: none;
+      }
+
+      /* Custom Lagging Orbit Cursor */
+      .cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 120;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.25s ease;
+        display: none;
+      }
+
+      @media (pointer: fine) {
+        .cursor {
+          display: block;
+        }
+      }
+
+      .cursor.is-visible {
+        opacity: 1;
+      }
+
+      .cursor-dot {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #fff;
+        transform: translate(-50%, -50%);
+        transition: transform 0.18s ease, opacity 0.18s ease;
+        box-shadow: 0 0 12px rgba(255, 255, 255, 0.7);
+      }
+
+      .cursor-orbit {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.45);
+        background: rgba(139, 92, 246, 0.08);
+        backdrop-filter: blur(2px);
+        transform: translate(-50%, -50%) scale(1);
+        transition:
+          width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+          height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+          border-color 0.25s,
+          background 0.25s;
+        display: grid;
+        place-items: center;
+      }
+
+      .cursor-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 9.5px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #fff;
+        opacity: 0;
+        transform: scale(0.8);
+        transition: opacity 0.2s, transform 0.2s;
+        white-space: nowrap;
+      }
+
+      .cursor.is-hover .cursor-dot {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0;
+      }
+
+      .cursor.is-hover .cursor-orbit {
+        width: 58px;
+        height: 58px;
+        border-color: rgba(167, 139, 250, 0.85);
+        background: rgba(139, 92, 246, 0.22);
+      }
+
+      .cursor.is-hover .cursor-label {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      /* Liquid Glass Rim Utility */
+      .liquid-glass {
+        position: relative;
+      }
+
+      .liquid-glass::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        padding: 1px;
+        background: linear-gradient(
+          160deg,
+          rgba(255, 255, 255, 0.32) 0%,
+          rgba(255, 255, 255, 0.05) 35%,
+          rgba(255, 255, 255, 0.02) 65%,
+          rgba(167, 139, 250, 0.3) 100%
+        );
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+      }
+
       /* Ambient Canvas, Cursor Aura & Grid */
       #bg-canvas {
         position: fixed;
@@ -58,10 +187,10 @@
 
       .cursor-glow {
         position: fixed;
-        width: 520px;
-        height: 520px;
+        width: 560px;
+        height: 560px;
         border-radius: 50%;
-        background: radial-gradient(circle, rgba(139, 92, 246, 0.14) 0%, rgba(56, 189, 248, 0.05) 35%, transparent 70%);
+        background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, rgba(56, 189, 248, 0.055) 35%, transparent 70%);
         transform: translate(-50%, -50%);
         pointer-events: none;
         z-index: 0;
@@ -79,10 +208,10 @@
 
       .aurora {
         position: absolute;
-        width: 70vw;
-        height: 70vw;
-        max-width: 960px;
-        max-height: 960px;
+        width: 72vw;
+        height: 72vw;
+        max-width: 980px;
+        max-height: 980px;
         border-radius: 50%;
         filter: blur(125px);
         opacity: 0.22;
@@ -115,8 +244,8 @@
         position: absolute;
         inset: 0;
         background-image:
-          linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+          linear-gradient(rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
         background-size: 56px 56px;
         mask-image: radial-gradient(ellipse 85% 65% at 50% 15%, #000 30%, transparent 100%);
         -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 15%, #000 30%, transparent 100%);
@@ -149,11 +278,10 @@
         gap: 16px;
         padding: 9px 12px 9px 18px;
         border-radius: 999px;
-        border: 1px solid var(--border);
-        background: rgba(11, 11, 18, 0.74);
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
-        box-shadow: 0 14px 44px rgba(0, 0, 0, 0.5);
+        background: rgba(11, 11, 18, 0.72);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        box-shadow: 0 16px 48px rgba(0, 0, 0, 0.52);
         opacity: 0;
         transform: translateY(-12px);
         animation: fadeDown 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -201,8 +329,7 @@
         font-size: 12.5px;
         font-weight: 500;
         text-decoration: none;
-        cursor: pointer;
-        transition: border-color 0.2s, background 0.2s, transform 0.2s, box-shadow 0.2s;
+        transition: border-color 0.2s, background 0.2s, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s;
       }
 
       .pill-btn:hover {
@@ -221,7 +348,7 @@
 
       .pill-btn--accent:hover {
         opacity: 0.94;
-        box-shadow: 0 12px 30px -4px rgba(56, 189, 248, 0.55);
+        box-shadow: 0 12px 32px -4px rgba(56, 189, 248, 0.6);
       }
 
       /* Hero */
@@ -231,7 +358,7 @@
         text-align: center;
         max-width: 880px;
         margin: 0 auto;
-        padding: 46px 24px 36px;
+        padding: 48px 24px 36px;
       }
 
       .pill-badge {
@@ -240,7 +367,7 @@
         gap: 8px;
         padding: 6px 14px;
         border-radius: 999px;
-        border: 1px solid rgba(139, 92, 246, 0.35);
+        border: 1px solid rgba(139, 92, 246, 0.38);
         background: rgba(139, 92, 246, 0.11);
         color: #ddd6fe;
         font-size: 12.5px;
@@ -268,23 +395,23 @@
 
       h1 {
         font-family: "Plus Jakarta Sans", sans-serif;
-        font-size: clamp(38px, 6vw, 76px);
+        font-size: clamp(38px, 6vw, 78px);
         font-weight: 800;
-        line-height: 1.03;
+        line-height: 1.02;
         letter-spacing: -0.04em;
         margin-bottom: 18px;
         opacity: 0;
-        filter: blur(10px);
-        transform: translateY(20px);
+        filter: blur(12px);
+        transform: translateY(22px);
         animation: heroReveal 0.9s 0.14s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       }
 
       .grad-text {
-        background: linear-gradient(120deg, #ffffff 5%, #c4b5fd 40%, #7dd3fc 70%, #ffffff 100%);
+        background: linear-gradient(120deg, #ffffff 5%, #c4b5fd 38%, #7dd3fc 70%, #ffffff 100%);
         background-size: 200% auto;
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
-        animation: shimmer 6.5s linear infinite;
+        animation: shimmer 6s linear infinite;
       }
 
       @keyframes shimmer {
@@ -317,12 +444,11 @@
         display: inline-flex;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 28px;
-        padding: 14px 26px;
-        border-radius: 16px;
-        border: 1px solid var(--border);
-        background: rgba(14, 14, 21, 0.55);
-        backdrop-filter: blur(12px);
+        gap: 32px;
+        padding: 14px 28px;
+        border-radius: 18px;
+        background: rgba(14, 14, 21, 0.58);
+        backdrop-filter: blur(14px);
         opacity: 0;
         transform: translateY(14px);
         animation: fadeUp 0.75s 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -335,16 +461,16 @@
       .stat strong {
         display: block;
         font-family: "Plus Jakarta Sans", sans-serif;
-        font-size: 20px;
+        font-size: 21px;
         font-weight: 800;
         letter-spacing: -0.02em;
       }
 
       .stat span {
-        font-size: 11.5px;
+        font-size: 11px;
         color: var(--muted);
         text-transform: uppercase;
-        letter-spacing: 0.08em;
+        letter-spacing: 0.09em;
       }
 
       /* Live Dual-Row Marquee */
@@ -352,7 +478,7 @@
         position: relative;
         z-index: 1;
         overflow: hidden;
-        padding: 18px 0 42px;
+        padding: 18px 0 46px;
         mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
         -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
         opacity: 0;
@@ -381,20 +507,20 @@
 
       .m-tile {
         position: relative;
-        width: 260px;
+        width: 264px;
         aspect-ratio: 16 / 10;
-        border-radius: 14px;
+        border-radius: 15px;
         overflow: hidden;
         border: 1px solid var(--border);
         background: #09090e;
         flex-shrink: 0;
-        cursor: pointer;
-        transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s;
+        transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s, box-shadow 0.3s;
       }
 
       .m-tile:hover {
-        transform: translateY(-4px) scale(1.03);
+        transform: translateY(-5px) scale(1.03);
         border-color: var(--border-bright);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
       }
 
       .m-tile img {
@@ -410,9 +536,9 @@
         bottom: 8px;
         padding: 4px 9px;
         border-radius: 999px;
-        background: rgba(5, 5, 10, 0.78);
+        background: rgba(5, 5, 10, 0.82);
         backdrop-filter: blur(8px);
-        border: 1px solid rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.16);
         font-size: 11px;
         font-weight: 600;
         color: #fff;
@@ -455,10 +581,9 @@
         margin-bottom: 30px;
         padding: 8px 10px;
         border-radius: 18px;
-        border: 1px solid var(--border);
         background: rgba(15, 15, 22, 0.72);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
       }
 
       .filters {
@@ -491,7 +616,6 @@
         font-family: inherit;
         font-size: 13px;
         font-weight: 500;
-        cursor: pointer;
         transition: color 0.2s;
       }
 
@@ -565,9 +689,11 @@
         -webkit-backdrop-filter: blur(12px);
         transform-style: preserve-3d;
         opacity: 0;
-        transform: translateY(24px) scale(0.97);
+        filter: blur(6px);
+        transform: translateY(26px) scale(0.97);
         transition:
-          opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+          filter 0.6s cubic-bezier(0.22, 1, 0.36, 1),
           transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
           border-color 0.28s ease,
           box-shadow 0.28s ease;
@@ -575,6 +701,7 @@
 
       .card.visible {
         opacity: 1;
+        filter: blur(0);
         transform: translateY(0) scale(1);
       }
 
@@ -584,10 +711,10 @@
         inset: 0;
         border-radius: inherit;
         background: radial-gradient(
-          440px circle at var(--mx) var(--my),
-          rgba(139, 92, 246, 0.2),
-          rgba(56, 189, 248, 0.07) 35%,
-          transparent 62%
+          460px circle at var(--mx) var(--my),
+          rgba(139, 92, 246, 0.22),
+          rgba(56, 189, 248, 0.08) 35%,
+          transparent 64%
         );
         opacity: 0;
         transition: opacity 0.3s ease;
@@ -601,7 +728,7 @@
 
       .card:hover {
         border-color: var(--border-bright);
-        box-shadow: 0 28px 64px -16px rgba(0, 0, 0, 0.8), 0 0 38px -10px rgba(139, 92, 246, 0.3);
+        box-shadow: 0 28px 64px -16px rgba(0, 0, 0, 0.82), 0 0 40px -10px rgba(139, 92, 246, 0.32);
       }
 
       .thumb {
@@ -639,7 +766,7 @@
       .thumb-overlay {
         position: absolute;
         inset: 0;
-        background: linear-gradient(to top, rgba(5, 5, 10, 0.7) 0%, transparent 48%);
+        background: linear-gradient(to top, rgba(5, 5, 10, 0.72) 0%, transparent 48%);
         opacity: 0;
         transition: opacity 0.3s ease;
         display: flex;
@@ -662,7 +789,6 @@
         font-size: 11.5px;
         font-weight: 600;
         text-decoration: none;
-        cursor: pointer;
         transition: background 0.2s, color 0.2s;
       }
 
@@ -740,7 +866,6 @@
         font-weight: 600;
         text-decoration: none;
         border: none;
-        cursor: pointer;
         font-family: inherit;
         transition: transform 0.18s ease, opacity 0.18s ease, background 0.18s ease;
       }
@@ -776,7 +901,7 @@
         font-size: 15px;
       }
 
-      /* Quick Preview Modal */
+      /* Quick Preview Modal with Viewport Switcher */
       .modal {
         position: fixed;
         inset: 0;
@@ -785,9 +910,9 @@
         align-items: center;
         justify-content: center;
         padding: 20px;
-        background: rgba(3, 3, 6, 0.84);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
+        background: rgba(3, 3, 6, 0.85);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
       }
 
       .modal.open {
@@ -797,22 +922,23 @@
 
       .modal-card {
         width: 100%;
-        max-width: 1060px;
+        max-width: 1120px;
         background: #0d0d14;
         border: 1px solid var(--border-bright);
         border-radius: 22px;
         overflow: hidden;
-        box-shadow: 0 32px 90px rgba(0, 0, 0, 0.85);
+        box-shadow: 0 36px 100px rgba(0, 0, 0, 0.88);
         display: flex;
         flex-direction: column;
       }
 
       .modal-bar {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
         gap: 12px;
-        padding: 14px 18px;
+        padding: 13px 18px;
         border-bottom: 1px solid var(--border);
         background: rgba(255, 255, 255, 0.02);
       }
@@ -821,6 +947,33 @@
         font-family: "Plus Jakarta Sans", sans-serif;
         font-size: 15px;
         font-weight: 700;
+      }
+
+      .vp-switcher {
+        display: inline-flex;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .vp-btn {
+        padding: 5px 11px;
+        border-radius: 999px;
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        font-family: inherit;
+        font-size: 11.5px;
+        font-weight: 500;
+        transition: all 0.2s;
+      }
+
+      .vp-btn.active {
+        background: #fff;
+        color: #050508;
+        font-weight: 600;
       }
 
       .modal-actions {
@@ -832,14 +985,19 @@
       .modal-frame-wrap {
         position: relative;
         width: 100%;
-        height: min(65vh, 640px);
+        height: min(66vh, 660px);
         background: #050507;
+        display: flex;
+        justify-content: center;
+        overflow: hidden;
       }
 
       .modal-frame {
         width: 100%;
         height: 100%;
         border: 0;
+        background: #050507;
+        transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
       }
 
       .modal-foot {
@@ -875,7 +1033,6 @@
         color: #fff;
         font-family: inherit;
         font-size: 11px;
-        cursor: pointer;
       }
 
       .copy-btn:hover {
@@ -937,6 +1094,9 @@
           gap: 18px;
           padding: 12px 18px;
         }
+        .vp-switcher {
+          display: none;
+        }
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -946,12 +1106,24 @@
         }
         .card {
           opacity: 1;
+          filter: none;
           transform: none;
+        }
+        .cursor, .cursor-glow {
+          display: none !important;
         }
       }
     </style>
   </head>
   <body>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <div class="cursor" id="cursor" aria-hidden="true">
+      <div class="cursor-orbit" id="cursorOrbit">
+        <span class="cursor-label" id="cursorLabel">View</span>
+      </div>
+      <div class="cursor-dot" id="cursorDot"></div>
+    </div>
+
     <canvas id="bg-canvas" aria-hidden="true"></canvas>
     <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
     <div class="backdrop" aria-hidden="true">
@@ -962,8 +1134,8 @@
     </div>
 
     <div class="topbar-wrap">
-      <nav class="topbar">
-        <a class="brand" href="./">
+      <nav class="topbar liquid-glass">
+        <a class="brand" href="./" data-cursor="Home">
           <span class="brand-cube">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="url(#cubeG)" stroke-width="2.2" stroke-linejoin="round">
               <defs>
@@ -979,15 +1151,16 @@
           <span>3DWeb Templates</span>
         </a>
         <div class="top-actions">
-          <button class="pill-btn" id="randomBtn" type="button" title="Open a random template">
+          <button class="pill-btn magnet" id="randomBtn" type="button" data-cursor="Lucky">
             <span>✦</span>
             <span class="hide-sm">Surprise Me</span>
           </button>
           <a
-            class="pill-btn pill-btn--accent"
+            class="pill-btn pill-btn--accent magnet"
             href="https://github.com/Jagadish-467/Website-Templates"
             target="_blank"
             rel="noreferrer"
+            data-cursor="Repo"
           >
             <span>GitHub</span>
             <span>↗</span>
@@ -1009,20 +1182,20 @@
         A curated collection of self-contained React, Three.js, and motion-driven websites. Launch any template live, inspect its prompt, or grab a single folder in seconds.
       </p>
       <div class="hero-cta-row">
-        <a class="pill-btn pill-btn--accent" href="#collection">Explore Collection ↓</a>
-        <button class="pill-btn" id="heroSurpriseBtn" type="button">Launch Random Demo ↗</button>
+        <a class="pill-btn pill-btn--accent magnet" href="#collection" data-cursor="Scroll">Explore Collection ↓</a>
+        <button class="pill-btn magnet" id="heroSurpriseBtn" type="button" data-cursor="Launch">Launch Random Demo ↗</button>
       </div>
-      <div class="stats-strip">
+      <div class="stats-strip liquid-glass">
         <div class="stat">
-          <strong id="statTotal">18</strong>
+          <strong class="countup" data-target="18">0</strong>
           <span>Templates</span>
         </div>
         <div class="stat">
-          <strong>7</strong>
+          <strong class="countup" data-target="7">0</strong>
           <span>3D &amp; WebGL</span>
         </div>
         <div class="stat">
-          <strong>100%</strong>
+          <strong class="countup" data-target="100" data-suffix="%">0%</strong>
           <span>Self-Contained</span>
         </div>
       </div>
@@ -1034,7 +1207,7 @@
     </section>
 
     <div class="container" id="collection">
-      <div class="controls">
+      <div class="controls liquid-glass">
         <div class="filters" id="filters">
           <div class="filter-indicator" id="filterIndicator"></div>
           <button class="filter-btn active" data-filter="all">All</button>
@@ -1067,6 +1240,11 @@
       <div class="modal-card">
         <div class="modal-bar">
           <span class="modal-title" id="modalTitle">Template Preview</span>
+          <div class="vp-switcher" id="vpSwitcher">
+            <button class="vp-btn active" type="button" data-width="100%">Desktop</button>
+            <button class="vp-btn" type="button" data-width="768px">Tablet</button>
+            <button class="vp-btn" type="button" data-width="390px">Mobile</button>
+          </div>
           <div class="modal-actions">
             <a class="pill-btn" id="modalPromptLink" href="#" target="_blank" rel="noreferrer">Prompt ↗</a>
             <a class="pill-btn pill-btn--accent" id="modalFullLink" href="#">Open Fullscreen ↗</a>
@@ -1102,6 +1280,14 @@
           title: "Melto — Wrapped Ice Cream Cones",
           desc: "Travelling Three.js 3D cone pack, 180° step flips, ingredient storm, and 3-pack builder.",
           tags: ["Three.js", "WebGL", "React 19"],
+          cat: ["3d", "motion"],
+          hasSection: true,
+        },
+        {
+          id: "noche-viva-template",
+          title: "Noche Viva — Havana After Dark",
+          desc: "WebGL2 splitting colonial facade revealing an 8-piece street that shifts from daylight to neon night on scroll.",
+          tags: ["WebGL2", "Shaders", "React 19"],
           cat: ["3d", "motion"],
           hasSection: true,
         },
@@ -1188,14 +1374,6 @@
           cat: ["3d", "video"],
         },
         {
-          id: "noche-viva-template",
-          title: "Noche Viva — Havana After Dark",
-          desc: "WebGL2 splitting colonial facade revealing an 8-piece street that shifts from daylight to neon night on scroll.",
-          tags: ["WebGL2", "Shaders", "React 19"],
-          cat: ["3d", "motion"],
-          hasSection: true,
-        },
-        {
           id: "reel-template",
           title: "Reelmark — Snackable Reels",
           desc: "Cylindrical arched video carousel driven by a single synced 5×2 video grid.",
@@ -1238,7 +1416,36 @@
       const degitCmd = document.getElementById("degitCmd");
       const copyDegitBtn = document.getElementById("copyDegitBtn");
       const cursorGlow = document.getElementById("cursorGlow");
+      const scrollProgress = document.getElementById("scrollProgress");
       let activeFilter = "all";
+
+      // Animated Count-Up Stats
+      function runCountUp() {
+        document.querySelectorAll(".countup").forEach((el) => {
+          const target = Number(el.dataset.target);
+          const suffix = el.dataset.suffix || "";
+          const start = performance.now();
+          const dur = 1100;
+          function tick(now) {
+            const t = Math.min((now - start) / dur, 1);
+            const eased = 1 - Math.pow(1 - t, 3);
+            el.textContent = `${Math.round(target * eased)}${suffix}`;
+            if (t < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        });
+      }
+
+      // Scroll Progress Bar
+      window.addEventListener(
+        "scroll",
+        () => {
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          const p = max > 0 ? window.scrollY / max : 0;
+          scrollProgress.style.transform = `scaleX(${Math.min(1, Math.max(0, p))})`;
+        },
+        { passive: true }
+      );
 
       // Build dual-row marquee
       function buildMarquee() {
@@ -1247,7 +1454,7 @@
         const row2 = [...TEMPLATES.slice(half), ...TEMPLATES.slice(half)];
 
         const makeTile = (t) => `
-          <div class="m-tile" data-preview="${t.id}">
+          <div class="m-tile" data-preview="${t.id}" data-cursor="Preview">
             <img src="./${t.id}/screenshots/preview.png" alt="${t.title}" loading="lazy" />
             <span class="m-tile-label">${t.title}</span>
           </div>
@@ -1284,6 +1491,14 @@
       document.getElementById("modalClose").addEventListener("click", closePreview);
       modal.addEventListener("click", (e) => {
         if (e.target === modal) closePreview();
+      });
+
+      document.querySelectorAll(".vp-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".vp-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          modalFrame.style.width = btn.dataset.width;
+        });
       });
 
       copyDegitBtn.addEventListener("click", async () => {
@@ -1376,8 +1591,8 @@
                   : ""
               }
               <div class="thumb-overlay">
-                <button class="thumb-chip" type="button" data-preview="${t.id}">Quick View</button>
-                <a class="thumb-chip" href="./${t.id}/">Open Live ↗</a>
+                <button class="thumb-chip" type="button" data-preview="${t.id}" data-cursor="Preview">Quick View</button>
+                <a class="thumb-chip" href="./${t.id}/" data-cursor="Open">Open Live ↗</a>
               </div>
             </div>
             <div class="card-body">
@@ -1390,9 +1605,9 @@
                 ${t.tags.map((tag) => `<span class="tag">${tag}</span>`).join("")}
               </div>
               <div class="actions">
-                <a class="btn btn-primary" href="./${t.id}/">Live Demo</a>
-                <a class="btn btn-secondary" href="${REPO_BASE}/tree/main/${t.id}" target="_blank" rel="noreferrer">Code</a>
-                <a class="btn btn-secondary" href="${REPO_BASE}/blob/main/${t.id}/prompt.md" target="_blank" rel="noreferrer">Prompt</a>
+                <a class="btn btn-primary" href="./${t.id}/" data-cursor="Open">Live Demo</a>
+                <a class="btn btn-secondary" href="${REPO_BASE}/tree/main/${t.id}" target="_blank" rel="noreferrer" data-cursor="Code">Code</a>
+                <a class="btn btn-secondary" href="${REPO_BASE}/blob/main/${t.id}/prompt.md" target="_blank" rel="noreferrer" data-cursor="Prompt">Prompt</a>
               </div>
             </div>
           </article>
@@ -1433,15 +1648,34 @@
         moveIndicator(document.querySelector(".filter-btn.active"));
       });
 
-      // Ambient Cursor Glow + Particle Constellation
+      // Magnetic Buttons
+      document.querySelectorAll(".magnet").forEach((el) => {
+        el.addEventListener("pointermove", (e) => {
+          const r = el.getBoundingClientRect();
+          const dx = (e.clientX - (r.left + r.width / 2)) * 0.22;
+          const dy = (e.clientY - (r.top + r.height / 2)) * 0.22;
+          el.style.transform = `translate(${dx}px, ${dy}px)`;
+        });
+        el.addEventListener("pointerleave", () => {
+          el.style.transform = "";
+        });
+      });
+
+      // Custom Lagging Orbit Cursor + Particle Constellation
       (() => {
+        const cursor = document.getElementById("cursor");
+        const cursorDot = document.getElementById("cursorDot");
+        const cursorOrbit = document.getElementById("cursorOrbit");
+        const cursorLabel = document.getElementById("cursorLabel");
         const canvas = document.getElementById("bg-canvas");
         const ctx = canvas.getContext("2d");
         const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (!ctx || reduced) return;
+        const fine = window.matchMedia("(pointer: fine)").matches;
 
         let W = 0, H = 0, dpr = 1;
         const mouse = { x: -9999, y: -9999 };
+        const orbit = { x: -9999, y: -9999 };
+
         const dots = Array.from({ length: 48 }, () => ({
           x: Math.random(),
           y: Math.random(),
@@ -1459,54 +1693,91 @@
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         }
 
-        window.addEventListener("resize", resize);
-        window.addEventListener("pointermove", (e) => {
-          mouse.x = e.clientX;
-          mouse.y = e.clientY;
-          cursorGlow.style.opacity = "1";
-          cursorGlow.style.left = `${e.clientX}px`;
-          cursorGlow.style.top = `${e.clientY}px`;
-        }, { passive: true });
-        document.addEventListener("mouseleave", () => {
-          cursorGlow.style.opacity = "0";
-        });
-        resize();
+        if (!reduced) {
+          window.addEventListener("resize", resize);
+          window.addEventListener(
+            "pointermove",
+            (e) => {
+              mouse.x = e.clientX;
+              mouse.y = e.clientY;
+              if (orbit.x < -1000) {
+                orbit.x = mouse.x;
+                orbit.y = mouse.y;
+              }
+              cursorGlow.style.opacity = "1";
+              cursorGlow.style.left = `${e.clientX}px`;
+              cursorGlow.style.top = `${e.clientY}px`;
 
-        function loop() {
-          ctx.clearRect(0, 0, W, H);
-          for (let i = 0; i < dots.length; i++) {
-            const p = dots[i];
-            p.x = (p.x + p.vx + 1) % 1;
-            p.y = (p.y + p.vy + 1) % 1;
-            const px = p.x * W;
-            const py = p.y * H;
+              if (fine) {
+                cursor.classList.add("is-visible");
+                cursorDot.style.left = `${e.clientX}px`;
+                cursorDot.style.top = `${e.clientY}px`;
 
-            const dx = mouse.x - px;
-            const dy = mouse.y - py;
-            const dist = Math.hypot(dx, dy);
-            const alpha = dist < 240 ? 0.52 - (dist / 240) * 0.36 : 0.14;
+                const hoverTarget = e.target.closest("a, button, [data-preview]");
+                if (hoverTarget) {
+                  cursor.classList.add("is-hover");
+                  cursorLabel.textContent = hoverTarget.dataset.cursor || "View";
+                } else {
+                  cursor.classList.remove("is-hover");
+                }
+              }
+            },
+            { passive: true }
+          );
 
-            ctx.fillStyle = `rgba(196, 181, 253, ${alpha})`;
-            ctx.beginPath();
-            ctx.arc(px, py, p.r, 0, Math.PI * 2);
-            ctx.fill();
+          document.addEventListener("mouseleave", () => {
+            cursorGlow.style.opacity = "0";
+            cursor.classList.remove("is-visible");
+          });
 
-            if (dist < 200) {
-              ctx.strokeStyle = `rgba(139, 92, 246, ${(1 - dist / 200) * 0.24})`;
-              ctx.lineWidth = 0.8;
-              ctx.beginPath();
-              ctx.moveTo(px, py);
-              ctx.lineTo(mouse.x, mouse.y);
-              ctx.stroke();
+          resize();
+
+          function loop() {
+            if (fine && orbit.x > -1000) {
+              orbit.x += (mouse.x - orbit.x) * 0.16;
+              orbit.y += (mouse.y - orbit.y) * 0.16;
+              cursorOrbit.style.left = `${orbit.x}px`;
+              cursorOrbit.style.top = `${orbit.y}px`;
             }
+
+            if (ctx) {
+              ctx.clearRect(0, 0, W, H);
+              for (let i = 0; i < dots.length; i++) {
+                const p = dots[i];
+                p.x = (p.x + p.vx + 1) % 1;
+                p.y = (p.y + p.vy + 1) % 1;
+                const px = p.x * W;
+                const py = p.y * H;
+
+                const dx = mouse.x - px;
+                const dy = mouse.y - py;
+                const dist = Math.hypot(dx, dy);
+                const alpha = dist < 240 ? 0.52 - (dist / 240) * 0.36 : 0.14;
+
+                ctx.fillStyle = `rgba(196, 181, 253, ${alpha})`;
+                ctx.beginPath();
+                ctx.arc(px, py, p.r, 0, Math.PI * 2);
+                ctx.fill();
+
+                if (dist < 200) {
+                  ctx.strokeStyle = `rgba(139, 92, 246, ${(1 - dist / 200) * 0.24})`;
+                  ctx.lineWidth = 0.8;
+                  ctx.beginPath();
+                  ctx.moveTo(px, py);
+                  ctx.lineTo(mouse.x, mouse.y);
+                  ctx.stroke();
+                }
+              }
+            }
+            requestAnimationFrame(loop);
           }
           requestAnimationFrame(loop);
         }
-        requestAnimationFrame(loop);
       })();
 
       buildMarquee();
       render();
+      runCountUp();
       requestAnimationFrame(() => moveIndicator(document.querySelector(".filter-btn.active")));
     </script>
   </body>
