@@ -79,6 +79,7 @@
 
       html {
         scroll-behavior: smooth;
+        scroll-padding-top: 64px;
         background: var(--bg);
         color: var(--text);
         font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -392,18 +393,23 @@
         text-decoration: none;
       }
 
-      /* 3D Perspective Coverflow Stage */
+      /* 3D Perspective Coverflow Stage — Full-Viewport Section */
       .stage-section {
         position: relative;
-        padding: 84px 0 56px;
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 96px 0 44px;
         overflow: hidden;
         border-bottom: 1px solid var(--border);
-        background: radial-gradient(ellipse 70% 60% at 50% 45%, rgba(96, 165, 250, 0.08), transparent 72%);
+        background: radial-gradient(ellipse 75% 65% at 50% 50%, rgba(96, 165, 250, 0.09), transparent 72%);
       }
 
       .section-header {
         max-width: 1360px;
-        margin: 0 auto 38px;
+        width: 100%;
+        margin: 0 auto 24px;
         padding: 0 32px;
         display: flex;
         align-items: flex-end;
@@ -430,8 +436,9 @@
 
       .coverflow-viewport {
         position: relative;
-        height: 410px;
-        perspective: 1600px;
+        flex: 1;
+        min-height: 440px;
+        perspective: 1700px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -449,10 +456,10 @@
         position: absolute;
         left: 50%;
         top: 50%;
-        width: min(620px, 78vw);
+        width: min(680px, 80vw);
         aspect-ratio: 16 / 10;
-        margin-left: calc(min(620px, 78vw) / -2);
-        margin-top: calc(min(620px, 78vw) * 0.625 / -2);
+        margin-left: calc(min(680px, 80vw) / -2);
+        margin-top: calc(min(680px, 80vw) * 0.625 / -2);
         border-radius: 20px;
         overflow: hidden;
         border: 1px solid rgba(255, 255, 255, 0.14);
@@ -1223,7 +1230,8 @@
           gap: 8px;
         }
         .stage-section {
-          padding: 52px 0 40px;
+          min-height: auto;
+          padding: 64px 0 44px;
         }
         .section-header {
           padding: 0 16px;
@@ -1231,7 +1239,8 @@
           align-items: flex-start;
         }
         .coverflow-viewport {
-          height: 240px;
+          min-height: 250px;
+          height: 250px;
         }
         .cf-title {
           font-size: 15px;
