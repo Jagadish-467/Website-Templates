@@ -1,0 +1,6 @@
+{
+  "name": "TinyTrails 404",
+  "description": "Full-screen animated 404 error page for the TinyTrails children's brand.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

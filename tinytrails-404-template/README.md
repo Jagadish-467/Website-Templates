@@ -1,12 +1,12 @@
-# Blendy — Real Fruit Smoothies (`hero-slider-template`)
+# TinyTrails — Animated 404 Page (`tinytrails-404-template`)
 
-> Interactive hero slider experience for **Blendy — Real fruit smoothies**, built with **React 19**, **Vite**, **Tailwind CSS v4**, **Motion**, and **Lucide React**.
+> Full-screen animated 404 error page for children's brand **TinyTrails**, built with **React 19**, **Vite**, **Tailwind CSS v4**, and **Lucide React**.
 
 ---
 
 ## Preview
 
-![Blendy — Real Fruit Smoothies Preview](./screenshots/preview.png)
+![TinyTrails 404 Page Preview](./screenshots/preview.png)
 
 ---
 
@@ -15,7 +15,7 @@
 - **Framework:** React 19 + TypeScript
 - **Build Tool:** Vite
 - **Styling:** Tailwind CSS v4
-- **Animation & Icons:** Motion, Lucide React
+- **Icons:** Lucide React
 
 ## Getting Started
 

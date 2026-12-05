@@ -136,15 +136,23 @@ A growing collection of interactive web and 3D UI templates — each self-contai
       <sub>Wild — Travel Hero</sub>
     </td>
     <td align="center" width="33%">
-      <a href="./hero-slider-template">
-        <img src="./hero-slider-template/screenshots/preview.png" alt="Blendy — Real Fruit Smoothies" width="100%" />
+      <a href="./blendy-template">
+        <img src="./blendy-template/screenshots/preview.png" alt="Blendy — Real Fruit Smoothies" width="100%" />
         <br />
-        <strong>hero-slider-template</strong>
+        <strong>blendy-template</strong>
       </a>
       <br />
       <sub>Blendy — Real Fruit Smoothies</sub>
     </td>
-    <td></td>
+    <td align="center" width="33%">
+      <a href="./tinytrails-404-template">
+        <img src="./tinytrails-404-template/screenshots/preview.png" alt="TinyTrails — Animated 404 Page" width="100%" />
+        <br />
+        <strong>tinytrails-404-template</strong>
+      </a>
+      <br />
+      <sub>TinyTrails — Animated 404 Page</sub>
+    </td>
   </tr>
 </table>
 
@@ -167,7 +175,8 @@ A growing collection of interactive web and 3D UI templates — each self-contai
 | [reel-template](./reel-template) | **Reelmark**: Short-form reel showcase landing page | React 19, Vite, Tailwind CSS v4, Motion | [Live ↗](https://3dweb-templates.vercel.app/reel-template/) |
 | [tv-template](./tv-template) | **offline**: Retro TV / digital detox interactive experience | React 19, Vite, Tailwind CSS v4, Motion | [Live ↗](https://3dweb-templates.vercel.app/tv-template/) |
 | [wild-template](./wild-template) | **Wild — Travel Hero**: Travel & adventure hero template | React 19, Vite, Tailwind CSS v4, Motion | [Live ↗](https://3dweb-templates.vercel.app/wild-template/) |
-| [hero-slider-template](./hero-slider-template) | **Blendy — Real Fruit Smoothies**: Interactive hero slider experience | React 19, Vite, Tailwind CSS v4, Motion | [Live ↗](https://3dweb-templates.vercel.app/hero-slider-template/) |
+| [blendy-template](./blendy-template) | **Blendy — Real Fruit Smoothies**: Interactive flavour-slider hero | React 19, Vite, Tailwind CSS v4, Motion | [Live ↗](https://3dweb-templates.vercel.app/blendy-template/) |
+| [tinytrails-404-template](./tinytrails-404-template) | **TinyTrails — Animated 404 Page**: Full-screen 404 with video & dynamic scale | React 19, Vite, Tailwind CSS v4, Lucide React | [Live ↗](https://3dweb-templates.vercel.app/tinytrails-404-template/) |
 
 ---
 
