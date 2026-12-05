@@ -6,6 +6,7 @@ mkdir -p _site
 cp index.html _site/index.html
 cp robots.txt _site/robots.txt
 cp sitemap.xml _site/sitemap.xml
+cp google*.html _site/ 2>/dev/null || true
 
 for dir in *-template; do
   if [ -f "$dir/package.json" ]; then
