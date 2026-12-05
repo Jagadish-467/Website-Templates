@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://3dweb-templates.vercel.app/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url><loc>https://3dweb-templates.vercel.app/bee-template/</loc><priority>0.8</priority></url>
+  <url><loc>https://3dweb-templates.vercel.app/melto-icecream-template/</loc><priority>0.8</priority></url>
+  <url><loc>https://3dweb-templates.vercel.app/noche-viva-template/</loc><priority>0.8</priority></url>
+  <url><loc>https://3dweb-templates.vercel.app/glass-template/</loc><priority>0.8</priority></url>
+  <url><loc>https://3dweb-templates.vercel.app/iris-template/</loc><priority>0.8</priority></url>
+  <url><loc>https://3dweb-templates.vercel.app/card-template/</loc><priority>0.8</priority></url>
+  <url><loc>https://3dweb-templates.vercel.app/char-template/</loc><priority>0.8</priority></url>
+  <url><loc>https://3dweb-templates.vercel.app/mossline-template/</loc><priority>0.8</priority></url>
+  <url><loc>https://3dweb-templates.vercel.app/blendy-template/</loc><priority>0.8</priority></url>
+  <url><loc>https://3dweb-templates.vercel.app/tidewell-template/</loc><priority>0.8</priority></url>
+  <url><loc>https://3dweb-templates.vercel.app/jack-template/</loc><priority>0.8</priority></url>
+  <url><loc>https://3dweb-templates.vercel.app/mind-template/</loc><priority>0.8</priority></url>
+  <url><loc>https://3dweb-templates.vercel.app/mostar-template/</loc><priority>0.8</priority></url>
+  <url><loc>https://3dweb-templates.vercel.app/planet-template/</loc><priority>0.8</priority></url>
+  <url><loc>https://3dweb-templates.vercel.app/reel-template/</loc><priority>0.8</priority></url>
+  <url><loc>https://3dweb-templates.vercel.app/tinytrails-404-template/</loc><priority>0.8</priority></url>
+  <url><loc>https://3dweb-templates.vercel.app/tv-template/</loc><priority>0.8</priority></url>
+  <url><loc>https://3dweb-templates.vercel.app/wild-template/</loc><priority>0.8</priority></url>
+</urlset>

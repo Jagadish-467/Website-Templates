@@ -4,6 +4,8 @@ set -euo pipefail
 rm -rf _site
 mkdir -p _site
 cp index.html _site/index.html
+cp robots.txt _site/robots.txt
+cp sitemap.xml _site/sitemap.xml
 
 for dir in *-template; do
   if [ -f "$dir/package.json" ]; then
