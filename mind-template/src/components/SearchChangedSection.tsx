@@ -6,19 +6,19 @@ export const SearchChangedSection: React.FC = () => {
   const platforms = [
     {
       name: 'ChatGPT',
-      icon: '/icon-chatgpt.png',
+      icon: './icon-chatgpt.png',
       alt: 'ChatGPT icon',
       description: 'Conversational models synthesize web depth into direct answers. Your newsletter becomes the cited knowledge layer.',
     },
     {
       name: 'Perplexity',
-      icon: '/icon-perplexity.png',
+      icon: './icon-perplexity.png',
       alt: 'Perplexity icon',
       description: 'Citing real-time authoritative sources with verifiable depth. Readers seek context beyond surface search results.',
     },
     {
       name: 'Google AI',
-      icon: '/icon-google.png',
+      icon: './icon-google.png',
       alt: 'Google AI icon',
       description: 'Generative summaries surface substantive thought leaders. Be the recognized voice powering future insights.',
     },

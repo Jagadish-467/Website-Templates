@@ -57,19 +57,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSubscribeSuccess }) 
         >
           <div className="flex -space-x-2 overflow-hidden">
             <img
-              src="/avatar-1.png"
+              src="./avatar-1.png"
               alt="Subscriber portrait 1"
               referrerPolicy="no-referrer"
               className="inline-block w-8 h-8 rounded-full border-2 border-[hsl(var(--background))] object-cover bg-neutral-900"
             />
             <img
-              src="/avatar-2.png"
+              src="./avatar-2.png"
               alt="Subscriber portrait 2"
               referrerPolicy="no-referrer"
               className="inline-block w-8 h-8 rounded-full border-2 border-[hsl(var(--background))] object-cover bg-neutral-900"
             />
             <img
-              src="/avatar-3.png"
+              src="./avatar-3.png"
               alt="Subscriber portrait 3"
               referrerPolicy="no-referrer"
               className="inline-block w-8 h-8 rounded-full border-2 border-[hsl(var(--background))] object-cover bg-neutral-900"
