@@ -1135,6 +1135,13 @@
         font-family: "JetBrains Mono", monospace;
         font-size: 11px;
         color: var(--text-muted);
+        transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+      }
+
+      button.tag:hover {
+        border-color: var(--border-bright);
+        color: var(--text);
+        background: var(--surface-strong);
       }
 
       .actions {
@@ -1666,7 +1673,7 @@
         <div class="nav-pill" id="navPill" aria-hidden="true"></div>
         <button class="nav-link is-active" type="button" data-scroll="top" data-nav="top" data-cursor="Home">Overview</button>
         <button class="nav-link" type="button" data-scroll="reel" data-nav="reel" data-cursor="Reel">3D Reel</button>
-        <button class="nav-link" type="button" data-scroll="catalog" data-nav="catalog" data-cursor="Index">Archive (18)</button>
+        <button class="nav-link" type="button" data-scroll="catalog" data-nav="catalog" data-cursor="Index">Archive (<span data-total-count>18</span>)</button>
         <a class="nav-link" href="https://github.com/Jagadish-467/Website-Templates" target="_blank" rel="noreferrer" data-cursor="GitHub">GitHub ↗</a>
       </nav>
       <div class="nav-actions">
@@ -1684,7 +1691,7 @@
       <div class="hero-vignette" aria-hidden="true"></div>
 
       <div class="hero-center">
-        <div class="hero-index">Curated Collection // 18 Live Builds</div>
+        <div class="hero-index">Curated Collection // <span data-total-count>18</span> Live Builds</div>
         <h1 class="hero-display">
           Sculpted for the Web.<br /><span class="dim">Real-Time 3D &amp; Motion.</span>
         </h1>
@@ -1732,10 +1739,10 @@
       <div class="command-dock">
         <div class="filter-bar" role="tablist" aria-label="Filter templates by category">
           <div class="filter-indicator" id="filterIndicator"></div>
-          <button class="filter-btn active" type="button" data-filter="all">All (18)</button>
-          <button class="filter-btn" type="button" data-filter="3d">3D &amp; WebGL</button>
-          <button class="filter-btn" type="button" data-filter="motion">Motion &amp; Scroll</button>
-          <button class="filter-btn" type="button" data-filter="video">Video &amp; Shaders</button>
+          <button class="filter-btn active" type="button" data-filter="all">All (<span data-cat-count="all">18</span>)</button>
+          <button class="filter-btn" type="button" data-filter="3d">3D &amp; WebGL (<span data-cat-count="3d">0</span>)</button>
+          <button class="filter-btn" type="button" data-filter="motion">Motion &amp; Scroll (<span data-cat-count="motion">0</span>)</button>
+          <button class="filter-btn" type="button" data-filter="video">Video &amp; Shaders (<span data-cat-count="video">0</span>)</button>
         </div>
         <div class="dock-right">
           <div class="search-box">
@@ -1781,7 +1788,7 @@
             <ul class="footer-list">
               <li><button class="footer-link" type="button" data-scroll="top" data-cursor="Top">Overview</button></li>
               <li><button class="footer-link" type="button" data-scroll="reel" data-cursor="Reel">3D Reel</button></li>
-              <li><button class="footer-link" type="button" data-scroll="catalog" data-cursor="Index">Archive (18)</button></li>
+              <li><button class="footer-link" type="button" data-scroll="catalog" data-cursor="Index">Archive (<span data-total-count>18</span>)</button></li>
               <li><button class="footer-link" id="footerRandomBtn" type="button" data-cursor="Roll">Random Demo ↗</button></li>
             </ul>
           </div>
@@ -1789,7 +1796,7 @@
           <div>
             <h3 class="footer-col-title">Categories</h3>
             <ul class="footer-list">
-              <li><button class="footer-link" type="button" data-cat-jump="all" data-cursor="Filter">All Builds (18)</button></li>
+              <li><button class="footer-link" type="button" data-cat-jump="all" data-cursor="Filter">All Builds (<span data-total-count>18</span>)</button></li>
               <li><button class="footer-link" type="button" data-cat-jump="3d" data-cursor="Filter">3D &amp; WebGL</button></li>
               <li><button class="footer-link" type="button" data-cat-jump="motion" data-cursor="Filter">Motion &amp; Scroll</button></li>
               <li><button class="footer-link" type="button" data-cat-jump="video" data-cursor="Filter">Video &amp; Shaders</button></li>
@@ -1807,7 +1814,7 @@
         </div>
 
         <div class="footer-bottom">
-          <span>3DWeb Archive · 18 Self-Contained Templates</span>
+          <span>3DWeb Archive · <span data-total-count>18</span> Self-Contained Templates</span>
           <span>Three.js · WebGL2 · Motion · Vanilla JS</span>
         </div>
       </footer>
@@ -2234,6 +2241,17 @@
         }
       }
 
+      // Hydrate dynamic counts across Hero, Nav, Filter tabs, and Footer
+      document.querySelectorAll("[data-total-count]").forEach((el) => {
+        el.textContent = String(TEMPLATES.length);
+      });
+      document.querySelectorAll("[data-cat-count]").forEach((el) => {
+        const cat = el.dataset.catCount;
+        el.textContent = String(
+          cat === "all" ? TEMPLATES.length : TEMPLATES.filter((t) => t.cat.includes(cat)).length
+        );
+      });
+
       function render() {
         const q = searchInput.value.trim().toLowerCase();
         searchKbd.style.opacity = q ? "0" : "1";
@@ -2278,7 +2296,7 @@
               </div>
               <p class="card-desc">${t.desc}</p>
               <div class="tags">
-                ${t.tags.map((tag) => `<span class="tag">${tag}</span>`).join("")}
+                ${t.tags.map((tag) => `<button class="tag" type="button" data-tag-filter="${tag}" data-cursor="Filter">${tag}</button>`).join("")}
               </div>
               <div class="actions">
                 <a class="btn btn-primary" href="./${t.id}/" data-cursor="Open">Live Demo ↗</a>
@@ -2441,6 +2459,13 @@
       });
 
       document.addEventListener("click", (e) => {
+        const tagBtn = e.target.closest("[data-tag-filter]");
+        if (tagBtn) {
+          searchInput.value = tagBtn.dataset.tagFilter;
+          render();
+          document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
         const previewBtn = e.target.closest("[data-preview]");
         if (previewBtn) {
           openPreview(previewBtn.dataset.preview, "live");
