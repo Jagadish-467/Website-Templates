@@ -2953,43 +2953,35 @@
           my = -9999;
         });
 
-        const radius = 125;
+        const sigma = 54;
+        const twoSigmaSq = 2 * sigma * sigma;
         function tick() {
           if (!document.body.classList.contains("modal-open")) {
             for (const c of chars) {
               const dx = c.cx - mx;
               const dy = c.cy - my;
-              const dist = Math.hypot(dx, dy);
+              const distSq = dx * dx + dy * dy;
 
-              let tx = 0;
               let ty = 0;
               let tsc = 1;
-              let trot = 0;
               let glow = 0;
 
-              if (dist < radius && mx > -1000) {
-                const f = Math.pow(1 - dist / radius, 1.8);
-                const nx = dx / (dist || 1);
-                const ny = dy / (dist || 1);
-                tx = nx * f * 18 + mvx * f * 0.45;
-                ty = ny * f * 16 - f * 7 + mvy * f * 0.45;
-                tsc = 1 + f * 0.16;
-                trot = nx * f * 8;
+              if (distSq < 32400 && mx > -1000) {
+                const f = Math.exp(-distSq / twoSigmaSq);
+                ty = -f * 11;
+                tsc = 1 + f * 0.1;
                 glow = f;
               }
 
-              // Spring physics for fluid liquid settle
-              c.vx = (c.vx + (tx - c.x) * 0.22) * 0.72;
-              c.vy = (c.vy + (ty - c.y) * 0.22) * 0.72;
-              c.x += c.vx;
+              // Critically damped fluid wave settle (clean kerning, zero scatter)
+              c.vy = (c.vy + (ty - c.y) * 0.18) * 0.74;
               c.y += c.vy;
-              c.sc += (tsc - c.sc) * 0.22;
-              c.rot += (trot - c.rot) * 0.22;
+              c.sc += (tsc - c.sc) * 0.18;
 
-              if (Math.abs(c.x) > 0.05 || Math.abs(c.y) > 0.05 || Math.abs(c.sc - 1) > 0.002) {
-                c.el.style.transform = `translate3d(${c.x.toFixed(2)}px, ${c.y.toFixed(2)}px, 0) rotate(${c.rot.toFixed(2)}deg) scale(${c.sc.toFixed(3)})`;
-                c.el.style.textShadow = glow > 0.08 ? `0 0 ${(glow * 24).toFixed(1)}px rgba(96, 165, 250, ${(glow * 0.65).toFixed(2)})` : "";
-                c.el.style.color = glow > 0.22 ? "#bfdbfe" : "";
+              if (Math.abs(c.y) > 0.04 || Math.abs(c.sc - 1) > 0.002) {
+                c.el.style.transform = `translate3d(0, ${c.y.toFixed(2)}px, 0) scale(${c.sc.toFixed(3)})`;
+                c.el.style.textShadow = glow > 0.05 ? `0 6px ${(glow * 22).toFixed(1)}px rgba(96, 165, 250, ${(glow * 0.6).toFixed(2)})` : "";
+                c.el.style.color = glow > 0.15 ? "#ffffff" : "";
               } else if (c.el.style.transform) {
                 c.el.style.transform = "";
                 c.el.style.textShadow = "";
