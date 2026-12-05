@@ -15,6 +15,13 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"
+        }
+      }
+    </script>
     <style>
       :root {
         --bg: #040407;
@@ -52,6 +59,54 @@
         }
       }
 
+      /* Preloader Curtain */
+      .preloader {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        background: #040407;
+        display: grid;
+        place-items: center;
+        transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.55s;
+      }
+
+      .preloader.done {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .preloader-mark {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        animation: preloaderPop 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      .preloader-mark svg {
+        width: 44px;
+        height: 44px;
+        animation: spinSlow 2.4s linear infinite;
+      }
+
+      .preloader-mark span {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      @keyframes preloaderPop {
+        from { opacity: 0; transform: scale(0.85); }
+        to { opacity: 1; transform: scale(1); }
+      }
+
+      @keyframes spinSlow {
+        to { transform: rotate(360deg); }
+      }
+
       /* Scroll Progress Hairline */
       .scroll-progress {
         position: fixed;
@@ -71,7 +126,7 @@
         position: fixed;
         top: 0;
         left: 0;
-        z-index: 120;
+        z-index: 150;
         pointer-events: none;
         opacity: 0;
         transition: opacity 0.25s ease;
@@ -98,7 +153,7 @@
         background: #fff;
         transform: translate(-50%, -50%);
         transition: transform 0.18s ease, opacity 0.18s ease;
-        box-shadow: 0 0 12px rgba(255, 255, 255, 0.7);
+        box-shadow: 0 0 12px rgba(255, 255, 255, 0.75);
       }
 
       .cursor-orbit {
@@ -143,7 +198,7 @@
         width: 58px;
         height: 58px;
         border-color: rgba(167, 139, 250, 0.85);
-        background: rgba(139, 92, 246, 0.22);
+        background: rgba(139, 92, 246, 0.24);
       }
 
       .cursor.is-hover .cursor-label {
@@ -175,7 +230,7 @@
         pointer-events: none;
       }
 
-      /* Ambient Canvas, Cursor Aura & Grid */
+      /* Ambient Canvas, 3D Hero Canvas, Cursor Aura & Grid */
       #bg-canvas {
         position: fixed;
         inset: 0;
@@ -185,12 +240,22 @@
         pointer-events: none;
       }
 
+      #hero-3d {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        pointer-events: none;
+        opacity: 0.72;
+      }
+
       .cursor-glow {
         position: fixed;
         width: 560px;
         height: 560px;
         border-radius: 50%;
-        background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, rgba(56, 189, 248, 0.055) 35%, transparent 70%);
+        background: radial-gradient(circle, rgba(139, 92, 246, 0.16) 0%, rgba(56, 189, 248, 0.06) 35%, transparent 70%);
         transform: translate(-50%, -50%);
         pointer-events: none;
         z-index: 0;
@@ -284,7 +349,7 @@
         box-shadow: 0 16px 48px rgba(0, 0, 0, 0.52);
         opacity: 0;
         transform: translateY(-12px);
-        animation: fadeDown 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        animation: fadeDown 0.7s 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       }
 
       .brand {
@@ -352,13 +417,19 @@
       }
 
       /* Hero */
-      .hero {
+      .hero-section {
         position: relative;
         z-index: 1;
+        overflow: hidden;
+      }
+
+      .hero {
+        position: relative;
+        z-index: 2;
         text-align: center;
         max-width: 880px;
         margin: 0 auto;
-        padding: 48px 24px 36px;
+        padding: 54px 24px 36px;
       }
 
       .pill-badge {
@@ -375,7 +446,7 @@
         margin-bottom: 22px;
         opacity: 0;
         transform: translateY(14px);
-        animation: fadeUp 0.7s 0.08s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        animation: fadeUp 0.7s 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       }
 
       .pill-pulse {
@@ -403,7 +474,7 @@
         opacity: 0;
         filter: blur(12px);
         transform: translateY(22px);
-        animation: heroReveal 0.9s 0.14s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        animation: heroReveal 0.9s 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       }
 
       .grad-text {
@@ -426,7 +497,7 @@
         margin: 0 auto 28px;
         opacity: 0;
         transform: translateY(14px);
-        animation: fadeUp 0.75s 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        animation: fadeUp 0.75s 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       }
 
       .hero-cta-row {
@@ -437,7 +508,7 @@
         margin-bottom: 34px;
         opacity: 0;
         transform: translateY(14px);
-        animation: fadeUp 0.75s 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        animation: fadeUp 0.75s 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       }
 
       .stats-strip {
@@ -451,7 +522,7 @@
         backdrop-filter: blur(14px);
         opacity: 0;
         transform: translateY(14px);
-        animation: fadeUp 0.75s 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        animation: fadeUp 0.75s 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       }
 
       .stat {
@@ -482,7 +553,7 @@
         mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
         -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
         opacity: 0;
-        animation: fadeIn 0.9s 0.48s ease forwards;
+        animation: fadeIn 0.9s 0.65s ease forwards;
       }
 
       .marquee-track {
@@ -569,6 +640,101 @@
         max-width: 1320px;
         margin: 0 auto;
         padding: 12px 24px 96px;
+      }
+
+      /* Featured Spotlight Banner */
+      .spotlight {
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        gap: 28px;
+        align-items: center;
+        padding: 22px;
+        margin-bottom: 28px;
+        border-radius: 24px;
+        background: linear-gradient(135deg, rgba(20, 18, 34, 0.8), rgba(11, 14, 24, 0.78));
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        overflow: hidden;
+      }
+
+      .spotlight-media {
+        position: relative;
+        aspect-ratio: 16 / 9.5;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        background: #06060a;
+      }
+
+      .spotlight-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      }
+
+      .spotlight:hover .spotlight-media img {
+        transform: scale(1.03);
+      }
+
+      .spotlight-info {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 4px 8px;
+      }
+
+      .spotlight-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: #c4b5fd;
+      }
+
+      .spotlight-title {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: clamp(22px, 2.5vw, 30px);
+        font-weight: 800;
+        letter-spacing: -0.025em;
+      }
+
+      .spotlight-desc {
+        color: var(--muted);
+        font-size: 14.5px;
+        line-height: 1.6;
+      }
+
+      .spotlight-foot {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 8px;
+      }
+
+      .spotlight-dots {
+        display: flex;
+        gap: 6px;
+      }
+
+      .s-dot {
+        width: 22px;
+        height: 4px;
+        border-radius: 999px;
+        border: none;
+        background: rgba(255, 255, 255, 0.18);
+        transition: width 0.3s, background 0.3s;
+      }
+
+      .s-dot.active {
+        width: 36px;
+        background: #a78bfa;
       }
 
       /* Controls */
@@ -901,7 +1067,7 @@
         font-size: 15px;
       }
 
-      /* Quick Preview Modal with Viewport Switcher */
+      /* Quick Preview Modal with Live + Prompt Tabs & Viewport Switcher */
       .modal {
         position: fixed;
         inset: 0;
@@ -958,7 +1124,7 @@
         background: rgba(255, 255, 255, 0.03);
       }
 
-      .vp-btn {
+      .vp-btn, .tab-btn {
         padding: 5px 11px;
         border-radius: 999px;
         border: none;
@@ -970,7 +1136,7 @@
         transition: all 0.2s;
       }
 
-      .vp-btn.active {
+      .vp-btn.active, .tab-btn.active {
         background: #fff;
         color: #050508;
         font-weight: 600;
@@ -998,6 +1164,28 @@
         border: 0;
         background: #050507;
         transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .prompt-pane {
+        display: none;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        padding: 24px;
+        background: #08080e;
+      }
+
+      .prompt-pane.active {
+        display: block;
+      }
+
+      .prompt-pane pre {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12.5px;
+        line-height: 1.65;
+        color: #d8d8e6;
+        white-space: pre-wrap;
+        word-break: break-word;
       }
 
       .modal-foot {
@@ -1074,6 +1262,12 @@
         to { opacity: 1; filter: blur(0); transform: translateY(0); }
       }
 
+      @media (max-width: 900px) {
+        .spotlight {
+          grid-template-columns: 1fr;
+        }
+      }
+
       @media (max-width: 640px) {
         .grid {
           grid-template-columns: 1fr;
@@ -1109,13 +1303,29 @@
           filter: none;
           transform: none;
         }
-        .cursor, .cursor-glow {
+        .cursor, .cursor-glow, .preloader {
           display: none !important;
         }
       }
     </style>
   </head>
   <body>
+    <div class="preloader" id="preloader" aria-hidden="true">
+      <div class="preloader-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="url(#preG)" stroke-width="2" stroke-linejoin="round">
+          <defs>
+            <linearGradient id="preG" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#a78bfa" />
+              <stop offset="100%" stop-color="#38bdf8" />
+            </linearGradient>
+          </defs>
+          <path d="M12 2l9 5v10l-9 5-9-5V7z" />
+          <path d="M12 12l9-5M12 12v10M12 12L3 7" />
+        </svg>
+        <span>Loading 3DWeb</span>
+      </div>
+    </div>
+
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
     <div class="cursor" id="cursor" aria-hidden="true">
       <div class="cursor-orbit" id="cursorOrbit">
@@ -1169,37 +1379,40 @@
       </nav>
     </div>
 
-    <header class="hero">
-      <div class="pill-badge">
-        <span class="pill-pulse"></span>
-        <span id="countBadge">18 Live Templates · Ready to Deploy</span>
-      </div>
-      <h1>
-        <span class="grad-text">Interactive Web &amp; 3D</span><br />
-        UI Templates
-      </h1>
-      <p class="subtitle">
-        A curated collection of self-contained React, Three.js, and motion-driven websites. Launch any template live, inspect its prompt, or grab a single folder in seconds.
-      </p>
-      <div class="hero-cta-row">
-        <a class="pill-btn pill-btn--accent magnet" href="#collection" data-cursor="Scroll">Explore Collection ↓</a>
-        <button class="pill-btn magnet" id="heroSurpriseBtn" type="button" data-cursor="Launch">Launch Random Demo ↗</button>
-      </div>
-      <div class="stats-strip liquid-glass">
-        <div class="stat">
-          <strong class="countup" data-target="18">0</strong>
-          <span>Templates</span>
+    <section class="hero-section">
+      <canvas id="hero-3d" aria-hidden="true"></canvas>
+      <header class="hero">
+        <div class="pill-badge">
+          <span class="pill-pulse"></span>
+          <span id="countBadge">18 Live Templates · Ready to Deploy</span>
         </div>
-        <div class="stat">
-          <strong class="countup" data-target="7">0</strong>
-          <span>3D &amp; WebGL</span>
+        <h1>
+          <span class="grad-text">Interactive Web &amp; 3D</span><br />
+          UI Templates
+        </h1>
+        <p class="subtitle">
+          A curated collection of self-contained React, Three.js, and motion-driven websites. Launch any template live, inspect its prompt, or grab a single folder in seconds.
+        </p>
+        <div class="hero-cta-row">
+          <a class="pill-btn pill-btn--accent magnet" href="#collection" data-cursor="Scroll">Explore Collection ↓</a>
+          <button class="pill-btn magnet" id="heroSurpriseBtn" type="button" data-cursor="Launch">Launch Random Demo ↗</button>
         </div>
-        <div class="stat">
-          <strong class="countup" data-target="100" data-suffix="%">0%</strong>
-          <span>Self-Contained</span>
+        <div class="stats-strip liquid-glass">
+          <div class="stat">
+            <strong class="countup" data-target="18">0</strong>
+            <span>Templates</span>
+          </div>
+          <div class="stat">
+            <strong class="countup" data-target="7">0</strong>
+            <span>3D &amp; WebGL</span>
+          </div>
+          <div class="stat">
+            <strong class="countup" data-target="100" data-suffix="%">0%</strong>
+            <span>Self-Contained</span>
+          </div>
         </div>
-      </div>
-    </header>
+      </header>
+    </section>
 
     <section class="marquee-wrap" aria-label="Template preview strip">
       <div class="marquee-track marquee-track--1" id="marquee1"></div>
@@ -1207,6 +1420,28 @@
     </section>
 
     <div class="container" id="collection">
+      <!-- Flagship Spotlight -->
+      <section class="spotlight liquid-glass" id="spotlight" aria-label="Featured template spotlight">
+        <div class="spotlight-media">
+          <img id="spotImg" src="./melto-icecream-template/screenshots/preview.png" alt="Featured template" />
+        </div>
+        <div class="spotlight-info">
+          <span class="spotlight-kicker">✦ Featured 3D Experience</span>
+          <h2 class="spotlight-title" id="spotTitle">Melto — Wrapped Ice Cream Cones</h2>
+          <p class="spotlight-desc" id="spotDesc">
+            Travelling Three.js 3D cone pack, 180° step flips, ingredient storm, and 3-pack builder.
+          </p>
+          <div class="tags" id="spotTags"></div>
+          <div class="spotlight-foot">
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button class="pill-btn pill-btn--accent" id="spotPreviewBtn" type="button" data-cursor="Preview">Quick View</button>
+              <a class="pill-btn" id="spotLiveBtn" href="./melto-icecream-template/" data-cursor="Open">Open Live ↗</a>
+            </div>
+            <div class="spotlight-dots" id="spotDots"></div>
+          </div>
+        </div>
+      </section>
+
       <div class="controls liquid-glass">
         <div class="filters" id="filters">
           <div class="filter-indicator" id="filterIndicator"></div>
@@ -1240,19 +1475,28 @@
       <div class="modal-card">
         <div class="modal-bar">
           <span class="modal-title" id="modalTitle">Template Preview</span>
-          <div class="vp-switcher" id="vpSwitcher">
-            <button class="vp-btn active" type="button" data-width="100%">Desktop</button>
-            <button class="vp-btn" type="button" data-width="768px">Tablet</button>
-            <button class="vp-btn" type="button" data-width="390px">Mobile</button>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <div class="vp-switcher" id="modeSwitcher">
+              <button class="tab-btn active" type="button" data-mode="live">Live</button>
+              <button class="tab-btn" type="button" data-mode="prompt">Prompt</button>
+            </div>
+            <div class="vp-switcher" id="vpSwitcher">
+              <button class="vp-btn active" type="button" data-width="100%">Desktop</button>
+              <button class="vp-btn" type="button" data-width="768px">Tablet</button>
+              <button class="vp-btn" type="button" data-width="390px">Mobile</button>
+            </div>
           </div>
           <div class="modal-actions">
-            <a class="pill-btn" id="modalPromptLink" href="#" target="_blank" rel="noreferrer">Prompt ↗</a>
+            <button class="pill-btn" id="copyPromptBtn" type="button" style="display:none">Copy Prompt</button>
             <a class="pill-btn pill-btn--accent" id="modalFullLink" href="#">Open Fullscreen ↗</a>
             <button class="pill-btn" id="modalClose" type="button">✕</button>
           </div>
         </div>
         <div class="modal-frame-wrap">
           <iframe class="modal-frame" id="modalFrame" title="Live template preview"></iframe>
+          <div class="prompt-pane" id="promptPane">
+            <pre id="promptText">Loading prompt...</pre>
+          </div>
         </div>
         <div class="modal-foot">
           <span>Download just this template:</span>
@@ -1263,6 +1507,99 @@
         </div>
       </div>
     </div>
+
+    <script type="module">
+      import * as THREE from "three";
+
+      // Dismiss Preloader
+      const preloader = document.getElementById("preloader");
+      setTimeout(() => preloader.classList.add("done"), 420);
+
+      // Interactive 3D Hero Wireframe + Glass Crystal
+      (() => {
+        const canvas = document.getElementById("hero-3d");
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!canvas || reduced) return;
+
+        try {
+          const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          const scene = new THREE.Scene();
+          const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+          camera.position.set(0, 0, 7.5);
+
+          const group = new THREE.Group();
+          scene.add(group);
+
+          const icoGeo = new THREE.IcosahedronGeometry(2.15, 1);
+          const wireMat = new THREE.MeshBasicMaterial({
+            color: 0xa78bfa,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.24,
+          });
+          const wireMesh = new THREE.Mesh(icoGeo, wireMat);
+          group.add(wireMesh);
+
+          const innerGeo = new THREE.OctahedronGeometry(1.3, 0);
+          const innerMat = new THREE.MeshBasicMaterial({
+            color: 0x38bdf8,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.35,
+          });
+          const innerMesh = new THREE.Mesh(innerGeo, innerMat);
+          group.add(innerMesh);
+
+          const ringGeo = new THREE.TorusGeometry(2.85, 0.014, 8, 96);
+          const ringMat = new THREE.MeshBasicMaterial({
+            color: 0xc4b5fd,
+            transparent: true,
+            opacity: 0.22,
+          });
+          const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+          ringMesh.rotation.x = Math.PI * 0.36;
+          ringMesh.rotation.y = -Math.PI * 0.12;
+          group.add(ringMesh);
+
+          let mx = 0, my = 0, tx = 0, ty = 0;
+
+          function resize() {
+            const w = canvas.parentElement.clientWidth || window.innerWidth;
+            const h = canvas.parentElement.clientHeight || 520;
+            renderer.setSize(w, h, false);
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+          }
+
+          window.addEventListener("resize", resize);
+          window.addEventListener("pointermove", (e) => {
+            tx = (e.clientX / window.innerWidth - 0.5) * 0.9;
+            ty = (e.clientY / window.innerHeight - 0.5) * 0.6;
+          }, { passive: true });
+          resize();
+
+          const clock = new THREE.Clock();
+          function animate() {
+            const t = clock.getElapsedTime();
+            mx += (tx - mx) * 0.05;
+            my += (ty - my) * 0.05;
+
+            group.rotation.y = t * 0.16 + mx;
+            group.rotation.x = Math.sin(t * 0.22) * 0.12 + my;
+            innerMesh.rotation.y = -t * 0.28;
+            innerMesh.rotation.z = t * 0.18;
+            ringMesh.rotation.z = t * 0.12;
+
+            renderer.render(scene, camera);
+            requestAnimationFrame(animate);
+          }
+          requestAnimationFrame(animate);
+        } catch {
+          canvas.style.display = "none";
+        }
+      })();
+    </script>
 
     <script>
       const REPO_BASE = "https://github.com/Jagadish-467/Website-Templates";
@@ -1403,6 +1740,14 @@
         },
       ];
 
+      const FEATURED = [
+        "melto-icecream-template",
+        "bee-template",
+        "noche-viva-template",
+        "glass-template",
+        "iris-template",
+      ].map((id) => TEMPLATES.find((t) => t.id === id));
+
       const grid = document.getElementById("grid");
       const searchInput = document.getElementById("search");
       const filterBtns = document.querySelectorAll(".filter-btn");
@@ -1412,12 +1757,46 @@
       const modalTitle = document.getElementById("modalTitle");
       const modalFrame = document.getElementById("modalFrame");
       const modalFullLink = document.getElementById("modalFullLink");
-      const modalPromptLink = document.getElementById("modalPromptLink");
+      const promptPane = document.getElementById("promptPane");
+      const promptText = document.getElementById("promptText");
+      const copyPromptBtn = document.getElementById("copyPromptBtn");
+      const vpSwitcher = document.getElementById("vpSwitcher");
       const degitCmd = document.getElementById("degitCmd");
       const copyDegitBtn = document.getElementById("copyDegitBtn");
       const cursorGlow = document.getElementById("cursorGlow");
       const scrollProgress = document.getElementById("scrollProgress");
       let activeFilter = "all";
+      let currentModalId = "";
+      let spotIndex = 0;
+
+      // Spotlight Banner
+      function renderSpotlight(idx) {
+        spotIndex = (idx + FEATURED.length) % FEATURED.length;
+        const t = FEATURED[spotIndex];
+        document.getElementById("spotImg").src = `./${t.id}/screenshots/preview.png`;
+        document.getElementById("spotTitle").textContent = t.title;
+        document.getElementById("spotDesc").textContent = t.desc;
+        document.getElementById("spotTags").innerHTML = t.tags
+          .map((tag) => `<span class="tag">${tag}</span>`)
+          .join("");
+        document.getElementById("spotLiveBtn").href = `./${t.id}/`;
+        document.getElementById("spotPreviewBtn").onclick = () => openPreview(t.id);
+        document.getElementById("spotDots").innerHTML = FEATURED.map(
+          (_, i) => `<button class="s-dot ${i === spotIndex ? "active" : ""}" type="button" data-spot="${i}" aria-label="Show featured ${i + 1}"></button>`
+        ).join("");
+      }
+
+      document.getElementById("spotDots").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-spot]");
+        if (b) renderSpotlight(Number(b.dataset.spot));
+      });
+
+      let spotPaused = false;
+      document.getElementById("spotlight").addEventListener("mouseenter", () => (spotPaused = true));
+      document.getElementById("spotlight").addEventListener("mouseleave", () => (spotPaused = false));
+      setInterval(() => {
+        if (!spotPaused && !modal.classList.contains("open")) renderSpotlight(spotIndex + 1);
+      }, 5200);
 
       // Animated Count-Up Stats
       function runCountUp() {
@@ -1470,14 +1849,35 @@
         filterIndicator.style.transform = `translateX(${btn.offsetLeft}px)`;
       }
 
-      function openPreview(templateId) {
+      function setModalMode(mode) {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.mode === mode));
+        if (mode === "prompt") {
+          modalFrame.style.display = "none";
+          vpSwitcher.style.display = "none";
+          promptPane.classList.add("active");
+          copyPromptBtn.style.display = "inline-flex";
+          promptText.textContent = "Loading prompt...";
+          fetch(`./${currentModalId}/prompt.md`)
+            .then((r) => (r.ok ? r.text() : Promise.reject()))
+            .then((txt) => (promptText.textContent = txt))
+            .catch(() => (promptText.textContent = `View prompt on GitHub: ${REPO_BASE}/blob/main/${currentModalId}/prompt.md`));
+        } else {
+          promptPane.classList.remove("active");
+          copyPromptBtn.style.display = "none";
+          modalFrame.style.display = "block";
+          vpSwitcher.style.display = "";
+        }
+      }
+
+      function openPreview(templateId, initialMode = "live") {
         const t = TEMPLATES.find((item) => item.id === templateId);
         if (!t) return;
+        currentModalId = t.id;
         modalTitle.textContent = t.title;
         modalFrame.src = `./${t.id}/`;
         modalFullLink.href = `./${t.id}/`;
-        modalPromptLink.href = `${REPO_BASE}/blob/main/${t.id}/prompt.md`;
         degitCmd.textContent = `npx degit Jagadish-467/Website-Templates/${t.id} my-app`;
+        setModalMode(initialMode);
         modal.classList.add("open");
         document.body.style.overflow = "hidden";
       }
@@ -1493,12 +1893,24 @@
         if (e.target === modal) closePreview();
       });
 
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => setModalMode(btn.dataset.mode));
+      });
+
       document.querySelectorAll(".vp-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           document.querySelectorAll(".vp-btn").forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
           modalFrame.style.width = btn.dataset.width;
         });
+      });
+
+      copyPromptBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(promptText.textContent);
+          copyPromptBtn.textContent = "Copied!";
+          setTimeout(() => (copyPromptBtn.textContent = "Copy Prompt"), 1500);
+        } catch {}
       });
 
       copyDegitBtn.addEventListener("click", async () => {
@@ -1607,7 +2019,7 @@
               <div class="actions">
                 <a class="btn btn-primary" href="./${t.id}/" data-cursor="Open">Live Demo</a>
                 <a class="btn btn-secondary" href="${REPO_BASE}/tree/main/${t.id}" target="_blank" rel="noreferrer" data-cursor="Code">Code</a>
-                <a class="btn btn-secondary" href="${REPO_BASE}/blob/main/${t.id}/prompt.md" target="_blank" rel="noreferrer" data-cursor="Prompt">Prompt</a>
+                <button class="btn btn-secondary" type="button" data-prompt="${t.id}" data-cursor="Prompt">Prompt</button>
               </div>
             </div>
           </article>
@@ -1619,8 +2031,10 @@
       }
 
       document.addEventListener("click", (e) => {
-        const trigger = e.target.closest("[data-preview]");
-        if (trigger) openPreview(trigger.dataset.preview);
+        const previewBtn = e.target.closest("[data-preview]");
+        if (previewBtn) openPreview(previewBtn.dataset.preview, "live");
+        const promptBtn = e.target.closest("[data-prompt]");
+        if (promptBtn) openPreview(promptBtn.dataset.prompt, "prompt");
       });
 
       filterBtns.forEach((btn) => {
@@ -1713,7 +2127,7 @@
                 cursorDot.style.left = `${e.clientX}px`;
                 cursorDot.style.top = `${e.clientY}px`;
 
-                const hoverTarget = e.target.closest("a, button, [data-preview]");
+                const hoverTarget = e.target.closest("a, button, [data-preview], [data-prompt]");
                 if (hoverTarget) {
                   cursor.classList.add("is-hover");
                   cursorLabel.textContent = hoverTarget.dataset.cursor || "View";
@@ -1775,6 +2189,7 @@
         }
       })();
 
+      renderSpotlight(0);
       buildMarquee();
       render();
       runCountUp();

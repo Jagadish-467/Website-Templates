@@ -21,6 +21,9 @@ for dir in *-template; do
       mkdir -p "_site/$dir/screenshots"
       cp -r "$dir/screenshots/." "_site/$dir/screenshots/"
     fi
+    if [ -f "$dir/prompt.md" ]; then
+      cp "$dir/prompt.md" "_site/$dir/prompt.md"
+    fi
   fi
 done
 
