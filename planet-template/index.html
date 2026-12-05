@@ -553,8 +553,8 @@
     <main class="experience" data-planet="mars">
       <div class="backgrounds" aria-hidden="true">
         <video id="mars-background"  class="background is-visible" src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/3c83091e-4046-4fd6-adbb-2edb728be79a.mp4" muted playsinline preload="auto"></video>
-        <video id="earth-background" class="background"            src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/fc3ded42-e845-41f3-a830-5cab512d79cd.mp4" muted playsinline preload="auto"></video>
-        <video id="venus-background" class="background"            src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/b30f64d9-1637-477a-83df-d0fc6461a422.mp4" muted playsinline preload="auto"></video>
+        <video id="earth-background" class="background"            src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/fc3ded42-e845-41f3-a830-5cab512d79cd.mp4" muted playsinline preload="none"></video>
+        <video id="venus-background" class="background"            src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/b30f64d9-1637-477a-83df-d0fc6461a422.mp4" muted playsinline preload="none"></video>
       </div>
       <div class="preloader" id="preloader" aria-label="Loading Mars">
         <video id="preloader-video" src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/5fc5651c-3b5d-4171-b507-87f7e635d1b4.mp4" muted playsinline preload="auto"></video>
@@ -595,7 +595,7 @@
         <dl id="facts"></dl>
       </section>
 
-      <div class="transition-layer" aria-hidden="true"><video id="transition-video" muted playsinline preload="auto"></video></div>
+      <div class="transition-layer" aria-hidden="true"><video id="transition-video" muted playsinline preload="none"></video></div>
       <div class="loading" aria-hidden="true">Preparing orbit…</div>
       <div class="custom-cursor" aria-hidden="true">
         <span class="cursor-orbit"></span><span class="cursor-dot"></span><span class="cursor-label">Enter</span>
@@ -734,7 +734,7 @@
         }
 
         function resizeCanvas() {
-          const d = Math.min(window.devicePixelRatio || 1, 2);
+          const d = Math.min(window.devicePixelRatio || 1, 1.5);
           const w = window.innerWidth;
           const h = window.innerHeight;
 
