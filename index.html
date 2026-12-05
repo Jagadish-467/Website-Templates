@@ -530,41 +530,160 @@
       .nav-search-trigger {
         display: inline-flex;
         align-items: center;
-        gap: 7px;
+        justify-content: space-between;
+        gap: 12px;
         height: 32px;
-        max-width: 120px;
-        padding: 0 12px;
+        min-width: 205px;
+        padding: 0 10px 0 14px;
         border-radius: 999px;
-        border: none;
-        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(255, 255, 255, 0.04);
         color: var(--text-muted);
         font-family: inherit;
         font-size: 12.5px;
         font-weight: 500;
-        overflow: hidden;
         white-space: nowrap;
-        transition:
-          color 0.2s ease,
-          background 0.2s ease,
-          max-width 0.3s var(--ease),
-          padding 0.3s var(--ease),
-          opacity 0.22s ease;
-      }
-
-      body.in-catalog .nav-search-trigger {
-        max-width: 0;
-        padding: 0;
-        opacity: 0;
-        pointer-events: none;
-      }
-
-      body.in-catalog .nav-actions {
-        gap: 0;
+        transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
       }
 
       .nav-search-trigger:hover {
         color: var(--text);
-        background: rgba(255, 255, 255, 0.06);
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(147, 197, 253, 0.32);
+      }
+
+      .nav-search-left {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      /* Spotlight Command Search Palette */
+      .cmd-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 210;
+        background: rgba(4, 5, 7, 0.78);
+        backdrop-filter: blur(14px);
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 12vh 16px 24px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+        cursor: auto;
+      }
+
+      .cmd-modal.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .cmd-modal * {
+        cursor: auto;
+      }
+
+      .cmd-modal button,
+      .cmd-modal a {
+        cursor: pointer;
+      }
+
+      .cmd-box {
+        width: min(640px, 100%);
+        border-radius: 20px;
+        border: 1px solid rgba(147, 197, 253, 0.24);
+        background: #0d1016;
+        box-shadow: 0 32px 96px rgba(0, 0, 0, 0.85);
+        overflow: hidden;
+        transform: translateY(-10px) scale(0.98);
+        transition: transform 0.26s var(--ease);
+      }
+
+      .cmd-modal.open .cmd-box {
+        transform: translateY(0) scale(1);
+      }
+
+      .cmd-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 18px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .cmd-input {
+        flex: 1;
+        border: none;
+        background: transparent;
+        color: var(--text);
+        font-family: inherit;
+        font-size: 15px;
+        outline: none;
+      }
+
+      .cmd-input::placeholder {
+        color: var(--text-dim);
+      }
+
+      .cmd-results {
+        max-height: min(56vh, 440px);
+        overflow-y: auto;
+        padding: 8px;
+      }
+
+      .cmd-item {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 10px 12px;
+        border: none;
+        border-radius: 12px;
+        background: transparent;
+        color: var(--text);
+        text-align: left;
+        transition: background 0.16s ease;
+      }
+
+      .cmd-item:hover,
+      .cmd-item.is-selected {
+        background: rgba(96, 165, 250, 0.12);
+      }
+
+      .cmd-thumb {
+        width: 58px;
+        height: 38px;
+        border-radius: 8px;
+        object-fit: cover;
+        border: 1px solid var(--border);
+        flex-shrink: 0;
+      }
+
+      .cmd-meta {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .cmd-title {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .cmd-tags {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: var(--text-muted);
+      }
+
+      .cmd-action {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: var(--accent-soft);
       }
 
       .nav-search-trigger kbd {
@@ -1962,7 +2081,10 @@
       </nav>
       <div class="nav-actions">
         <button class="nav-search-trigger" id="navSearchBtn" type="button" data-cursor="Search">
-          <span>Search</span>
+          <span class="nav-search-left">
+            <span>⌕</span>
+            <span>Search templates...</span>
+          </span>
           <kbd>/</kbd>
         </button>
         <button class="nav-random-btn" id="randomBtn" type="button" data-cursor="Roll">Random ↗</button>
@@ -2118,6 +2240,18 @@
       <div class="bubble-track" id="bubbleTrack">
         <div class="bubble-fill" id="bubbleFill"></div>
         <div class="bubble-thumb" id="bubbleThumb"></div>
+      </div>
+    </div>
+
+    <!-- Spotlight Command Search Modal -->
+    <div class="cmd-modal" id="cmdModal" role="dialog" aria-modal="true" aria-label="Search templates">
+      <div class="cmd-box">
+        <div class="cmd-head">
+          <span style="color: var(--accent-soft); font-size: 15px;">⌕</span>
+          <input class="cmd-input" id="cmdInput" type="search" placeholder="Search templates, Three.js, WebGL2, shaders..." autocomplete="off" />
+          <button class="btn-pill" id="cmdClose" type="button" style="height: 28px; padding: 0 10px; font-size: 11px;">ESC</button>
+        </div>
+        <div class="cmd-results" id="cmdResults"></div>
       </div>
     </div>
 
@@ -2818,9 +2952,78 @@
           document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth", block: "start" });
         });
       });
-      document.getElementById("navSearchBtn")?.addEventListener("click", () => {
-        document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth", block: "start" });
-        setTimeout(() => searchInput.focus(), 360);
+      const cmdModal = document.getElementById("cmdModal");
+      const cmdInput = document.getElementById("cmdInput");
+      const cmdResults = document.getElementById("cmdResults");
+
+      function renderCmdResults() {
+        const q = cmdInput.value.trim().toLowerCase();
+        const matches = TEMPLATES.filter(
+          (t) =>
+            !q ||
+            t.id.toLowerCase().includes(q) ||
+            t.title.toLowerCase().includes(q) ||
+            t.desc.toLowerCase().includes(q) ||
+            t.tags.some((tag) => tag.toLowerCase().includes(q))
+        );
+        if (!matches.length) {
+          cmdResults.innerHTML = `<div style="padding: 28px; text-align: center; color: var(--text-muted); font-size: 13px;">No templates matched "${q}".</div>`;
+          return;
+        }
+        cmdResults.innerHTML = matches
+          .map(
+            (t, idx) => `
+          <button class="cmd-item ${idx === 0 ? "is-selected" : ""}" type="button" data-cmd-id="${t.id}">
+            <img class="cmd-thumb" src="./${t.id}/screenshots/preview.png" alt="${t.title}" />
+            <div class="cmd-meta">
+              <div class="cmd-title">${t.title}</div>
+              <div class="cmd-tags">${t.tags.join(" · ")}</div>
+            </div>
+            <span class="cmd-action">Quick View ↗</span>
+          </button>
+        `
+          )
+          .join("");
+      }
+
+      function openCmdPalette() {
+        document.getElementById("cursor")?.classList.remove("is-visible", "is-hover", "is-text");
+        document.body.classList.add("modal-open");
+        cmdModal.classList.add("open");
+        cmdInput.value = "";
+        renderCmdResults();
+        setTimeout(() => cmdInput.focus(), 40);
+      }
+
+      function closeCmdPalette() {
+        cmdModal.classList.remove("open");
+        if (!modal.classList.contains("open")) {
+          document.body.classList.remove("modal-open");
+        }
+      }
+
+      document.getElementById("navSearchBtn")?.addEventListener("click", openCmdPalette);
+      document.getElementById("cmdClose")?.addEventListener("click", closeCmdPalette);
+      cmdModal?.addEventListener("click", (e) => {
+        if (e.target === cmdModal) closeCmdPalette();
+      });
+      cmdInput?.addEventListener("input", renderCmdResults);
+      cmdInput?.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          const first = cmdResults.querySelector("[data-cmd-id]");
+          if (first) {
+            const id = first.dataset.cmdId;
+            closeCmdPalette();
+            openPreview(id, "live");
+          }
+        }
+      });
+      cmdResults?.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-cmd-id]");
+        if (!btn) return;
+        const id = btn.dataset.cmdId;
+        closeCmdPalette();
+        openPreview(id, "live");
       });
 
       document.addEventListener("click", (e) => {
@@ -2860,12 +3063,19 @@
       searchInput.addEventListener("input", render);
 
       window.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && modal.classList.contains("open")) {
+        if (e.key === "Escape" && cmdModal.classList.contains("open")) {
+          closeCmdPalette();
+        } else if (e.key === "Escape" && modal.classList.contains("open")) {
           closePreview();
-        } else if (e.key === "/" && document.activeElement !== searchInput && !modal.classList.contains("open")) {
+        } else if (
+          (e.key === "/" || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k")) &&
+          document.activeElement !== searchInput &&
+          document.activeElement !== cmdInput &&
+          !modal.classList.contains("open")
+        ) {
           e.preventDefault();
-          searchInput.focus();
-        } else if (!modal.classList.contains("open") && document.activeElement !== searchInput) {
+          openCmdPalette();
+        } else if (!modal.classList.contains("open") && !cmdModal.classList.contains("open") && document.activeElement !== searchInput) {
           if (e.key === "ArrowRight") {
             cfIndex = (cfIndex + 1) % FEATURED.length;
             updateCoverflow();
