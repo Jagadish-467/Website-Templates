@@ -108,29 +108,134 @@
         color: #fff;
       }
 
-      /* Custom Scrollbar */
-      * {
+      /* Hide native outer scrollbar (custom Bubble-Rail scrollbar replaces it) */
+      html {
+        scrollbar-width: none;
+      }
+
+      html::-webkit-scrollbar {
+        display: none;
+      }
+
+      /* Custom Scrollbar inside modal prompt pane */
+      .prompt-pane {
         scrollbar-width: thin;
-        scrollbar-color: rgba(147, 197, 253, 0.28) #050608;
+        scrollbar-color: rgba(147, 197, 253, 0.32) #090a0d;
       }
 
-      ::-webkit-scrollbar {
+      .prompt-pane::-webkit-scrollbar {
         width: 8px;
-        height: 8px;
       }
 
-      ::-webkit-scrollbar-track {
-        background: #050608;
+      .prompt-pane::-webkit-scrollbar-track {
+        background: #090a0d;
       }
 
-      ::-webkit-scrollbar-thumb {
-        background: rgba(147, 197, 253, 0.28);
+      .prompt-pane::-webkit-scrollbar-thumb {
+        background: rgba(147, 197, 253, 0.32);
         border-radius: 999px;
-        border: 2px solid #050608;
+        border: 2px solid #090a0d;
       }
 
-      ::-webkit-scrollbar-thumb:hover {
-        background: rgba(147, 197, 253, 0.55);
+      /* Bespoke Bubble-Rail Scrollbar */
+      .bubble-scroll {
+        position: fixed;
+        right: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 28px;
+        height: 240px;
+        z-index: 90;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        user-select: none;
+        transition: opacity 0.25s ease;
+      }
+
+      body.modal-open .bubble-scroll {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .bubble-track {
+        position: relative;
+        width: 6px;
+        height: 100%;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.045);
+        border: 1px solid rgba(147, 197, 253, 0.14);
+        box-shadow: inset 0 0 10px rgba(96, 165, 250, 0.08);
+      }
+
+      .bubble-fill {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 0%;
+        border-radius: 999px;
+        background: linear-gradient(180deg, rgba(96, 165, 250, 0.18), rgba(191, 219, 254, 0.52));
+      }
+
+      .bubble-thumb {
+        position: absolute;
+        left: 50%;
+        top: 0%;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.92), rgba(147, 197, 253, 0.65) 45%, rgba(59, 130, 246, 0.38) 100%);
+        border: 1px solid rgba(219, 234, 254, 0.85);
+        box-shadow: 0 0 16px rgba(96, 165, 250, 0.65), inset 0 -2px 4px rgba(37, 99, 235, 0.45);
+        transition: width 0.2s var(--ease), height 0.2s var(--ease), box-shadow 0.2s ease;
+      }
+
+      .bubble-scroll:hover .bubble-thumb,
+      .bubble-scroll.is-dragging .bubble-thumb {
+        width: 22px;
+        height: 22px;
+        box-shadow: 0 0 24px rgba(96, 165, 250, 0.9), inset 0 -2px 5px rgba(37, 99, 235, 0.55);
+      }
+
+      .bubble-dot {
+        position: absolute;
+        left: 50%;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        background: rgba(147, 197, 253, 0.28);
+        border: 1px solid rgba(191, 219, 254, 0.35);
+        pointer-events: none;
+        transition: transform 0.25s var(--ease), background 0.25s ease;
+      }
+
+      .bubble-dot.is-passed {
+        background: rgba(191, 219, 254, 0.85);
+        transform: translate(-50%, -50%) scale(1.25);
+      }
+
+      .bubble-pop {
+        position: fixed;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 91;
+        border: 1px solid rgba(191, 219, 254, 0.78);
+        background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.4), rgba(96, 165, 250, 0.12));
+        animation: railBubbleFloat 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      @keyframes railBubbleFloat {
+        0% {
+          opacity: 0.9;
+          transform: translate(-50%, -50%) scale(0.5);
+        }
+        100% {
+          opacity: 0;
+          transform: translate(calc(-50% - var(--bx, 14px)), calc(-50% + var(--by, -22px))) scale(1.25);
+        }
       }
 
       :focus-visible {
@@ -1823,6 +1928,9 @@
           width: 40px;
           height: 40px;
         }
+        .bubble-scroll {
+          display: none;
+        }
         .grid {
           grid-template-columns: 1fr;
         }
@@ -2027,6 +2135,17 @@
       </svg>
       <span>↑</span>
     </button>
+
+    <!-- Bespoke Bubble-Rail Scrollbar -->
+    <div class="bubble-scroll" id="bubbleScroll" role="slider" aria-label="Page scroll" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-cursor="Scroll">
+      <div class="bubble-track" id="bubbleTrack">
+        <div class="bubble-fill" id="bubbleFill"></div>
+        <span class="bubble-dot is-passed" style="top: 4%"></span>
+        <span class="bubble-dot" id="bDotReel" style="top: 26%"></span>
+        <span class="bubble-dot" id="bDotCat" style="top: 52%"></span>
+        <div class="bubble-thumb" id="bubbleThumb"></div>
+      </div>
+    </div>
 
     <!-- Quick View Modal -->
     <div class="modal" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -2785,23 +2904,95 @@
         moveIndicator(document.querySelector(".filter-btn.active"));
       });
 
-      // Scroll progress & Back-to-top ring
+      // Scroll progress, Back-to-top ring & Interactive Bubble-Rail Scrollbar
       const scrollProgress = document.getElementById("scrollProgress");
       const toTopBtn = document.getElementById("toTopBtn");
       const toTopRing = document.getElementById("toTopRing");
+      const bubbleScroll = document.getElementById("bubbleScroll");
+      const bubbleTrack = document.getElementById("bubbleTrack");
+      const bubbleFill = document.getElementById("bubbleFill");
+      const bubbleThumb = document.getElementById("bubbleThumb");
+      const bDotReel = document.getElementById("bDotReel");
+      const bDotCat = document.getElementById("bDotCat");
+      let lastScrollEmit = 0;
+
       toTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+      function emitRailBubble() {
+        const now = performance.now();
+        if (now - lastScrollEmit < 85 || !bubbleThumb) return;
+        lastScrollEmit = now;
+        const r = bubbleThumb.getBoundingClientRect();
+        if (!r.width) return;
+        const b = document.createElement("span");
+        b.className = "bubble-pop";
+        const size = 4 + Math.random() * 6;
+        b.style.width = `${size}px`;
+        b.style.height = `${size}px`;
+        b.style.left = `${r.left + r.width / 2}px`;
+        b.style.top = `${r.top + r.height / 2}px`;
+        b.style.setProperty("--bx", `${8 + Math.random() * 18}px`);
+        b.style.setProperty("--by", `${(Math.random() - 0.5) * 34}px`);
+        document.body.appendChild(b);
+        setTimeout(() => b.remove(), 750);
+      }
+
+      function updateScrollUI() {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
+        scrollProgress.style.width = `${ratio * 100}%`;
+        toTopRing.style.strokeDashoffset = String(125.6 * (1 - ratio));
+        toTopBtn.classList.toggle("visible", window.scrollY > 420);
+
+        if (bubbleFill && bubbleThumb) {
+          const pct = ratio * 100;
+          bubbleFill.style.height = `${pct}%`;
+          bubbleThumb.style.top = `${pct}%`;
+          bubbleScroll.setAttribute("aria-valuenow", String(Math.round(pct)));
+          bDotReel?.classList.toggle("is-passed", pct >= 20);
+          bDotCat?.classList.toggle("is-passed", pct >= 48);
+        }
+      }
 
       window.addEventListener(
         "scroll",
         () => {
-          const max = document.documentElement.scrollHeight - window.innerHeight;
-          const ratio = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
-          scrollProgress.style.width = `${ratio * 100}%`;
-          toTopRing.style.strokeDashoffset = String(125.6 * (1 - ratio));
-          toTopBtn.classList.toggle("visible", window.scrollY > 420);
+          updateScrollUI();
+          emitRailBubble();
         },
         { passive: true }
       );
+
+      // Drag or click anywhere on the Bubble-Rail to scrub scroll
+      (() => {
+        if (!bubbleScroll || !bubbleTrack) return;
+        let dragging = false;
+
+        function scrubTo(clientY) {
+          const rect = bubbleTrack.getBoundingClientRect();
+          const ratio = Math.min(Math.max((clientY - rect.top) / Math.max(rect.height, 1), 0), 1);
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          window.scrollTo({ top: ratio * max, behavior: "instant" });
+        }
+
+        bubbleScroll.addEventListener("pointerdown", (e) => {
+          dragging = true;
+          bubbleScroll.classList.add("is-dragging");
+          bubbleScroll.setPointerCapture(e.pointerId);
+          scrubTo(e.clientY);
+        });
+
+        bubbleScroll.addEventListener("pointermove", (e) => {
+          if (dragging) scrubTo(e.clientY);
+        });
+
+        bubbleScroll.addEventListener("pointerup", () => {
+          dragging = false;
+          bubbleScroll.classList.remove("is-dragging");
+        });
+      })();
+
+      updateScrollUI();
 
       // WebGL2 Real-Time Volumetric Liquid Shader Hero (with graceful Canvas2D fallback)
       (() => {
