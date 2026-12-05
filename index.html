@@ -1354,13 +1354,17 @@
         display: flex;
         flex-direction: column;
         overflow: hidden;
-        transform: translateY(12px) scale(0.988);
-        transition: transform 0.3s var(--ease);
+        transform: translateY(28px) scale(0.94);
+        opacity: 0;
+        transition:
+          transform 0.44s cubic-bezier(0.22, 1.12, 0.36, 1),
+          opacity 0.28s ease;
         box-shadow: 0 36px 110px rgba(0, 0, 0, 0.82);
       }
 
       .modal.open .modal-card {
         transform: translateY(0) scale(1);
+        opacity: 1;
       }
 
       .modal-bar {
@@ -1420,6 +1424,7 @@
         align-items: center;
         background: #050608;
         overflow: hidden;
+        position: relative;
       }
 
       .modal-frame {
@@ -1427,7 +1432,108 @@
         height: 100%;
         border: none;
         background: #000;
-        transition: width 0.3s var(--ease), border-radius 0.3s ease;
+        opacity: 0;
+        transform: scale(0.985);
+        transition: width 0.3s var(--ease), border-radius 0.3s ease, opacity 0.42s var(--ease), transform 0.45s var(--ease);
+      }
+
+      .modal-frame.is-ready {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .modal-loader {
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        background: #050608;
+        overflow: hidden;
+        transition: opacity 0.38s var(--ease), transform 0.42s var(--ease), visibility 0.38s ease;
+      }
+
+      .modal-loader.is-hidden {
+        opacity: 0;
+        transform: scale(1.03);
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .modal-loader-bg {
+        position: absolute;
+        inset: -24px;
+        width: calc(100% + 48px);
+        height: calc(100% + 48px);
+        object-fit: cover;
+        filter: blur(26px) brightness(0.28) saturate(1.1);
+        transform: scale(1.08);
+        pointer-events: none;
+      }
+
+      .modal-loader-inner {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        text-align: center;
+        padding: 0 24px;
+      }
+
+      .modal-cube {
+        width: 40px;
+        height: 40px;
+        color: var(--accent-soft);
+        animation: cubeSpin 2.2s linear infinite;
+      }
+
+      @keyframes cubeSpin {
+        0% { transform: rotate(0deg) scale(0.96); }
+        50% { transform: rotate(180deg) scale(1.06); }
+        100% { transform: rotate(360deg) scale(0.96); }
+      }
+
+      .modal-loader-title {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        color: var(--text);
+      }
+
+      .modal-loader-sub {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--accent-soft);
+      }
+
+      .modal-loader-bar {
+        width: 180px;
+        height: 2px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.12);
+        overflow: hidden;
+      }
+
+      .modal-loader-bar span {
+        display: block;
+        width: 45%;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, transparent, #60a5fa, #f4f6fa, transparent);
+        animation: loaderSweep 1.1s ease-in-out infinite;
+      }
+
+      @keyframes loaderSweep {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(300%); }
       }
 
       .prompt-pane {
@@ -1923,6 +2029,18 @@
           </div>
         </div>
         <div class="modal-frame-wrap" id="livePane">
+          <div class="modal-loader" id="modalLoader" aria-hidden="true">
+            <img class="modal-loader-bg" id="modalLoaderBg" src="" alt="" />
+            <div class="modal-loader-inner">
+              <svg class="modal-cube" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M12 2L21 7v10l-9 5-9-5V7l9-5z" />
+                <path d="M12 22V12M12 12l9-5M12 12L3 7" />
+              </svg>
+              <div class="modal-loader-title" id="modalLoaderTitle">Loading Preview</div>
+              <div class="modal-loader-sub" id="modalLoaderSub">Initializing interactive build</div>
+              <div class="modal-loader-bar"><span></span></div>
+            </div>
+          </div>
           <iframe class="modal-frame" id="modalFrame" title="Live template preview"></iframe>
         </div>
         <div class="prompt-pane" id="promptPane">
@@ -2436,6 +2554,10 @@
       const modalFrame = document.getElementById("modalFrame");
       const modalFullLink = document.getElementById("modalFullLink");
       const modalReloadBtn = document.getElementById("modalReloadBtn");
+      const modalLoader = document.getElementById("modalLoader");
+      const modalLoaderBg = document.getElementById("modalLoaderBg");
+      const modalLoaderTitle = document.getElementById("modalLoaderTitle");
+      const modalLoaderSub = document.getElementById("modalLoaderSub");
       const livePane = document.getElementById("livePane");
       const promptPane = document.getElementById("promptPane");
       const promptText = document.getElementById("promptText");
@@ -2444,6 +2566,32 @@
       const copyDegitBtn = document.getElementById("copyDegitBtn");
       const cursorEl = document.getElementById("cursor");
       let currentModalId = null;
+      let loadToken = 0;
+
+      function startFrameTransition(t) {
+        loadToken += 1;
+        const token = loadToken;
+        const openedAt = performance.now();
+        modalFrame.classList.remove("is-ready");
+        modalLoader.classList.remove("is-hidden");
+        modalLoaderBg.src = `./${t.id}/screenshots/preview.png`;
+        modalLoaderTitle.textContent = t.title;
+        modalLoaderSub.textContent = `${t.tags.join(" · ")} · Preparing stage`;
+
+        const finish = () => {
+          if (token !== loadToken) return;
+          const elapsed = performance.now() - openedAt;
+          const wait = Math.max(0, 320 - elapsed);
+          setTimeout(() => {
+            if (token !== loadToken) return;
+            modalLoader.classList.add("is-hidden");
+            modalFrame.classList.add("is-ready");
+          }, wait);
+        };
+
+        modalFrame.onload = finish;
+        setTimeout(finish, 1500);
+      }
 
       function setModalTab(tab) {
         document.querySelectorAll(".modal-tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
@@ -2463,6 +2611,7 @@
         modalTitle.textContent = t.title;
         modalFullLink.href = `./${t.id}/`;
         degitCmd.textContent = `npx degit Jagadish-467/Website-Templates/${t.id} my-${t.id}`;
+        startFrameTransition(t);
         modalFrame.src = `./${t.id}/`;
         setModalTab(tab);
 
@@ -2480,14 +2629,21 @@
       }
 
       function closePreview() {
+        loadToken += 1;
         modal.classList.remove("open");
         document.body.classList.remove("modal-open");
+        modalFrame.onload = null;
+        modalFrame.classList.remove("is-ready");
         modalFrame.src = "about:blank";
         currentModalId = null;
       }
 
       modalReloadBtn.addEventListener("click", () => {
-        if (currentModalId) modalFrame.src = `./${currentModalId}/?t=${Date.now()}`;
+        if (currentModalId) {
+          const t = TEMPLATES.find((x) => x.id === currentModalId);
+          if (t) startFrameTransition(t);
+          modalFrame.src = `./${currentModalId}/?t=${Date.now()}`;
+        }
       });
 
       document.getElementById("modalClose").addEventListener("click", closePreview);
