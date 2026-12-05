@@ -2178,7 +2178,9 @@
         });
 
         let wheelAccum = 0;
-        let lastWheelStep = 0;
+        let gestureLocked = false;
+        let unlockTimer = null;
+        let lockStart = 0;
         reel.addEventListener(
           "wheel",
           (e) => {
@@ -2186,13 +2188,32 @@
             if (!delta) return;
             e.preventDefault();
             const now = performance.now();
-            if (now - lastWheelStep < 320) return;
+
+            if (gestureLocked) {
+              clearTimeout(unlockTimer);
+              if (now - lockStart > 800 && Math.abs(delta) > 25) {
+                gestureLocked = false;
+              } else {
+                unlockTimer = setTimeout(() => {
+                  gestureLocked = false;
+                  wheelAccum = 0;
+                }, 140);
+                return;
+              }
+            }
+
             wheelAccum += delta;
-            if (Math.abs(wheelAccum) >= 35) {
+            if (Math.abs(wheelAccum) >= 45) {
               cfIndex = (cfIndex + (wheelAccum > 0 ? 1 : -1) + FEATURED.length) % FEATURED.length;
               updateCoverflow();
               wheelAccum = 0;
-              lastWheelStep = now;
+              gestureLocked = true;
+              lockStart = now;
+              clearTimeout(unlockTimer);
+              unlockTimer = setTimeout(() => {
+                gestureLocked = false;
+                wheelAccum = 0;
+              }, 140);
             }
           },
           { passive: false }
