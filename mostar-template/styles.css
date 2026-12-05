@@ -255,8 +255,7 @@ button {
 
 .back-four {
   z-index: 1;
-  opacity: 0.72;
-  mix-blend-mode: screen;
+  opacity: 0.65;
   transform: translate3d(-50%, calc(var(--four-y) - 110px), 0) scale(var(--four-scale));
 }
 
@@ -265,7 +264,7 @@ button {
   z-index: 2;
   left: 0;
   right: 0;
-  top: var(--sights-top);
+  top: 0;
   padding: 0;
   opacity: 1;
   visibility: var(--sights-visibility);
@@ -430,8 +429,8 @@ button {
 .bridge-img {
   z-index: 4;
   left: 50%;
-  bottom: var(--bridge-bottom);
-  width: min(var(--bridge-width), 2140px);
+  bottom: 5vh;
+  width: min(67.2vw, 2140px);
   height: auto;
   transform: translate3d(var(--bridge-x), var(--bridge-y), 0) scale(var(--bridge-scale));
   transform-origin: 50% 48%;

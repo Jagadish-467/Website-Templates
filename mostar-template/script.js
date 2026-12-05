@@ -1,6 +1,6 @@
 (() => {
   const section = document.querySelector(".cinema-scroll");
-  const root = document.documentElement;
+  const root = document.querySelector(".stage") || document.documentElement;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const sightsTrack = document.querySelector(".sights-track");
   const sightsControls = document.querySelector(".sights-controls");
@@ -191,13 +191,11 @@
     root.style.setProperty("--bridge-x", `calc(-50% + ${(mx * 18).toFixed(2)}px)`);
     root.style.setProperty(
       "--bridge-y",
-      `${(my * 8 + sharedHeroY - frame2.exit * 760).toFixed(2)}px`
+      `calc(${(my * 8 + sharedHeroY - frame2.exit * 760).toFixed(2)}px + ${(frame2.enter * 13).toFixed(3)}vh)`
     );
-    root.style.setProperty("--bridge-bottom", `${(5 - frame2.enter * 13).toFixed(3)}vh`);
-    root.style.setProperty("--bridge-width", `${(67.2 + frame2.enter * 37.8).toFixed(3)}vw`);
     root.style.setProperty(
       "--bridge-scale",
-      (1.02 + sharedHeroScale + frame2.exit * 0.46).toFixed(4)
+      (1.02 + sharedHeroScale + frame2.enter * 0.56 + frame2.exit * 0.46).toFixed(4)
     );
 
     root.style.setProperty(
@@ -255,10 +253,11 @@
       sightsControls.classList.toggle("is-ready", sightsControlsEnter > 0.98);
     }
     root.style.setProperty("--sights-visibility", sightsEnter > 0.01 ? "visible" : "hidden");
-    root.style.setProperty("--sights-y", "0px");
-    root.style.setProperty("--sights-enter-x", `${((1 - sightsEnter) * 420).toFixed(3)}vw`);
-    root.style.setProperty("--sights-scale", (1 / backScale).toFixed(4));
-    root.style.setProperty("--sights-top", `${sightsParentTop.toFixed(2)}px`);
+    if (sightsEnter > 0.005) {
+      root.style.setProperty("--sights-y", `${sightsParentTop.toFixed(2)}px`);
+      root.style.setProperty("--sights-enter-x", `${((1 - sightsEnter) * 420).toFixed(3)}vw`);
+      root.style.setProperty("--sights-scale", (1 / backScale).toFixed(4));
+    }
     root.style.setProperty("--sights-screen-top", `${sightsScreenTop.toFixed(2)}px`);
 
     if (
