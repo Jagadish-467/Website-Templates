@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>3D &amp; Interactive Web Templates — Live Showcase</title>
+    <title>3DWeb Templates — Interactive Web &amp; 3D UI Showcase</title>
     <link
       rel="icon"
       type="image/svg+xml"
@@ -12,18 +12,18 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
     <style>
       :root {
-        --bg: #050508;
-        --surface: rgba(18, 18, 24, 0.72);
-        --surface-hover: rgba(26, 26, 36, 0.88);
+        --bg: #040407;
+        --surface: rgba(16, 16, 23, 0.72);
+        --surface-solid: #101017;
         --border: rgba(255, 255, 255, 0.08);
-        --border-bright: rgba(255, 255, 255, 0.2);
-        --text: #f4f4f7;
-        --muted: #9898a8;
+        --border-bright: rgba(255, 255, 255, 0.22);
+        --text: #f5f5f8;
+        --muted: #9696a8;
         --accent: #8b5cf6;
         --accent-2: #38bdf8;
         --accent-3: #10b981;
@@ -48,7 +48,16 @@
         overflow-x: hidden;
       }
 
-      /* Ambient Aurora & Grid Backdrop */
+      /* Ambient Canvas & Aurora */
+      #bg-canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        pointer-events: none;
+      }
+
       .backdrop {
         position: fixed;
         inset: 0;
@@ -59,74 +68,81 @@
 
       .aurora {
         position: absolute;
-        width: 72vw;
-        height: 72vw;
-        max-width: 960px;
-        max-height: 960px;
+        width: 68vw;
+        height: 68vw;
+        max-width: 920px;
+        max-height: 920px;
         border-radius: 50%;
-        filter: blur(110px);
-        opacity: 0.22;
+        filter: blur(120px);
+        opacity: 0.2;
         will-change: transform;
       }
 
       .aurora--1 {
         top: -28%;
-        left: -12%;
+        left: -14%;
         background: radial-gradient(circle, #7c3aed 0%, transparent 70%);
         animation: drift1 18s ease-in-out infinite alternate;
       }
 
       .aurora--2 {
-        top: -15%;
-        right: -18%;
-        background: radial-gradient(circle, #2563eb 0%, transparent 70%);
+        top: -18%;
+        right: -16%;
+        background: radial-gradient(circle, #0284c7 0%, transparent 70%);
         animation: drift2 22s ease-in-out infinite alternate;
       }
 
       .aurora--3 {
         bottom: -35%;
-        left: 25%;
+        left: 28%;
         background: radial-gradient(circle, #10b981 0%, transparent 70%);
         opacity: 0.12;
-        animation: drift1 25s ease-in-out infinite alternate-reverse;
+        animation: drift1 26s ease-in-out infinite alternate-reverse;
       }
 
       .grid-overlay {
         position: absolute;
         inset: 0;
         background-image:
-          linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+          linear-gradient(rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
         background-size: 56px 56px;
-        mask-image: radial-gradient(ellipse 80% 65% at 50% 15%, #000 35%, transparent 100%);
-        -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 15%, #000 35%, transparent 100%);
+        mask-image: radial-gradient(ellipse 85% 65% at 50% 15%, #000 30%, transparent 100%);
+        -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 15%, #000 30%, transparent 100%);
       }
 
       @keyframes drift1 {
         0% { transform: translate(0, 0) scale(1); }
-        100% { transform: translate(8%, 10%) scale(1.12); }
+        100% { transform: translate(7%, 9%) scale(1.1); }
       }
 
       @keyframes drift2 {
         0% { transform: translate(0, 0) scale(1.05); }
-        100% { transform: translate(-10%, 8%) scale(0.95); }
+        100% { transform: translate(-9%, 7%) scale(0.95); }
       }
 
-      .container {
-        position: relative;
-        z-index: 1;
+      /* Floating Topbar */
+      .topbar-wrap {
+        position: sticky;
+        top: 16px;
+        z-index: 40;
         max-width: 1320px;
         margin: 0 auto;
-        padding: 36px 24px 96px;
+        padding: 16px 24px 0;
       }
 
-      /* Top Nav */
       .topbar {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 16px;
-        margin-bottom: 56px;
+        padding: 10px 14px 10px 18px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: rgba(12, 12, 18, 0.72);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
         opacity: 0;
         transform: translateY(-12px);
         animation: fadeDown 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -138,48 +154,76 @@
         gap: 10px;
         font-family: "Plus Jakarta Sans", sans-serif;
         font-weight: 700;
-        font-size: 16px;
+        font-size: 15px;
         letter-spacing: -0.02em;
         color: var(--text);
         text-decoration: none;
       }
 
-      .brand-dot {
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        background: linear-gradient(135deg, #a78bfa, #38bdf8);
-        box-shadow: 0 0 16px rgba(139, 92, 246, 0.8);
+      .brand-cube {
+        width: 26px;
+        height: 26px;
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(56, 189, 248, 0.25));
+        border: 1px solid rgba(255, 255, 255, 0.14);
       }
 
-      .repo-link {
-        display: inline-flex;
+      .top-actions {
+        display: flex;
         align-items: center;
         gap: 8px;
-        padding: 9px 16px;
+      }
+
+      .pill-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 14px;
         border-radius: 999px;
         border: 1px solid var(--border);
         background: rgba(255, 255, 255, 0.04);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
         color: var(--text);
-        text-decoration: none;
-        font-size: 13px;
+        font-family: inherit;
+        font-size: 12.5px;
         font-weight: 500;
-        transition: border-color 0.25s, background 0.25s, transform 0.25s;
+        text-decoration: none;
+        cursor: pointer;
+        transition: border-color 0.2s, background 0.2s, transform 0.2s;
       }
 
-      .repo-link:hover {
+      .pill-btn:hover {
         border-color: var(--border-bright);
-        background: rgba(255, 255, 255, 0.09);
+        background: rgba(255, 255, 255, 0.1);
         transform: translateY(-1px);
+      }
+
+      .pill-btn--accent {
+        background: linear-gradient(135deg, #8b5cf6, #38bdf8);
+        border-color: transparent;
+        color: #050508;
+        font-weight: 600;
+      }
+
+      .pill-btn--accent:hover {
+        opacity: 0.92;
+        background: linear-gradient(135deg, #9f7aea, #60a5fa);
+      }
+
+      .container {
+        position: relative;
+        z-index: 1;
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 44px 24px 96px;
       }
 
       /* Hero */
       .hero {
         text-align: center;
-        max-width: 780px;
-        margin: 0 auto 52px;
+        max-width: 840px;
+        margin: 0 auto 44px;
       }
 
       .pill-badge {
@@ -190,7 +234,7 @@
         border-radius: 999px;
         border: 1px solid rgba(139, 92, 246, 0.35);
         background: rgba(139, 92, 246, 0.1);
-        color: #d8b4fe;
+        color: #ddd6fe;
         font-size: 12.5px;
         font-weight: 500;
         margin-bottom: 22px;
@@ -216,29 +260,48 @@
 
       h1 {
         font-family: "Plus Jakarta Sans", sans-serif;
-        font-size: clamp(34px, 5.4vw, 64px);
+        font-size: clamp(36px, 5.8vw, 72px);
         font-weight: 800;
-        line-height: 1.06;
-        letter-spacing: -0.035em;
+        line-height: 1.04;
+        letter-spacing: -0.038em;
         margin-bottom: 18px;
-        background: linear-gradient(180deg, #ffffff 0%, #c4c4d4 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
         opacity: 0;
         filter: blur(8px);
         transform: translateY(18px);
         animation: heroReveal 0.85s 0.16s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       }
 
+      .grad-text {
+        background: linear-gradient(120deg, #ffffff 10%, #c4b5fd 45%, #7dd3fc 75%, #ffffff 100%);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: shimmer 7s linear infinite;
+      }
+
+      @keyframes shimmer {
+        to { background-position: 200% center; }
+      }
+
       .subtitle {
         color: var(--muted);
-        font-size: clamp(15px, 1.8vw, 18px);
+        font-size: clamp(15px, 1.8vw, 18.5px);
         line-height: 1.6;
-        max-width: 600px;
-        margin: 0 auto;
+        max-width: 620px;
+        margin: 0 auto 28px;
         opacity: 0;
         transform: translateY(14px);
         animation: fadeUp 0.75s 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+
+      .hero-cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        opacity: 0;
+        transform: translateY(14px);
+        animation: fadeUp 0.75s 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       }
 
       /* Controls */
@@ -249,52 +312,65 @@
         justify-content: space-between;
         gap: 14px;
         margin-bottom: 30px;
-        padding: 10px 12px;
+        padding: 8px 10px;
         border-radius: 18px;
         border: 1px solid var(--border);
-        background: rgba(15, 15, 22, 0.65);
+        background: rgba(15, 15, 22, 0.68);
         backdrop-filter: blur(16px);
         -webkit-backdrop-filter: blur(16px);
         opacity: 0;
         transform: translateY(14px);
-        animation: fadeUp 0.75s 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        animation: fadeUp 0.75s 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       }
 
       .filters {
+        position: relative;
         display: flex;
         flex-wrap: wrap;
-        gap: 6px;
+        gap: 4px;
+      }
+
+      .filter-indicator {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        border-radius: 11px;
+        background: #ffffff;
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        z-index: 0;
+        pointer-events: none;
       }
 
       .filter-btn {
-        padding: 8px 15px;
-        border-radius: 12px;
-        border: 1px solid transparent;
+        position: relative;
+        z-index: 1;
+        padding: 8px 14px;
+        border-radius: 11px;
+        border: none;
         background: transparent;
         color: var(--muted);
         font-family: inherit;
         font-size: 13px;
         font-weight: 500;
         cursor: pointer;
-        transition: color 0.2s, background 0.2s, border-color 0.2s, transform 0.15s;
+        transition: color 0.2s;
       }
 
       .filter-btn:hover {
         color: var(--text);
-        background: rgba(255, 255, 255, 0.05);
       }
 
       .filter-btn.active {
-        background: #fff;
-        color: #09090b;
+        color: #07070b;
         font-weight: 600;
       }
 
       .search-wrap {
         position: relative;
         flex: 1;
-        max-width: 280px;
-        min-width: 200px;
+        max-width: 290px;
+        min-width: 210px;
       }
 
       .search {
@@ -320,6 +396,7 @@
         right: 10px;
         top: 50%;
         transform: translateY(-50%);
+        font-family: "JetBrains Mono", monospace;
         font-size: 11px;
         color: var(--muted);
         border: 1px solid var(--border);
@@ -333,7 +410,7 @@
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
         gap: 24px;
-        perspective: 1200px;
+        perspective: 1400px;
       }
 
       .card {
@@ -344,7 +421,7 @@
         flex-direction: column;
         background: var(--surface);
         border: 1px solid var(--border);
-        border-radius: 20px;
+        border-radius: 22px;
         overflow: hidden;
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
@@ -360,9 +437,10 @@
         inset: 0;
         border-radius: inherit;
         background: radial-gradient(
-          420px circle at var(--mx) var(--my),
-          rgba(139, 92, 246, 0.16),
-          transparent 55%
+          440px circle at var(--mx) var(--my),
+          rgba(139, 92, 246, 0.18),
+          rgba(56, 189, 248, 0.06) 35%,
+          transparent 60%
         );
         opacity: 0;
         transition: opacity 0.3s ease;
@@ -376,7 +454,7 @@
 
       .card:hover {
         border-color: var(--border-bright);
-        box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.7), 0 0 32px -12px rgba(139, 92, 246, 0.25);
+        box-shadow: 0 28px 64px -16px rgba(0, 0, 0, 0.78), 0 0 36px -12px rgba(139, 92, 246, 0.28);
       }
 
       .thumb {
@@ -393,33 +471,57 @@
         height: 100%;
         object-fit: cover;
         display: block;
-        transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+        transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
       }
 
-      .card:hover .thumb img {
+      .thumb img.alt-img {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+      }
+
+      .card:hover .thumb img.main-img {
         transform: scale(1.05);
       }
 
-      .thumb-badge {
+      .card:hover .thumb img.alt-img {
+        opacity: 1;
+        transform: scale(1.05);
+      }
+
+      .thumb-overlay {
         position: absolute;
-        right: 12px;
-        bottom: 12px;
-        padding: 6px 12px;
+        inset: 0;
+        background: linear-gradient(to top, rgba(5, 5, 10, 0.65) 0%, transparent 45%);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        padding: 12px;
+      }
+
+      .card:hover .thumb-overlay {
+        opacity: 1;
+      }
+
+      .thumb-chip {
+        padding: 5px 11px;
         border-radius: 999px;
-        background: rgba(9, 9, 14, 0.78);
+        background: rgba(9, 9, 14, 0.82);
         backdrop-filter: blur(8px);
-        border: 1px solid rgba(255, 255, 255, 0.16);
+        border: 1px solid rgba(255, 255, 255, 0.18);
         color: #fff;
         font-size: 11.5px;
         font-weight: 600;
-        opacity: 0;
-        transform: translateY(6px);
-        transition: opacity 0.25s ease, transform 0.25s ease;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background 0.2s, transform 0.2s;
       }
 
-      .card:hover .thumb-badge {
-        opacity: 1;
-        transform: translateY(0);
+      .thumb-chip:hover {
+        background: #fff;
+        color: #050508;
       }
 
       .card-body {
@@ -432,11 +534,24 @@
         gap: 10px;
       }
 
+      .card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
       .card-title {
         font-family: "Plus Jakarta Sans", sans-serif;
         font-size: 17.5px;
         font-weight: 700;
         letter-spacing: -0.015em;
+      }
+
+      .card-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: var(--muted);
       }
 
       .card-desc {
@@ -472,11 +587,14 @@
       .btn {
         flex: 1;
         text-align: center;
-        padding: 9px 12px;
+        padding: 9px 10px;
         border-radius: 10px;
         font-size: 12.5px;
         font-weight: 600;
         text-decoration: none;
+        border: none;
+        cursor: pointer;
+        font-family: inherit;
         transition: transform 0.18s ease, opacity 0.18s ease, background 0.18s ease;
       }
 
@@ -511,8 +629,114 @@
         font-size: 15px;
       }
 
+      /* Quick Preview Modal */
+      .modal {
+        position: fixed;
+        inset: 0;
+        z-index: 80;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: rgba(3, 3, 6, 0.82);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+
+      .modal.open {
+        display: flex;
+        animation: fadeIn 0.22s ease;
+      }
+
+      .modal-card {
+        width: 100%;
+        max-width: 1040px;
+        background: #0d0d14;
+        border: 1px solid var(--border-bright);
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 32px 90px rgba(0, 0, 0, 0.8);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .modal-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 18px;
+        border-bottom: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      .modal-title {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      .modal-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .modal-frame-wrap {
+        position: relative;
+        width: 100%;
+        height: min(64vh, 620px);
+        background: #050507;
+      }
+
+      .modal-frame {
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+
+      .modal-foot {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 18px;
+        border-top: 1px solid var(--border);
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+
+      .degit-box {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 10px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11.5px;
+        color: #e4e4ec;
+      }
+
+      .copy-btn {
+        padding: 3px 8px;
+        border-radius: 6px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+        font-family: inherit;
+        font-size: 11px;
+        cursor: pointer;
+      }
+
+      .copy-btn:hover {
+        background: rgba(255, 255, 255, 0.16);
+      }
+
       footer {
-        margin-top: 72px;
+        margin-top: 76px;
         padding-top: 28px;
         border-top: 1px solid var(--border);
         display: flex;
@@ -532,6 +756,10 @@
         text-decoration: underline;
       }
 
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
       @keyframes fadeDown {
         to { opacity: 1; transform: translateY(0); }
       }
@@ -553,8 +781,11 @@
         .search-wrap {
           max-width: 100%;
         }
-        .topbar {
-          margin-bottom: 36px;
+        .topbar-wrap {
+          padding: 12px 14px 0;
+        }
+        .pill-btn span.hide-sm {
+          display: none;
         }
       }
 
@@ -567,6 +798,7 @@
     </style>
   </head>
   <body>
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
     <div class="backdrop" aria-hidden="true">
       <div class="aurora aurora--1"></div>
       <div class="aurora aurora--2"></div>
@@ -574,35 +806,63 @@
       <div class="grid-overlay"></div>
     </div>
 
-    <div class="container">
+    <div class="topbar-wrap">
       <nav class="topbar">
         <a class="brand" href="./">
-          <span class="brand-dot"></span>
-          <span>Website Templates</span>
+          <span class="brand-cube">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="url(#cubeG)" stroke-width="2.2" stroke-linejoin="round">
+              <defs>
+                <linearGradient id="cubeG" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#a78bfa" />
+                  <stop offset="100%" stop-color="#38bdf8" />
+                </linearGradient>
+              </defs>
+              <path d="M12 2l9 5v10l-9 5-9-5V7z" />
+              <path d="M12 12l9-5M12 12v10M12 12L3 7" />
+            </svg>
+          </span>
+          <span>3DWeb Templates</span>
         </a>
-        <a
-          class="repo-link"
-          href="https://github.com/Jagadish-467/Website-Templates"
-          target="_blank"
-          rel="noreferrer"
-        >
-          GitHub Repository ↗
-        </a>
+        <div class="top-actions">
+          <button class="pill-btn" id="randomBtn" type="button" title="Open a random template">
+            <span>✦</span>
+            <span class="hide-sm">Surprise Me</span>
+          </button>
+          <a
+            class="pill-btn pill-btn--accent"
+            href="https://github.com/Jagadish-467/Website-Templates"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span>GitHub</span>
+            <span>↗</span>
+          </a>
+        </div>
       </nav>
+    </div>
 
+    <div class="container">
       <header class="hero">
         <div class="pill-badge">
           <span class="pill-pulse"></span>
-          <span id="countBadge">13 Live Templates · Open Source</span>
+          <span id="countBadge">18 Live Templates · Ready to Deploy</span>
         </div>
-        <h1>Interactive Web &amp; 3D UI Templates</h1>
+        <h1>
+          <span class="grad-text">Interactive Web &amp; 3D</span><br />
+          UI Templates
+        </h1>
         <p class="subtitle">
-          A growing collection of self-contained React, Three.js, and motion templates. Preview any template live or grab its code and prompt.
+          A curated collection of self-contained React, Three.js, and motion-driven websites. Launch any template live, inspect its prompt, or clone a single folder in seconds.
         </p>
+        <div class="hero-cta-row">
+          <a class="pill-btn pill-btn--accent" href="#grid">Explore Collection ↓</a>
+          <button class="pill-btn" id="heroSurpriseBtn" type="button">Launch Random Demo ↗</button>
+        </div>
       </header>
 
       <div class="controls">
         <div class="filters" id="filters">
+          <div class="filter-indicator" id="filterIndicator"></div>
           <button class="filter-btn active" data-filter="all">All</button>
           <button class="filter-btn" data-filter="3d">3D &amp; WebGL</button>
           <button class="filter-btn" data-filter="motion">Scroll &amp; Motion</button>
@@ -624,8 +884,32 @@
 
       <footer>
         <span>Built by <a href="https://github.com/Jagadish-467" target="_blank" rel="noreferrer">Jagadish</a></span>
-        <span>Single-repo collection · Each template includes code, README &amp; prompt</span>
+        <span>Single-repo showcase · Each template includes code, screenshot, README &amp; prompt</span>
       </footer>
+    </div>
+
+    <!-- Quick Live Preview Modal -->
+    <div class="modal" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-card">
+        <div class="modal-bar">
+          <span class="modal-title" id="modalTitle">Template Preview</span>
+          <div class="modal-actions">
+            <a class="pill-btn" id="modalPromptLink" href="#" target="_blank" rel="noreferrer">Prompt ↗</a>
+            <a class="pill-btn pill-btn--accent" id="modalFullLink" href="#">Open Fullscreen ↗</a>
+            <button class="pill-btn" id="modalClose" type="button">✕</button>
+          </div>
+        </div>
+        <div class="modal-frame-wrap">
+          <iframe class="modal-frame" id="modalFrame" title="Live template preview"></iframe>
+        </div>
+        <div class="modal-foot">
+          <span>Download just this template:</span>
+          <div class="degit-box">
+            <span id="degitCmd">npx degit Jagadish-467/Website-Templates/bee-template my-app</span>
+            <button class="copy-btn" id="copyDegitBtn" type="button">Copy</button>
+          </div>
+        </div>
+      </div>
     </div>
 
     <script>
@@ -637,20 +921,15 @@
           desc: "Scroll-driven 3D bumblebee with procedural iridescent wings and parallax flowers.",
           tags: ["Three.js", "React 19", "Tailwind"],
           cat: ["3d", "motion"],
+          hasSection: true,
         },
         {
-          id: "card-template",
-          title: "3D Bank Card Carousel",
-          desc: "Magnetic-spring 3D cylinder bank card carousel with flip, glare, and drag inertia.",
-          tags: ["CSS 3D", "React 19", "Motion"],
+          id: "melto-icecream-template",
+          title: "Melto — Wrapped Ice Cream Cones",
+          desc: "Travelling Three.js 3D cone pack, 180° step flips, ingredient storm, and 3-pack builder.",
+          tags: ["Three.js", "WebGL", "React 19"],
           cat: ["3d", "motion"],
-        },
-        {
-          id: "char-template",
-          title: "TOONHUB — 3D Character Carousel",
-          desc: "2.5D character figurine carousel with color-shifting stage and blister-pack modal.",
-          tags: ["React 19", "Tailwind", "Motion"],
-          cat: ["3d", "motion"],
+          hasSection: true,
         },
         {
           id: "glass-template",
@@ -667,11 +946,49 @@
           cat: ["3d"],
         },
         {
+          id: "card-template",
+          title: "3D Bank Card Carousel",
+          desc: "Magnetic-spring 3D cylinder bank card carousel with flip, glare, and drag inertia.",
+          tags: ["CSS 3D", "React 19", "Motion"],
+          cat: ["3d", "motion"],
+        },
+        {
+          id: "char-template",
+          title: "TOONHUB — 3D Character Carousel",
+          desc: "2.5D character figurine carousel with color-shifting stage and blister-pack modal.",
+          tags: ["React 19", "Tailwind", "Motion"],
+          cat: ["3d", "motion"],
+        },
+        {
+          id: "mossline-template",
+          title: "Mossline — Measure the Living Planet",
+          desc: "Floating moss island scroll fly-in story with frame-cached video scrubbing and sparkline card.",
+          tags: ["Canvas", "Video Scrub", "React 19"],
+          cat: ["motion", "video"],
+          hasSection: true,
+        },
+        {
+          id: "blendy-template",
+          title: "Blendy — Real Fruit Smoothies",
+          desc: "Vibrant interactive flavour-slider hero with measured panel wipe and parallax fruit.",
+          tags: ["React 19", "Motion", "Tailwind"],
+          cat: ["motion"],
+        },
+        {
+          id: "tidewell-template",
+          title: "Tidewell — Tides in Motion",
+          desc: "Fluid ocean and tide-inspired interactive scroll experience built with React and Motion.",
+          tags: ["React 19", "Motion", "Tailwind"],
+          cat: ["motion"],
+          hasSection: true,
+        },
+        {
           id: "jack-template",
           title: "Jack — 3D Creator Portfolio",
           desc: "Dark portfolio with magnetic portrait, scroll marquee, and sticky stacked project cards.",
           tags: ["Framer Motion", "React 19", "Tailwind"],
           cat: ["motion"],
+          hasSection: true,
         },
         {
           id: "mind-template",
@@ -679,6 +996,7 @@
           desc: "Monochrome editorial landing page with liquid glass, word-by-word reveal, and HLS video.",
           tags: ["HLS.js", "Framer Motion", "Tailwind"],
           cat: ["motion", "video"],
+          hasSection: true,
         },
         {
           id: "most-transition-template",
@@ -686,6 +1004,7 @@
           desc: "Choreographed layered parallax scroll journey with infinite sights slider.",
           tags: ["Parallax", "Scroll", "React 19"],
           cat: ["motion"],
+          hasSection: true,
         },
         {
           id: "planet-template",
@@ -709,6 +1028,13 @@
           cat: ["video", "motion"],
         },
         {
+          id: "tinytrails-404-template",
+          title: "TinyTrails — Animated 404 Page",
+          desc: "Full-screen animated 404 error page with dynamic scaling, video blend, and slide-out menu.",
+          tags: ["React 19", "Video", "Tailwind"],
+          cat: ["video", "motion"],
+        },
+        {
           id: "tv-template",
           title: "offline — Retro TV Footer",
           desc: "Cinematic CRT power-button footer that transitions day-to-night with flying light orb.",
@@ -722,48 +1048,66 @@
           tags: ["Web Animations", "Video", "Tailwind"],
           cat: ["video", "motion"],
         },
-        {
-          id: "blendy-template",
-          title: "Blendy — Real Fruit Smoothies",
-          desc: "Vibrant interactive flavour-slider hero built with React, Motion, and Tailwind CSS.",
-          tags: ["React 19", "Motion", "Tailwind"],
-          cat: ["motion"],
-        },
-        {
-          id: "tinytrails-404-template",
-          title: "TinyTrails — Animated 404 Page",
-          desc: "Full-screen animated 404 error page with dynamic 404 scaling, video blend, and slide-out menu.",
-          tags: ["React 19", "Video", "Tailwind"],
-          cat: ["video", "motion"],
-        },
-        {
-          id: "mossline-template",
-          title: "Mossline — Measure the Living Planet",
-          desc: "Floating moss island scroll fly-in story with frame-cached video scrubbing, hotspots, and sparkline card.",
-          tags: ["Canvas", "Video Scrub", "React 19"],
-          cat: ["motion", "video"],
-        },
-        {
-          id: "melto-icecream-template",
-          title: "Melto — Wrapped Ice Cream Cones",
-          desc: "Four-section 3D ice cream cone experience with a travelling Three.js cone pack, ingredient storm, and 3-pack builder.",
-          tags: ["Three.js", "React 19", "WebGL"],
-          cat: ["3d", "motion"],
-        },
-        {
-          id: "tidewell-template",
-          title: "Tidewell — Tides in Motion",
-          desc: "Fluid ocean and tide-inspired interactive scroll experience built with React, Motion, and Tailwind CSS.",
-          tags: ["React 19", "Motion", "Tailwind"],
-          cat: ["motion"],
-        },
       ];
 
       const grid = document.getElementById("grid");
       const searchInput = document.getElementById("search");
       const filterBtns = document.querySelectorAll(".filter-btn");
+      const filterIndicator = document.getElementById("filterIndicator");
       const countBadge = document.getElementById("countBadge");
+      const modal = document.getElementById("previewModal");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalFrame = document.getElementById("modalFrame");
+      const modalFullLink = document.getElementById("modalFullLink");
+      const modalPromptLink = document.getElementById("modalPromptLink");
+      const degitCmd = document.getElementById("degitCmd");
+      const copyDegitBtn = document.getElementById("copyDegitBtn");
       let activeFilter = "all";
+
+      function moveIndicator(btn) {
+        if (!btn) return;
+        filterIndicator.style.width = `${btn.offsetWidth}px`;
+        filterIndicator.style.transform = `translateX(${btn.offsetLeft}px)`;
+      }
+
+      function openPreview(templateId) {
+        const t = TEMPLATES.find((item) => item.id === templateId);
+        if (!t) return;
+        modalTitle.textContent = t.title;
+        modalFrame.src = `./${t.id}/`;
+        modalFullLink.href = `./${t.id}/`;
+        modalPromptLink.href = `${REPO_BASE}/blob/main/${t.id}/prompt.md`;
+        degitCmd.textContent = `npx degit Jagadish-467/Website-Templates/${t.id} my-app`;
+        modal.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closePreview() {
+        modal.classList.remove("open");
+        modalFrame.src = "about:blank";
+        document.body.style.overflow = "";
+      }
+
+      document.getElementById("modalClose").addEventListener("click", closePreview);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closePreview();
+      });
+
+      copyDegitBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(degitCmd.textContent);
+          copyDegitBtn.textContent = "Copied!";
+          setTimeout(() => (copyDegitBtn.textContent = "Copy"), 1500);
+        } catch {}
+      });
+
+      function launchRandom() {
+        const t = TEMPLATES[Math.floor(Math.random() * TEMPLATES.length)];
+        openPreview(t.id);
+      }
+
+      document.getElementById("randomBtn").addEventListener("click", launchRandom);
+      document.getElementById("heroSurpriseBtn").addEventListener("click", launchRandom);
 
       function attachCardEffects() {
         const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -777,8 +1121,8 @@
             card.style.setProperty("--mx", `${x}px`);
             card.style.setProperty("--my", `${y}px`);
 
-            const rx = ((y / rect.height) - 0.5) * -5;
-            const ry = ((x / rect.width) - 0.5) * 5;
+            const rx = (y / rect.height - 0.5) * -5.5;
+            const ry = (x / rect.width - 0.5) * 5.5;
             card.style.transform = `translateY(-4px) rotateX(${rx}deg) rotateY(${ry}deg)`;
           });
 
@@ -801,7 +1145,7 @@
           return matchesCat && matchesQ;
         });
 
-        countBadge.textContent = `${items.length} Live Template${items.length === 1 ? "" : "s"} · Open Source`;
+        countBadge.textContent = `${items.length} Live Template${items.length === 1 ? "" : "s"} · Ready to Deploy`;
 
         if (!items.length) {
           grid.innerHTML = `<div class="empty">No templates matched "${q}". Try clearing the search or filter.</div>`;
@@ -811,13 +1155,24 @@
         grid.innerHTML = items
           .map(
             (t, i) => `
-          <article class="card" style="animation-delay: ${Math.min(i * 45, 400)}ms">
-            <a class="thumb" href="./${t.id}/">
-              <img src="./${t.id}/screenshots/preview.png" alt="${t.title}" loading="lazy" />
-              <span class="thumb-badge">Open Live ↗</span>
-            </a>
+          <article class="card" style="animation-delay: ${Math.min(i * 40, 380)}ms">
+            <div class="thumb">
+              <img class="main-img" src="./${t.id}/screenshots/preview.png" alt="${t.title}" loading="lazy" />
+              ${
+                t.hasSection
+                  ? `<img class="alt-img" src="./${t.id}/screenshots/section.png" alt="${t.title} scroll section" loading="lazy" />`
+                  : ""
+              }
+              <div class="thumb-overlay">
+                <button class="thumb-chip" type="button" data-preview="${t.id}">Quick View</button>
+                <a class="thumb-chip" href="./${t.id}/">Open Live ↗</a>
+              </div>
+            </div>
             <div class="card-body">
-              <h2 class="card-title">${t.title}</h2>
+              <div class="card-head">
+                <h2 class="card-title">${t.title}</h2>
+                <span class="card-num">${String(i + 1).padStart(2, "0")}</span>
+              </div>
               <p class="card-desc">${t.desc}</p>
               <div class="tags">
                 ${t.tags.map((tag) => `<span class="tag">${tag}</span>`).join("")}
@@ -833,6 +1188,10 @@
           )
           .join("");
 
+        document.querySelectorAll("[data-preview]").forEach((btn) => {
+          btn.addEventListener("click", () => openPreview(btn.dataset.preview));
+        });
+
         attachCardEffects();
       }
 
@@ -841,6 +1200,7 @@
           filterBtns.forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
           activeFilter = btn.dataset.filter;
+          moveIndicator(btn);
           render();
         });
       });
@@ -848,13 +1208,86 @@
       searchInput.addEventListener("input", render);
 
       window.addEventListener("keydown", (e) => {
-        if (e.key === "/" && document.activeElement !== searchInput) {
+        if (e.key === "Escape" && modal.classList.contains("open")) {
+          closePreview();
+        } else if (e.key === "/" && document.activeElement !== searchInput && !modal.classList.contains("open")) {
           e.preventDefault();
           searchInput.focus();
         }
       });
 
+      window.addEventListener("resize", () => {
+        moveIndicator(document.querySelector(".filter-btn.active"));
+      });
+
+      // Subtle Interactive Particle Field
+      (() => {
+        const canvas = document.getElementById("bg-canvas");
+        const ctx = canvas.getContext("2d");
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!ctx || reduced) return;
+
+        let W = 0, H = 0, dpr = 1;
+        const mouse = { x: -9999, y: -9999 };
+        const dots = Array.from({ length: 42 }, () => ({
+          x: Math.random(),
+          y: Math.random(),
+          vx: (Math.random() - 0.5) * 0.00025,
+          vy: (Math.random() - 0.5) * 0.00025,
+          r: 1 + Math.random() * 1.4,
+        }));
+
+        function resize() {
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          W = window.innerWidth;
+          H = window.innerHeight;
+          canvas.width = W * dpr;
+          canvas.height = H * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        window.addEventListener("resize", resize);
+        window.addEventListener("pointermove", (e) => {
+          mouse.x = e.clientX;
+          mouse.y = e.clientY;
+        }, { passive: true });
+        resize();
+
+        function loop() {
+          ctx.clearRect(0, 0, W, H);
+          for (let i = 0; i < dots.length; i++) {
+            const p = dots[i];
+            p.x = (p.x + p.vx + 1) % 1;
+            p.y = (p.y + p.vy + 1) % 1;
+            const px = p.x * W;
+            const py = p.y * H;
+
+            const dx = mouse.x - px;
+            const dy = mouse.y - py;
+            const dist = Math.hypot(dx, dy);
+            const alpha = dist < 220 ? 0.48 - (dist / 220) * 0.35 : 0.14;
+
+            ctx.fillStyle = `rgba(196, 181, 253, ${alpha})`;
+            ctx.beginPath();
+            ctx.arc(px, py, p.r, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (dist < 190) {
+              ctx.strokeStyle = `rgba(139, 92, 246, ${(1 - dist / 190) * 0.22})`;
+              ctx.lineWidth = 0.8;
+              ctx.beginPath();
+              ctx.moveTo(px, py);
+              ctx.lineTo(mouse.x, mouse.y);
+              ctx.stroke();
+            }
+          }
+          requestAnimationFrame(loop);
+        }
+        requestAnimationFrame(loop);
+      })();
+
       render();
+      requestAnimationFrame(() => moveIndicator(document.querySelector(".filter-btn.active")));
     </script>
   </body>
 </html>
