@@ -846,7 +846,7 @@
         margin-bottom: 24px;
         padding: 10px 14px;
         border-radius: 18px;
-        background: rgba(11, 13, 18, 0.86);
+        background: rgba(11, 13, 18, 0.92);
         backdrop-filter: blur(18px) saturate(150%);
         -webkit-backdrop-filter: blur(18px) saturate(150%);
         border: 1px solid var(--border);
@@ -855,6 +855,20 @@
         align-items: center;
         justify-content: space-between;
         gap: 12px;
+      }
+
+      @media (min-width: 721px) {
+        .command-dock::before {
+          content: "";
+          position: absolute;
+          left: -32px;
+          right: -32px;
+          top: -82px;
+          height: 92px;
+          background: linear-gradient(to bottom, #050608 58%, rgba(5, 6, 8, 0.92) 86%, transparent 100%);
+          z-index: -1;
+          pointer-events: none;
+        }
       }
 
       .filter-bar {
