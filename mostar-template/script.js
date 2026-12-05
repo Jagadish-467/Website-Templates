@@ -174,19 +174,15 @@
     root.style.setProperty("--four-y", `${(10 + progress * 10).toFixed(3)}vh`);
     root.style.setProperty("--four-scale", (0.78 + progress * 0.16).toFixed(4));
     root.style.setProperty("--bazaar-y", `${(20 - progress * 8).toFixed(3)}vh`);
-    root.style.setProperty("--blur-px", `${(blurActive * 14).toFixed(2)}px`);
-    root.style.setProperty("--back-brightness", (1 - blurActive * 0.255).toFixed(4));
-    root.style.setProperty("--bazaar-blur-px", `${(frame2.active * 14).toFixed(2)}px`);
     root.style.setProperty(
       "--bazaar-brightness",
-      (1 - frame2.active * 0.255 - frame3.active * 0.06).toFixed(4)
+      (1 - frame2.active * 0.28 - frame3.active * 0.08).toFixed(4)
     );
-    root.style.setProperty("--bazaar-saturation", (1 + frame3.active * 0.18).toFixed(4));
     root.style.setProperty("--shade-opacity", "1");
     root.style.setProperty("--shade-z", frame2.active > 0.02 ? "2" : "0");
-    root.style.setProperty("--shade-top-alpha", (blurActive * 0.465).toFixed(4));
-    root.style.setProperty("--shade-mid-alpha", (blurActive * 0.42).toFixed(4));
-    root.style.setProperty("--shade-bottom-alpha", (blurActive * 0.51).toFixed(4));
+    root.style.setProperty("--shade-top-alpha", (blurActive * 0.54).toFixed(4));
+    root.style.setProperty("--shade-mid-alpha", (blurActive * 0.48).toFixed(4));
+    root.style.setProperty("--shade-bottom-alpha", (blurActive * 0.58).toFixed(4));
 
     root.style.setProperty("--title-y", `${(introExit * -210).toFixed(2)}px`);
     root.style.setProperty("--title-scale", (1 - introExit * 0.08).toFixed(4));
