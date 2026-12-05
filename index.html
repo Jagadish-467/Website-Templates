@@ -3023,6 +3023,7 @@
         }
 
         measureChars();
+        document.fonts?.ready?.then(measureChars);
         window.addEventListener("resize", measureChars);
 
         let mx = -9999;
@@ -3080,8 +3081,8 @@
 
               if (Math.abs(c.y) > 0.04 || Math.abs(c.sc - 1) > 0.002) {
                 c.el.style.transform = `translate3d(0, ${c.y.toFixed(2)}px, 0) scale(${c.sc.toFixed(3)})`;
-                c.el.style.textShadow = glow > 0.05 ? `0 6px ${(glow * 22).toFixed(1)}px rgba(96, 165, 250, ${(glow * 0.6).toFixed(2)})` : "";
-                c.el.style.color = glow > 0.15 ? "#ffffff" : "";
+                c.el.style.textShadow = glow > 0.05 ? `0 6px ${(glow * 24).toFixed(1)}px rgba(96, 165, 250, ${(glow * 0.7).toFixed(2)})` : "";
+                c.el.style.color = glow > 0.15 ? (c.el.closest(".dim") ? "#ffffff" : "#bfdbfe") : "";
               } else if (c.el.style.transform) {
                 c.el.style.transform = "";
                 c.el.style.textShadow = "";
