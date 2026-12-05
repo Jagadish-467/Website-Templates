@@ -1863,8 +1863,9 @@
         updateCoverflow();
       });
 
-      // Touch / pointer swipe on 3D coverflow
+      // Touch / pointer swipe + horizontal trackpad/wheel on 3D coverflow
       (() => {
+        const reel = document.getElementById("reel");
         const vp = document.getElementById("cfViewport");
         let startX = null;
         vp.addEventListener("pointerdown", (e) => { startX = e.clientX; });
@@ -1877,6 +1878,27 @@
             updateCoverflow();
           }
         });
+
+        let wheelAccum = 0;
+        let lastWheelStep = 0;
+        reel.addEventListener(
+          "wheel",
+          (e) => {
+            const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.shiftKey ? e.deltaY : 0;
+            if (!delta) return;
+            e.preventDefault();
+            const now = performance.now();
+            if (now - lastWheelStep < 320) return;
+            wheelAccum += delta;
+            if (Math.abs(wheelAccum) >= 35) {
+              cfIndex = (cfIndex + (wheelAccum > 0 ? 1 : -1) + FEATURED.length) % FEATURED.length;
+              updateCoverflow();
+              wheelAccum = 0;
+              lastWheelStep = now;
+            }
+          },
+          { passive: false }
+        );
       })();
 
       // Clean smooth scrolling without polluting URL hash + active nav tracking
