@@ -1,0 +1,1161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blendy — Real fruit smoothies</title>
+    <meta
+      name="description"
+      content="Single-screen full-viewport smoothie flavour slider hero for Blendy featuring Berry, Kiwi, Banana, and Strawberry."
+    />
+    <meta property="og:title" content="Blendy — Real fruit smoothies" />
+    <meta
+      property="og:description"
+      content="Single-screen full-viewport smoothie flavour slider hero for Blendy featuring Berry, Kiwi, Banana, and Strawberry."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      @font-face {
+        font-family: 'Poppins';
+        font-style: normal;
+        font-weight: 500;
+        font-display: swap;
+        src: url('/fonts/poppins-500.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Poppins';
+        font-style: normal;
+        font-weight: 600;
+        font-display: swap;
+        src: url('/fonts/poppins-600.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Poppins';
+        font-style: normal;
+        font-weight: 700;
+        font-display: swap;
+        src: url('/fonts/poppins-700.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Baloo 2';
+        font-style: normal;
+        font-weight: 800;
+        font-display: swap;
+        src: url('/fonts/baloo2-800.woff2') format('woff2');
+      }
+
+      :root {
+        --u: 1px;
+        --fy: 0px;
+        --n: clamp(0.5px, min(100vw / 1440, 100vh / 900), 1.3px);
+        --ui-shadow: 0 1px 6px rgba(90, 70, 40, 0.18);
+      }
+
+      :root.is-mobile {
+        --n: 1px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+      }
+
+      body {
+        background-color: #C2B0DC;
+        color: #FFFFFF;
+        font-family: 'Poppins', system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        touch-action: pan-y;
+      }
+
+      /* Stage & Slides */
+      .stage {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+
+      .slide {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        visibility: hidden;
+        z-index: 0;
+        will-change: clip-path;
+      }
+
+      .slide.is-visible {
+        visibility: visible;
+      }
+
+      .frame {
+        position: absolute;
+        width: calc(1440 * var(--u));
+        height: calc(900 * var(--u));
+        left: calc(50% - 720 * var(--u));
+        top: calc(50% - 450 * var(--u) + var(--fy));
+        pointer-events: none;
+      }
+
+      .layer {
+        position: absolute;
+        inset: 0;
+        will-change: transform;
+      }
+
+      /* 5.1 Flavour Word */
+      .word {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        margin: 0;
+        padding: 0;
+        font-family: 'Poppins', system-ui, sans-serif;
+        font-weight: 700;
+        line-height: 1;
+        white-space: nowrap;
+        color: #FFFFFF;
+        text-align: center;
+      }
+
+      /* 5.2 Floor Shadows */
+      .floor-shadow {
+        position: absolute;
+        border-radius: 50%;
+        background: radial-gradient(closest-side, rgba(60, 40, 80, 0.22), transparent);
+        filter: blur(calc(4 * var(--u)));
+      }
+
+      /* 5.3 Bottle */
+      .bottle {
+        position: absolute;
+        background-repeat: no-repeat;
+      }
+
+      /* 5.4 Fruit Pieces */
+      .piece {
+        position: absolute;
+      }
+
+      .piece.is-mirrored {
+        transform: scaleX(-1);
+      }
+
+      .piece.is-corner {
+        filter: blur(calc(9 * var(--u)));
+      }
+
+      .piece-inner {
+        width: 100%;
+        height: 100%;
+        background-repeat: no-repeat;
+        will-change: transform;
+        animation-name: bob;
+        animation-timing-function: ease-in-out;
+        animation-iteration-count: infinite;
+        animation-direction: alternate;
+      }
+
+      @keyframes bob {
+        from {
+          transform: translateY(calc(-7 * var(--u))) rotate(var(--rot-a));
+        }
+        to {
+          transform: translateY(calc(7 * var(--u))) rotate(var(--rot-b));
+        }
+      }
+
+      /* 5.5 Fixed UI Layer */
+      .ui {
+        position: fixed;
+        inset: 0;
+        z-index: 10;
+        pointer-events: none;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+
+      .ui a,
+      .ui button {
+        pointer-events: auto;
+        background: none;
+        border: none;
+        color: #FFFFFF;
+        font: inherit;
+        cursor: pointer;
+        text-decoration: none;
+        padding: 0;
+        margin: 0;
+        outline: none;
+      }
+
+      .ui a:focus-visible,
+      .ui button:focus-visible {
+        outline: 2px solid rgba(255, 255, 255, 0.85);
+        outline-offset: 4px;
+        border-radius: 4px;
+      }
+
+      .nav {
+        position: absolute;
+        left: calc(50 * var(--n));
+        right: calc(50 * var(--n));
+        top: calc(26 * var(--n));
+        height: calc(50 * var(--n));
+        display: flex;
+        align-items: center;
+      }
+
+      .logo {
+        font-family: 'Baloo 2', system-ui, sans-serif;
+        font-weight: 800;
+        font-size: calc(51 * var(--n));
+        letter-spacing: -0.02em;
+        line-height: 1;
+        text-shadow: var(--ui-shadow);
+        white-space: nowrap;
+      }
+
+      .tabs {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: calc(88 * var(--n));
+        font-weight: 500;
+        font-size: calc(21 * var(--n));
+        line-height: 1.2;
+      }
+
+      .tab {
+        padding: calc(6 * var(--n)) 0 !important;
+        text-shadow: var(--ui-shadow);
+        white-space: nowrap;
+      }
+
+      .tab-underline {
+        position: absolute;
+        left: 0;
+        top: calc(100% + 2 * var(--n));
+        height: 2px;
+        width: 0;
+        border-radius: 2px;
+        background-color: #FFFFFF;
+        pointer-events: none;
+        transform: translateX(0);
+        transition:
+          transform 0.6s cubic-bezier(0.65, 0, 0.35, 1),
+          width 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+        will-change: transform, width;
+      }
+
+      .tab-underline.no-transition {
+        transition: none !important;
+      }
+
+      .account {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: calc(22 * var(--n));
+        font-weight: 500;
+        font-size: calc(21 * var(--n));
+        line-height: 1.2;
+        text-shadow: var(--ui-shadow);
+        white-space: nowrap;
+      }
+
+      .account .sep {
+        opacity: 0.9;
+        pointer-events: none;
+      }
+
+      /* 5.6 Bottom Controls */
+      .shop-now {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: calc(36 * var(--n));
+        font-weight: 600;
+        font-size: calc(21 * var(--n));
+        letter-spacing: 0.2em;
+        line-height: 1.45;
+        padding: calc(10 * var(--n)) calc(16 * var(--n)) !important;
+        text-shadow: var(--ui-shadow);
+        white-space: nowrap;
+      }
+
+      .arrow {
+        position: absolute;
+        bottom: calc(30 * var(--n));
+        width: calc(52 * var(--n));
+        height: calc(52 * var(--n));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .arrow-prev {
+        left: calc(36 * var(--n));
+      }
+
+      .arrow-next {
+        right: calc(36 * var(--n));
+      }
+
+      .arrow svg {
+        width: calc(28 * var(--n));
+        height: calc(28 * var(--n));
+        display: block;
+        filter: drop-shadow(0 1px 6px rgba(90, 70, 40, 0.18));
+      }
+
+      /* 8. Opening sequence hidden state for UI (uses separate translate property) */
+      .ui-reveal.is-hidden {
+        opacity: 0;
+        translate: 0 14px;
+      }
+
+      /* 10. Mobile & Tablet UI Layout */
+      :root.is-mobile .nav {
+        left: 20px;
+        right: 20px;
+        top: 16px;
+        height: 40px;
+      }
+
+      :root.is-mobile .logo {
+        font-size: 34px;
+      }
+
+      :root.is-mobile .account {
+        font-size: 15px;
+        gap: 10px;
+      }
+
+      :root.is-mobile .tabs {
+        top: 52px;
+        gap: 22px;
+        font-size: 15px;
+      }
+
+      :root.is-mobile .tab {
+        padding: 6px 0 !important;
+      }
+
+      :root.is-mobile .tab-underline {
+        top: calc(100% + 2px);
+      }
+
+      :root.is-mobile .shop-now {
+        font-size: 15px;
+        bottom: 22px;
+        padding: 10px 16px !important;
+      }
+
+      :root.is-mobile .arrow {
+        width: 48px;
+        height: 48px;
+        bottom: 12px;
+      }
+
+      :root.is-mobile .arrow-prev {
+        left: 8px;
+      }
+
+      :root.is-mobile .arrow-next {
+        right: 8px;
+      }
+
+      :root.is-mobile .arrow svg {
+        width: 24px;
+        height: 24px;
+      }
+
+      /* 11. Reduced Motion */
+      @media (prefers-reduced-motion: reduce) {
+        .piece-inner {
+          animation: none !important;
+          transform: rotate(var(--rot));
+        }
+
+        .tab-underline {
+          transition: none !important;
+        }
+
+        .ui-reveal.is-hidden {
+          opacity: 1 !important;
+          translate: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="stage" id="stage" aria-label="Blendy smoothie flavours"></main>
+
+    <div class="ui" id="ui">
+      <header class="nav">
+        <a class="logo ui-reveal is-hidden" id="ui-logo" href="#">Blendy</a>
+
+        <nav class="tabs ui-reveal is-hidden" id="ui-tabs" aria-label="Smoothie flavours">
+          <button type="button" class="tab" data-index="0" aria-current="true">Berry</button>
+          <button type="button" class="tab" data-index="1">Kiwi</button>
+          <button type="button" class="tab" data-index="2">Banana</button>
+          <button type="button" class="tab" data-index="3">Strawberry</button>
+          <span class="tab-underline no-transition" id="tab-underline" aria-hidden="true"></span>
+        </nav>
+
+        <div class="account ui-reveal is-hidden" id="ui-account">
+          <a href="#cart">Cart</a>
+          <span class="sep" aria-hidden="true">|</span>
+          <a href="#register">Register</a>
+        </div>
+      </header>
+
+      <button
+        type="button"
+        class="arrow arrow-prev ui-reveal is-hidden"
+        id="ui-prev"
+        aria-label="Previous flavour"
+      >
+        <svg viewBox="0 0 28 28" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M24 14H4 M12 6l-8 8 8 8" />
+        </svg>
+      </button>
+
+      <a class="shop-now ui-reveal is-hidden" id="ui-shop" href="#shop">SHOP NOW</a>
+
+      <button
+        type="button"
+        class="arrow arrow-next ui-reveal is-hidden"
+        id="ui-next"
+        aria-label="Next flavour"
+      >
+        <svg viewBox="0 0 28 28" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 14h20 M16 6l8 8-8 8" />
+        </svg>
+      </button>
+    </div>
+
+    <script>
+      (() => {
+        'use strict';
+
+        const PROXY_PREFIX = 'https://images.higgs.ai/?default=1&output=webp&w=2048&q=85&url=';
+        const SHEET_SIZE = 2048;
+
+        const FLAVOURS = [
+          {
+            name: 'Berry',
+            bg: '#C2B0DC',
+            sheet:
+              'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261117_053958_8803e421-29b1-4c24-8efd-54cae3f479b4.png',
+            items: [
+              [233, 60, 598, 917],
+              [1209, 272, 569, 573],
+              [265, 1230, 579, 572],
+              [1192, 1192, 626, 641],
+            ],
+            bottle: { x: 518, y: 138, w: 372 },
+            pieces: [
+              { item: 2, x: 383, y: 178, w: 104, rot: 0, mirror: false, layer: 'fruit' },
+              { item: 3, x: 960, y: 232, w: 118, rot: 0, mirror: false, layer: 'fruit' },
+              { item: 1, x: 295, y: 478, w: 129, rot: -8, mirror: false, layer: 'fruit' },
+              { item: 1, x: 1247, y: 455, w: 123, rot: 15, mirror: false, layer: 'fruit' },
+              { item: 2, x: 968, y: 590, w: 110, rot: 30, mirror: false, layer: 'fruit' },
+              { item: 1, x: -15, y: 590, w: 255, rot: 0, mirror: false, layer: 'corner' },
+              { item: 3, x: 1282, y: 40, w: 200, rot: 0, mirror: false, layer: 'corner' },
+            ],
+          },
+          {
+            name: 'Kiwi',
+            bg: '#B4D58A',
+            sheet:
+              'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261117_053958_b5695e60-72da-4b5b-bfb7-a091d528af75.png',
+            items: [
+              [217, 90, 610, 874],
+              [1204, 257, 619, 601],
+              [250, 1197, 619, 522],
+              [1200, 1186, 633, 650],
+            ],
+            bottle: { x: 504, y: 135, w: 403 },
+            pieces: [
+              { item: 2, x: 376, y: 170, w: 144, rot: -150, mirror: true, layer: 'fruit' },
+              { item: 3, x: 960, y: 228, w: 152, rot: 0, mirror: false, layer: 'fruit' },
+              { item: 1, x: 303, y: 460, w: 168, rot: 0, mirror: false, layer: 'fruit' },
+              { item: 2, x: 1187, y: 462, w: 148, rot: -25, mirror: false, layer: 'fruit' },
+              { item: 2, x: 946, y: 606, w: 150, rot: 10, mirror: true, layer: 'fruit' },
+              { item: 1, x: -10, y: 575, w: 260, rot: 0, mirror: false, layer: 'corner' },
+              { item: 3, x: 1285, y: 30, w: 200, rot: 0, mirror: false, layer: 'corner' },
+            ],
+          },
+          {
+            name: 'Banana',
+            bg: '#F3DA8A',
+            sheet:
+              'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261117_053958_6cf14029-4bce-4c9a-b9fc-1c5b185082e3.png',
+            items: [
+              [194, 76, 579, 873],
+              [1205, 228, 596, 597],
+              [230, 1181, 624, 648],
+              [1193, 1182, 646, 659],
+            ],
+            bottle: { x: 512, y: 135, w: 383 },
+            pieces: [
+              { item: 1, x: 387, y: 147, w: 123, rot: 0, mirror: false, layer: 'fruit' },
+              { item: 2, x: 970, y: 223, w: 136, rot: -10, mirror: true, layer: 'fruit' },
+              { item: 3, x: 298, y: 483, w: 132, rot: 15, mirror: false, layer: 'fruit' },
+              { item: 2, x: 1245, y: 462, w: 150, rot: 20, mirror: false, layer: 'fruit' },
+              { item: 3, x: 950, y: 582, w: 130, rot: -12, mirror: false, layer: 'fruit' },
+              { item: 3, x: 0, y: 585, w: 235, rot: 0, mirror: false, layer: 'corner' },
+              { item: 1, x: 1280, y: 30, w: 190, rot: 0, mirror: false, layer: 'corner' },
+            ],
+          },
+          {
+            name: 'Strawberry',
+            bg: '#F2AFC0',
+            sheet:
+              'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261117_055135_cbfb5a8d-c52b-4358-a6ee-d941c6c42285.png',
+            items: [
+              [226, 88, 594, 887],
+              [1190, 216, 561, 653],
+              [257, 1168, 604, 662],
+              [1240, 1169, 632, 686],
+            ],
+            bottle: { x: 512, y: 135, w: 386 },
+            pieces: [
+              { item: 1, x: 372, y: 142, w: 128, rot: 0, mirror: false, layer: 'fruit' },
+              { item: 2, x: 955, y: 225, w: 117, rot: 20, mirror: false, layer: 'fruit' },
+              { item: 3, x: 290, y: 455, w: 140, rot: -10, mirror: false, layer: 'fruit' },
+              { item: 3, x: 1250, y: 432, w: 135, rot: 15, mirror: false, layer: 'fruit' },
+              { item: 2, x: 962, y: 558, w: 146, rot: -15, mirror: false, layer: 'fruit' },
+              { item: 1, x: -10, y: 555, w: 245, rot: 0, mirror: false, layer: 'corner' },
+              { item: 1, x: 1285, y: 35, w: 200, rot: 20, mirror: false, layer: 'corner' },
+            ],
+          },
+        ];
+
+        const SHADOWS = [
+          { cx: 345, cy: 650, w: 170, h: 24 },
+          { cx: 720, cy: 708, w: 320, h: 30 },
+          { cx: 1318, cy: 638, w: 160, h: 22 },
+          { cx: 1045, cy: 760, w: 150, h: 22 },
+        ];
+
+        const LAYER_FACTORS = {
+          word: 0.4,
+          shadow: 0.3,
+          bottle: 0.15,
+          fruit: 0.55,
+          corner: 0.75,
+        };
+
+        const COVER_TABLE = [
+          [0, 0],
+          [0.031, 0.006],
+          [0.134, 0.012],
+          [0.206, 0.023],
+          [0.278, 0.047],
+          [0.34, 0.07],
+          [0.412, 0.105],
+          [0.485, 0.158],
+          [0.546, 0.246],
+          [0.583, 0.55],
+          [0.62, 0.825],
+          [0.69, 0.9],
+          [0.79, 0.94],
+          [0.85, 0.956],
+          [0.93, 0.975],
+          [1, 1],
+        ];
+
+        const TRANSITION_MS = 970;
+        const AUTOPLAY_MS = 2600;
+        const INTERACTION_PAUSE_MS = 6000;
+        const OPENING_EASE = 'cubic-bezier(0.22, 0.8, 0.3, 1)';
+
+        const root = document.documentElement;
+        const stage = document.getElementById('stage');
+        const tabs = Array.from(document.querySelectorAll('.tab'));
+        const underline = document.getElementById('tab-underline');
+        const prevBtn = document.getElementById('ui-prev');
+        const nextBtn = document.getElementById('ui-next');
+
+        const uiReveals = [
+          { el: document.getElementById('ui-logo'), delay: 250 },
+          { el: document.getElementById('ui-tabs'), delay: 330 },
+          { el: document.getElementById('ui-account'), delay: 410 },
+          { el: prevBtn, delay: 490 },
+          { el: document.getElementById('ui-shop'), delay: 570 },
+          { el: nextBtn, delay: 650 },
+        ];
+
+        const reducedMotionMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const isReducedMotion = () => reducedMotionMQ.matches;
+
+        const measureCanvas = document.createElement('canvas');
+        const measureCtx = measureCanvas.getContext('2d');
+
+        let currentIndex = 0;
+        let isTransitioning = false;
+        let lastInteraction = 0;
+        let currentU = 1;
+        let isMobile = false;
+        let openingFinished = false;
+        let openingCleanupTimer = null;
+
+        function proxyUrl(orig) {
+          return PROXY_PREFIX + encodeURIComponent(orig);
+        }
+
+        function applyCrop(el, url, box, targetW) {
+          const [bx, by, bw, bh] = box;
+          const s = targetW / bw;
+          const bgSize = (SHEET_SIZE * s).toFixed(4);
+          const bgX = (-bx * s).toFixed(4);
+          const bgY = (-by * s).toFixed(4);
+          el.style.backgroundImage = `url("${url}")`;
+          el.style.backgroundSize = `calc(${bgSize} * var(--u)) calc(${bgSize} * var(--u))`;
+          el.style.backgroundPosition = `calc(${bgX} * var(--u)) calc(${bgY} * var(--u))`;
+          return bh * s;
+        }
+
+        // Preload all 4 sheets immediately
+        const proxySheets = FLAVOURS.map((f) => {
+          const url = proxyUrl(f.sheet);
+          const img = new Image();
+          img.decoding = 'async';
+          img.src = url;
+          return url;
+        });
+
+        // Build slide DOM
+        const slideRefs = FLAVOURS.map((flavour, index) => {
+          const url = proxySheets[index];
+
+          const section = document.createElement('section');
+          section.className = 'slide' + (index === 0 ? ' is-visible' : '');
+          section.style.backgroundColor = flavour.bg;
+          section.style.zIndex = index === 0 ? '2' : '0';
+          section.setAttribute('aria-label', flavour.name);
+          section.setAttribute('aria-hidden', index === 0 ? 'false' : 'true');
+
+          const frame = document.createElement('div');
+          frame.className = 'frame';
+
+          const layerWord = document.createElement('div');
+          layerWord.className = 'layer layer-word';
+          const wordEl = document.createElement('div');
+          wordEl.className = 'word';
+          wordEl.textContent = flavour.name;
+          layerWord.appendChild(wordEl);
+
+          const layerShadow = document.createElement('div');
+          layerShadow.className = 'layer layer-shadow';
+          SHADOWS.forEach((sh) => {
+            const el = document.createElement('div');
+            el.className = 'floor-shadow';
+            el.style.left = `calc(${sh.cx - sh.w / 2} * var(--u))`;
+            el.style.top = `calc(${sh.cy - sh.h / 2} * var(--u))`;
+            el.style.width = `calc(${sh.w} * var(--u))`;
+            el.style.height = `calc(${sh.h} * var(--u))`;
+            layerShadow.appendChild(el);
+          });
+
+          const layerBottle = document.createElement('div');
+          layerBottle.className = 'layer layer-bottle';
+          const bottleEl = document.createElement('div');
+          bottleEl.className = 'bottle';
+          const bottleH = applyCrop(bottleEl, url, flavour.items[0], flavour.bottle.w);
+          bottleEl.style.left = `calc(${flavour.bottle.x} * var(--u))`;
+          bottleEl.style.top = `calc(${flavour.bottle.y} * var(--u))`;
+          bottleEl.style.width = `calc(${flavour.bottle.w} * var(--u))`;
+          bottleEl.style.height = `calc(${bottleH.toFixed(4)} * var(--u))`;
+          layerBottle.appendChild(bottleEl);
+
+          const layerFruit = document.createElement('div');
+          layerFruit.className = 'layer layer-fruit';
+
+          const layerCorner = document.createElement('div');
+          layerCorner.className = 'layer layer-corner';
+
+          flavour.pieces.forEach((p) => {
+            const outer = document.createElement('div');
+            outer.className = 'piece';
+            if (p.mirror) outer.classList.add('is-mirrored');
+            if (p.layer === 'corner') outer.classList.add('is-corner');
+
+            const inner = document.createElement('div');
+            inner.className = 'piece-inner';
+            const pieceH = applyCrop(inner, url, flavour.items[p.item], p.w);
+
+            outer.style.left = `calc(${p.x} * var(--u))`;
+            outer.style.top = `calc(${p.y} * var(--u))`;
+            outer.style.width = `calc(${p.w} * var(--u))`;
+            outer.style.height = `calc(${pieceH.toFixed(4)} * var(--u))`;
+
+            const dur = (3.2 + Math.random() * 1.8).toFixed(3);
+            const delay = (-Math.random() * 4).toFixed(3);
+            inner.style.setProperty('--rot', `${p.rot}deg`);
+            inner.style.setProperty('--rot-a', `${p.rot - 3}deg`);
+            inner.style.setProperty('--rot-b', `${p.rot + 3}deg`);
+            inner.style.animationDuration = `${dur}s`;
+            inner.style.animationDelay = `${delay}s`;
+
+            outer.appendChild(inner);
+            (p.layer === 'corner' ? layerCorner : layerFruit).appendChild(outer);
+          });
+
+          frame.appendChild(layerWord);
+          frame.appendChild(layerShadow);
+          frame.appendChild(layerBottle);
+          frame.appendChild(layerFruit);
+          frame.appendChild(layerCorner);
+          section.appendChild(frame);
+          stage.appendChild(section);
+
+          return {
+            section,
+            frame,
+            wordEl,
+            layers: {
+              word: layerWord,
+              shadow: layerShadow,
+              bottle: layerBottle,
+              fruit: layerFruit,
+              corner: layerCorner,
+            },
+          };
+        });
+
+        function measureWordBase100(word) {
+          measureCtx.font = '700 100px Poppins, system-ui, sans-serif';
+          if ('letterSpacing' in measureCtx) {
+            measureCtx.letterSpacing = '0px';
+          }
+          const m = measureCtx.measureText(word);
+          if (
+            typeof m.actualBoundingBoxLeft === 'number' &&
+            typeof m.actualBoundingBoxRight === 'number'
+          ) {
+            return m.actualBoundingBoxLeft + m.actualBoundingBoxRight;
+          }
+          return m.width;
+        }
+
+        function layoutWords(vw, u, mobile) {
+          const visWidth = mobile ? Math.min(1440, vw / u) * 0.92 : 1400;
+
+          FLAVOURS.forEach((flavour, i) => {
+            const word = flavour.name;
+            const base100 = measureWordBase100(word);
+            const gaps = Math.max(0, word.length - 1);
+
+            const ink100Default = base100 + gaps * 0.005 * 100;
+            const inkAt445 = (ink100Default / 100) * 445;
+
+            const isLongWord = inkAt445 > 1330;
+            const ls = isLongWord ? -0.035 : 0.005;
+            const ink100 = base100 + gaps * ls * 100;
+
+            let fontSize;
+            if (mobile) {
+              fontSize = Math.min(445, (visWidth * 100) / ink100);
+            } else if (isLongWord) {
+              fontSize = Math.min(445, (1400 * 100) / ink100);
+            } else {
+              fontSize = 445;
+            }
+
+            const baseline = 403.5 + (0.698 * fontSize) / 2;
+            const top = baseline - 0.85 * fontSize;
+
+            const wordEl = slideRefs[i].wordEl;
+            wordEl.style.fontSize = `calc(${fontSize.toFixed(4)} * var(--u))`;
+            wordEl.style.letterSpacing = `${ls}em`;
+            wordEl.style.top = `calc(${top.toFixed(4)} * var(--u))`;
+          });
+        }
+
+        function positionUnderline(index, immediate) {
+          const activeTab = tabs[index];
+          if (!activeTab) return;
+          if (immediate || isReducedMotion()) {
+            underline.classList.add('no-transition');
+          } else {
+            underline.classList.remove('no-transition');
+          }
+          underline.style.width = `${activeTab.offsetWidth}px`;
+          underline.style.transform = `translateX(${activeTab.offsetLeft}px)`;
+          if (immediate && !isReducedMotion()) {
+            // Force reflow so future transitions animate smoothly
+            void underline.offsetWidth;
+            underline.classList.remove('no-transition');
+          }
+        }
+
+        function layout(immediateUnderline = true) {
+          const vw = window.innerWidth;
+          const vh = window.innerHeight;
+          isMobile = vw <= 820 || vh > vw;
+
+          root.classList.toggle('is-mobile', isMobile);
+
+          if (isMobile) {
+            currentU = Math.max(0.05, Math.min(vw / 640, Math.max(80, vh - 200) / 620));
+            root.style.setProperty('--fy', '8px');
+          } else {
+            currentU = Math.min(vw / 1440, vh / 900);
+            root.style.setProperty('--fy', '0px');
+          }
+
+          root.style.setProperty('--u', `${currentU}px`);
+          layoutWords(vw, currentU, isMobile);
+          positionUnderline(currentIndex, immediateUnderline);
+        }
+
+        function cover(t) {
+          if (t <= 0) return 0;
+          if (t >= 1) return 1;
+          for (let i = 0; i < COVER_TABLE.length - 1; i++) {
+            const [t0, c0] = COVER_TABLE[i];
+            const [t1, c1] = COVER_TABLE[i + 1];
+            if (t >= t0 && t <= t1) {
+              const k = (t - t0) / (t1 - t0);
+              const s = k * k * (3 - 2 * k);
+              return c0 + (c1 - c0) * s;
+            }
+          }
+          return 1;
+        }
+
+        function clearLayerStyles(slideRef) {
+          slideRef.section.style.clipPath = '';
+          Object.values(slideRef.layers).forEach((layer) => {
+            layer.style.transition = '';
+            layer.style.transform = '';
+          });
+        }
+
+        function finishOpeningImmediately() {
+          if (openingFinished) return;
+          openingFinished = true;
+          if (openingCleanupTimer) {
+            clearTimeout(openingCleanupTimer);
+            openingCleanupTimer = null;
+          }
+          clearLayerStyles(slideRefs[0]);
+          uiReveals.forEach(({ el }) => {
+            el.style.transition = '';
+            el.classList.remove('is-hidden');
+          });
+        }
+
+        function setActiveTab(index, immediateUnderline) {
+          tabs.forEach((tab, i) => {
+            if (i === index) {
+              tab.setAttribute('aria-current', 'true');
+            } else {
+              tab.removeAttribute('aria-current');
+            }
+          });
+          positionUnderline(index, immediateUnderline);
+        }
+
+        function goTo(targetIndex, dir, fromUser) {
+          if (fromUser) {
+            lastInteraction = Date.now();
+          }
+          if (isTransitioning || targetIndex === currentIndex) return;
+
+          if (!openingFinished) {
+            finishOpeningImmediately();
+          }
+
+          const fromRef = slideRefs[currentIndex];
+          const toRef = slideRefs[targetIndex];
+
+          setActiveTab(targetIndex, isReducedMotion());
+
+          if (isReducedMotion()) {
+            fromRef.section.classList.remove('is-visible');
+            fromRef.section.style.zIndex = '0';
+            fromRef.section.setAttribute('aria-hidden', 'true');
+            clearLayerStyles(fromRef);
+
+            toRef.section.classList.add('is-visible');
+            toRef.section.style.zIndex = '2';
+            toRef.section.setAttribute('aria-hidden', 'false');
+            clearLayerStyles(toRef);
+
+            document.body.style.backgroundColor = FLAVOURS[targetIndex].bg;
+            currentIndex = targetIndex;
+            return;
+          }
+
+          isTransitioning = true;
+
+          const frameW = 1440 * currentU;
+
+          // Prepare incoming slide B under A at z-index 1
+          clearLayerStyles(fromRef);
+          clearLayerStyles(toRef);
+          fromRef.section.style.zIndex = '2';
+          toRef.section.style.zIndex = '1';
+          toRef.section.classList.add('is-visible');
+          toRef.section.setAttribute('aria-hidden', 'false');
+
+          // Initial parallax offsets for B (k = 0)
+          Object.keys(LAYER_FACTORS).forEach((key) => {
+            const offset = dir * LAYER_FACTORS[key] * frameW;
+            toRef.layers[key].style.transform = `translate3d(${offset}px, 0, 0)`;
+          });
+
+          const startTime = performance.now();
+
+          function tick(now) {
+            const elapsed = Math.max(0, now - startTime);
+            const t = elapsed / TRANSITION_MS;
+            const c = cover(Math.min(1, t));
+            const liveFrameW = 1440 * currentU;
+
+            // Clip slide A
+            const pct = (c * 100).toFixed(4);
+            fromRef.section.style.clipPath =
+              dir > 0 ? `inset(0 ${pct}% 0 0)` : `inset(0 0 0 ${pct}%)`;
+
+            // Drift all five layers of A away
+            const driftX = -dir * c * 0.14 * liveFrameW;
+            Object.values(fromRef.layers).forEach((layer) => {
+              layer.style.transform = `translate3d(${driftX}px, 0, 0)`;
+            });
+
+            // Arrive B with parallax
+            const raw = Math.max(0, Math.min(1, (t - 0.5) / 0.42));
+            const k = raw * (2 - raw); // easeOutQuad
+
+            Object.keys(LAYER_FACTORS).forEach((key) => {
+              const offset = dir * (1 - k) * LAYER_FACTORS[key] * liveFrameW;
+              toRef.layers[key].style.transform = `translate3d(${offset}px, 0, 0)`;
+            });
+
+            if (t < 1 || k < 1) {
+              requestAnimationFrame(tick);
+            } else {
+              // Finish transition
+              clearLayerStyles(fromRef);
+              clearLayerStyles(toRef);
+
+              slideRefs.forEach((ref, i) => {
+                if (i === targetIndex) {
+                  ref.section.classList.add('is-visible');
+                  ref.section.style.zIndex = '2';
+                  ref.section.setAttribute('aria-hidden', 'false');
+                } else {
+                  ref.section.classList.remove('is-visible');
+                  ref.section.style.zIndex = '0';
+                  ref.section.setAttribute('aria-hidden', 'true');
+                }
+              });
+
+              document.body.style.backgroundColor = FLAVOURS[targetIndex].bg;
+              currentIndex = targetIndex;
+              isTransitioning = false;
+            }
+          }
+
+          requestAnimationFrame(tick);
+        }
+
+        function goNext(fromUser) {
+          goTo((currentIndex + 1) % FLAVOURS.length, 1, fromUser);
+        }
+
+        function goPrev(fromUser) {
+          goTo((currentIndex + FLAVOURS.length - 1) % FLAVOURS.length, -1, fromUser);
+        }
+
+        // Initial synchronous layout
+        layout(true);
+
+        // Prepare opening sequence initial positions for Berry layers
+        if (!isReducedMotion()) {
+          const initialFrameW = 1440 * currentU;
+          Object.keys(LAYER_FACTORS).forEach((key) => {
+            const offset = LAYER_FACTORS[key] * initialFrameW;
+            slideRefs[0].layers[key].style.transform = `translate3d(${offset}px, 0, 0)`;
+          });
+        } else {
+          finishOpeningImmediately();
+        }
+
+        function runOpeningSequence() {
+          layout(true);
+
+          if (isReducedMotion() || openingFinished) {
+            finishOpeningImmediately();
+            return;
+          }
+
+          // Re-apply initial offset at updated frameW before animating
+          const frameW = 1440 * currentU;
+          Object.keys(LAYER_FACTORS).forEach((key) => {
+            const layer = slideRefs[0].layers[key];
+            layer.style.transition = 'none';
+            layer.style.transform = `translate3d(${LAYER_FACTORS[key] * frameW}px, 0, 0)`;
+          });
+
+          // Force layout flush so transitions trigger cleanly
+          void slideRefs[0].frame.offsetWidth;
+
+          requestAnimationFrame(() => {
+            if (openingFinished) return;
+
+            Object.keys(LAYER_FACTORS).forEach((key) => {
+              const layer = slideRefs[0].layers[key];
+              layer.style.transition = `transform 900ms ${OPENING_EASE} 0ms`;
+              layer.style.transform = 'translate3d(0, 0, 0)';
+            });
+
+            uiReveals.forEach(({ el, delay }) => {
+              el.style.transition = `opacity 1000ms ${OPENING_EASE} ${delay}ms, translate 1000ms ${OPENING_EASE} ${delay}ms`;
+              el.classList.remove('is-hidden');
+            });
+
+            openingCleanupTimer = setTimeout(() => {
+              if (!isTransitioning) {
+                Object.values(slideRefs[0].layers).forEach((layer) => {
+                  layer.style.transition = '';
+                  layer.style.transform = '';
+                });
+              }
+              uiReveals.forEach(({ el }) => {
+                el.style.transition = '';
+              });
+              openingFinished = true;
+            }, 1700);
+          });
+        }
+
+        // 3s failsafe for opening sequence
+        const failsafeTimer = setTimeout(() => {
+          if (!openingFinished) {
+            layout(true);
+            finishOpeningImmediately();
+          }
+        }, 3000);
+
+        if (document.fonts && document.fonts.ready) {
+          Promise.allSettled([
+            document.fonts.load('500 21px Poppins'),
+            document.fonts.load('600 21px Poppins'),
+            document.fonts.load('700 100px Poppins'),
+            document.fonts.load('800 51px "Baloo 2"'),
+            document.fonts.ready,
+          ]).then(() => {
+            if (!openingFinished) {
+              runOpeningSequence();
+            } else {
+              layout(true);
+            }
+          });
+        } else {
+          runOpeningSequence();
+        }
+
+        // Prevent hash navigation jumps on decorative links
+        document.querySelectorAll('.ui a').forEach((link) => {
+          link.addEventListener('click', (e) => {
+            e.preventDefault();
+            lastInteraction = Date.now();
+          });
+        });
+
+        // Tabs click
+        tabs.forEach((tab) => {
+          tab.addEventListener('click', () => {
+            const target = Number(tab.dataset.index);
+            lastInteraction = Date.now();
+            if (target === currentIndex || isTransitioning) return;
+            const dir = target > currentIndex ? 1 : -1;
+            goTo(target, dir, true);
+          });
+        });
+
+        // Arrows click
+        prevBtn.addEventListener('click', () => goPrev(true));
+        nextBtn.addEventListener('click', () => goNext(true));
+
+        // Keyboard arrows
+        window.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            goNext(true);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            goPrev(true);
+          }
+        });
+
+        // Swipe & drag on stage
+        let pointerActive = false;
+        let pointerStartX = 0;
+        let pointerStartY = 0;
+
+        stage.addEventListener('pointerdown', (e) => {
+          pointerActive = true;
+          pointerStartX = e.clientX;
+          pointerStartY = e.clientY;
+        });
+
+        window.addEventListener('pointerup', (e) => {
+          if (!pointerActive) return;
+          pointerActive = false;
+          const dx = e.clientX - pointerStartX;
+          const dy = e.clientY - pointerStartY;
+          if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+            if (dx < 0) {
+              goNext(true);
+            } else {
+              goPrev(true);
+            }
+          }
+        });
+
+        window.addEventListener('pointercancel', () => {
+          pointerActive = false;
+        });
+
+        // Resize handling
+        window.addEventListener('resize', () => {
+          layout(true);
+        });
+
+        // Autoplay every 2600 ms
+        setInterval(() => {
+          if (document.hidden || isTransitioning) return;
+          if (Date.now() - lastInteraction < INTERACTION_PAUSE_MS) return;
+          goNext(false);
+        }, AUTOPLAY_MS);
+
+        // Keep failsafe timer referenced
+        void failsafeTimer;
+      })();
+    </script>
+  </body>
+</html>

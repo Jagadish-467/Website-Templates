@@ -135,7 +135,16 @@ A growing collection of interactive web and 3D UI templates — each self-contai
       <br />
       <sub>Wild — Travel Hero</sub>
     </td>
-    <td colspan="2"></td>
+    <td align="center" width="33%">
+      <a href="./hero-slider-template">
+        <img src="./hero-slider-template/screenshots/preview.png" alt="Blendy — Real Fruit Smoothies" width="100%" />
+        <br />
+        <strong>hero-slider-template</strong>
+      </a>
+      <br />
+      <sub>Blendy — Real Fruit Smoothies</sub>
+    </td>
+    <td></td>
   </tr>
 </table>
 
@@ -158,6 +167,7 @@ A growing collection of interactive web and 3D UI templates — each self-contai
 | [reel-template](./reel-template) | **Reelmark**: Short-form reel showcase landing page | React 19, Vite, Tailwind CSS v4, Motion | [Live ↗](https://3dweb-templates.vercel.app/reel-template/) |
 | [tv-template](./tv-template) | **offline**: Retro TV / digital detox interactive experience | React 19, Vite, Tailwind CSS v4, Motion | [Live ↗](https://3dweb-templates.vercel.app/tv-template/) |
 | [wild-template](./wild-template) | **Wild — Travel Hero**: Travel & adventure hero template | React 19, Vite, Tailwind CSS v4, Motion | [Live ↗](https://3dweb-templates.vercel.app/wild-template/) |
+| [hero-slider-template](./hero-slider-template) | **Blendy — Real Fruit Smoothies**: Interactive hero slider experience | React 19, Vite, Tailwind CSS v4, Motion | [Live ↗](https://3dweb-templates.vercel.app/hero-slider-template/) |
 
 ---
 
