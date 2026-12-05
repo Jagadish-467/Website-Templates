@@ -29,7 +29,7 @@ body {
   color: var(--ink);
   font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body.locked {
@@ -723,7 +723,7 @@ html.pale .in-num {
 
 #inFront .in-head {
   position: absolute;
-  left: 40px;
+  left: 92px;
   top: 300px;
   margin: 0;
   font-family: "Archivo Black", sans-serif;
@@ -733,7 +733,7 @@ html.pale .in-num {
   text-transform: uppercase;
   color: var(--cream);
   white-space: pre-line;
-  max-width: 560px;
+  max-width: 520px;
   will-change: translate, opacity;
   transition: color 250ms ease;
 }
@@ -830,7 +830,7 @@ html.pale .in-cap {
 #shop {
   position: relative;
   background: var(--cream);
-  padding: calc(96 * var(--w)) calc(39 * var(--w)) calc(80 * var(--w));
+  padding: calc(96 * var(--w)) calc(39 * var(--w)) calc(80 * var(--w)) max(78px, calc(78 * var(--w)));
   color: var(--ink);
 }
 
@@ -978,13 +978,13 @@ html.gl .card.live .pk {
   color: var(--cream);
   min-height: 100svh;
   overflow: hidden;
-  padding: max(calc(92 * var(--w)), calc((100vh - 540 * var(--w)) / 2)) calc(50 * var(--w)) calc(100 * var(--w));
+  padding: max(calc(92 * var(--w)), calc((100vh - 540 * var(--w)) / 2)) calc(50 * var(--w)) calc(100 * var(--w)) max(84px, calc(84 * var(--w)));
 }
 
 .builder-left {
   position: relative;
   z-index: 2;
-  max-width: calc(660 * var(--w));
+  max-width: calc(640 * var(--w));
 }
 
 .builder-head {
@@ -1013,7 +1013,7 @@ html.gl .card.live .pk {
 
 .glow-stage {
   position: absolute;
-  left: calc(690 * var(--w));
+  left: calc(668 * var(--w));
   top: calc(-80 * var(--w));
   width: calc(600 * var(--w));
   height: calc(600 * var(--w));
@@ -1096,7 +1096,8 @@ html.gl .card.live .pk {
 
 .thumbs {
   display: flex;
-  gap: calc(24 * var(--w));
+  align-items: stretch;
+  gap: calc(20 * var(--w));
   margin-top: calc(36 * var(--w));
 }
 
@@ -1104,6 +1105,7 @@ html.gl .card.live .pk {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: flex-start;
   gap: calc(10 * var(--w));
   background: none;
   border: none;
@@ -1122,6 +1124,7 @@ html.gl .card.live .pk {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   transition: transform 220ms var(--ease);
 }
 
@@ -1135,11 +1138,16 @@ html.gl .card.live .pk {
   font-size: calc(11 * var(--w));
   text-transform: uppercase;
   text-align: center;
-  line-height: 1.2;
+  line-height: 1.25;
   letter-spacing: 0.02em;
+  min-height: 2.6em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .thumb-ring {
+  margin-top: auto;
   width: max(20px, calc(24 * var(--w)));
   height: max(20px, calc(24 * var(--w)));
   border-radius: 50%;
@@ -1147,6 +1155,7 @@ html.gl .card.live .pk {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
   font-family: "DM Mono", monospace;
   font-size: max(10px, calc(11 * var(--w)));
   font-weight: 500;
@@ -1203,15 +1212,15 @@ html.gl .card.live .pk {
 /* ==================== LEFT-SIDE BRAND SWITCHER DOCK (z 120) ==================== */
 .brand-dock {
   position: fixed;
-  left: 16px;
+  left: 12px;
   top: 50%;
   transform: translateY(-50%);
   z-index: 120;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
-  padding: 10px 8px;
+  gap: 7px;
+  padding: 9px 7px;
   border-radius: 999px;
   background: rgba(20, 18, 24, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -1221,8 +1230,8 @@ html.gl .card.live .pk {
 
 .dock-item {
   position: relative;
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   border: 2px solid transparent;
   background: rgba(255, 255, 255, 0.08);
@@ -1246,8 +1255,8 @@ html.gl .card.live .pk {
 }
 
 .dock-item svg {
-  width: 30px;
-  height: 30px;
+  width: 26px;
+  height: 26px;
   display: block;
 }
 

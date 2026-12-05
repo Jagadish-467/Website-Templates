@@ -349,12 +349,17 @@ export const ShowcaseExperience: React.FC<ShowcaseExperienceProps> = ({
       onSwap?: () => void
     ) => {
       if (!el) return;
+      const prevTimer = Number(el.dataset.cfTimer || 0);
+      if (prevTimer) window.clearTimeout(prevTimer);
+      el.getAnimations().forEach((a) => a.cancel());
+
       if (reducedMotion) {
         el.textContent = newText;
         onSwap?.();
         return;
       }
-      el.animate(
+
+      const outAnim = el.animate(
         [
           { translate: '0 0', opacity: 1 },
           { translate: '0 -10px', opacity: 0 },
@@ -365,10 +370,13 @@ export const ShowcaseExperience: React.FC<ShowcaseExperienceProps> = ({
           fill: 'forwards',
         }
       );
-      window.setTimeout(() => {
+
+      const timer = window.setTimeout(() => {
+        delete el.dataset.cfTimer;
+        outAnim.cancel();
         el.textContent = newText;
         onSwap?.();
-        el.animate(
+        const inAnim = el.animate(
           [
             { translate: '0 14px', opacity: 0 },
             { translate: '0 0', opacity: 1 },
@@ -376,10 +384,13 @@ export const ShowcaseExperience: React.FC<ShowcaseExperienceProps> = ({
           {
             duration: inDur,
             easing: 'cubic-bezier(.22,1,.36,1)',
-            fill: 'forwards',
           }
         );
+        inAnim.onfinish = () => {
+          inAnim.cancel();
+        };
       }, swapDelay);
+      el.dataset.cfTimer = String(timer);
     },
     [reducedMotion]
   );
@@ -1323,7 +1334,7 @@ export const ShowcaseExperience: React.FC<ShowcaseExperienceProps> = ({
           ry: nearestTurn + st.liveTilt.x * 14,
           rx: -st.liveTilt.y * 14,
           z: 30,
-          op: pkRect && pkRect.bottom > -200 && pkRect.top < vh + 200 ? 1 : 0,
+          op: pkRect && pkRect.bottom > -180 ? 1 : 0,
           sx: pokeSx,
           sy: pokeSy,
           shadow: 0.7,
