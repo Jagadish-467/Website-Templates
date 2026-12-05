@@ -1,0 +1,6 @@
+{
+  "name": "Tidewell — Tides in Motion",
+  "description": "Single-file coastal motion studio scroll-story landing page for Tidewell.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

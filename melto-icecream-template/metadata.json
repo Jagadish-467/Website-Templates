@@ -1,0 +1,8 @@
+{
+  "name": "3D Pack Showcase — Melto, Stride, Sudly, Woofle & Dewbi",
+  "description": "Interactive 3D pack landing experience across five brands (Melto, Stride, Sudly, Woofle, Dewbi) with a left-side switcher dock, real-time WebGL packs, pinned flip storytelling, ingredient storm, and 3-pack builder.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -164,7 +164,24 @@ A growing collection of interactive web and 3D UI templates — each self-contai
       <br />
       <sub>Mossline — Floating Moss Island Scroll</sub>
     </td>
-    <td colspan="2"></td>
+    <td align="center" width="33%">
+      <a href="./melto-icecream-template">
+        <img src="./melto-icecream-template/screenshots/preview.png" alt="Melto — Wrapped Ice Cream Cones" width="100%" />
+        <br />
+        <strong>melto-icecream-template</strong>
+      </a>
+      <br />
+      <sub>Melto — 3D Travelling Ice Cream Cone</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="./tidewell-template">
+        <img src="./tidewell-template/screenshots/preview.png" alt="Tidewell — Tides in Motion" width="100%" />
+        <br />
+        <strong>tidewell-template</strong>
+      </a>
+      <br />
+      <sub>Tidewell — Tides in Motion</sub>
+    </td>
   </tr>
 </table>
 
@@ -190,6 +207,8 @@ A growing collection of interactive web and 3D UI templates — each self-contai
 | [blendy-template](./blendy-template) | **Blendy — Real Fruit Smoothies**: Interactive flavour-slider hero | React 19, Vite, Tailwind CSS v4, Motion | [Live ↗](https://3dweb-templates.vercel.app/blendy-template/) |
 | [tinytrails-404-template](./tinytrails-404-template) | **TinyTrails — Animated 404 Page**: Full-screen 404 with video & dynamic scale | React 19, Vite, Tailwind CSS v4, Lucide React | [Live ↗](https://3dweb-templates.vercel.app/tinytrails-404-template/) |
 | [mossline-template](./mossline-template) | **Mossline — Measure the Living Planet**: Floating moss island scroll fly-in | React 19, Vite, Tailwind CSS v4, Canvas/Video Scrubbing | [Live ↗](https://3dweb-templates.vercel.app/mossline-template/) |
+| [melto-icecream-template](./melto-icecream-template) | **Melto — Wrapped Ice Cream Cones**: Travelling 3D cone pack, storm & 3-pack builder | React 19, Vite, Tailwind CSS v4, Three.js | [Live ↗](https://3dweb-templates.vercel.app/melto-icecream-template/) |
+| [tidewell-template](./tidewell-template) | **Tidewell — Tides in Motion**: Ocean & tide-inspired interactive experience | React 19, Vite, Tailwind CSS v4, Motion | [Live ↗](https://3dweb-templates.vercel.app/tidewell-template/) |
 
 ---
 
