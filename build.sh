@@ -11,7 +11,7 @@ for dir in *-template; do
     (
       cd "$dir"
       if [ ! -d "node_modules" ]; then
-        npm install --no-audit --no-fund
+        npm install --legacy-peer-deps --no-audit --no-fund
       fi
       npx vite build --base="/$dir/"
     )
