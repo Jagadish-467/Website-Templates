@@ -154,6 +154,18 @@ A growing collection of interactive web and 3D UI templates — each self-contai
       <sub>TinyTrails — Animated 404 Page</sub>
     </td>
   </tr>
+  <tr>
+    <td align="center" width="33%">
+      <a href="./mossline-template">
+        <img src="./mossline-template/screenshots/preview.png" alt="Mossline — Measure the Living Planet" width="100%" />
+        <br />
+        <strong>mossline-template</strong>
+      </a>
+      <br />
+      <sub>Mossline — Floating Moss Island Scroll</sub>
+    </td>
+    <td colspan="2"></td>
+  </tr>
 </table>
 
 ---
@@ -177,6 +189,7 @@ A growing collection of interactive web and 3D UI templates — each self-contai
 | [wild-template](./wild-template) | **Wild — Travel Hero**: Travel & adventure hero template | React 19, Vite, Tailwind CSS v4, Motion | [Live ↗](https://3dweb-templates.vercel.app/wild-template/) |
 | [blendy-template](./blendy-template) | **Blendy — Real Fruit Smoothies**: Interactive flavour-slider hero | React 19, Vite, Tailwind CSS v4, Motion | [Live ↗](https://3dweb-templates.vercel.app/blendy-template/) |
 | [tinytrails-404-template](./tinytrails-404-template) | **TinyTrails — Animated 404 Page**: Full-screen 404 with video & dynamic scale | React 19, Vite, Tailwind CSS v4, Lucide React | [Live ↗](https://3dweb-templates.vercel.app/tinytrails-404-template/) |
+| [mossline-template](./mossline-template) | **Mossline — Measure the Living Planet**: Floating moss island scroll fly-in | React 19, Vite, Tailwind CSS v4, Canvas/Video Scrubbing | [Live ↗](https://3dweb-templates.vercel.app/mossline-template/) |
 
 ---
 
