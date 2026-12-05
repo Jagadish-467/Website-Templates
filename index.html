@@ -1339,13 +1339,13 @@
         <span>3DWeb</span>
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
-        <a class="nav-link" href="#stage" data-cursor="Stage">3D Reel</a>
-        <a class="nav-link" href="#catalog" data-cursor="Index">Archive (18)</a>
+        <a class="nav-link" href="#reel" data-scroll="reel" data-cursor="Reel">3D Reel</a>
+        <a class="nav-link" href="#catalog" data-scroll="catalog" data-cursor="Index">Archive (18)</a>
         <a class="nav-link" href="https://github.com/Jagadish-467/Website-Templates" target="_blank" rel="noreferrer" data-cursor="GitHub">GitHub ↗</a>
       </nav>
       <div class="nav-actions">
         <button class="btn-pill" id="randomBtn" type="button" data-cursor="Roll">Surprise Me</button>
-        <a class="btn-pill btn-pill--solid" href="#catalog" data-cursor="Browse">Browse Index</a>
+        <a class="btn-pill btn-pill--solid" href="#catalog" data-scroll="catalog" data-cursor="Browse">Browse Index</a>
       </div>
     </header>
 
@@ -1363,18 +1363,18 @@
           switch viewports, or grab any template with one command.
         </p>
         <div class="hero-actions">
-          <a class="btn-pill btn-pill--solid btn-pill--lg" href="#stage" data-cursor="Enter">Explore 3D Reel</a>
+          <a class="btn-pill btn-pill--solid btn-pill--lg" href="#reel" data-scroll="reel" data-cursor="Enter">Explore 3D Reel</a>
           <button class="btn-pill btn-pill--lg" id="heroSurpriseBtn" type="button" data-cursor="Launch">Launch Random ↗</button>
         </div>
       </div>
 
       <div class="hero-bottom">
         <span>Three.js · WebGL2 · Motion · HLS</span>
-        <a class="scroll-cue" href="#stage" data-cursor="Scroll">Scroll to Explore ↓</a>
+        <a class="scroll-cue" href="#reel" data-scroll="reel" data-cursor="Scroll">Scroll to Explore ↓</a>
       </div>
     </section>
 
-    <section class="stage-section" id="stage" aria-label="3D featured coverflow">
+    <section class="stage-section" id="reel" aria-label="3D featured coverflow">
       <div class="section-header">
         <div>
           <div class="section-kicker">Featured Reel</div>
@@ -1430,7 +1430,7 @@
         <div>
           Clone any folder with <code>npx degit Jagadish-467/Website-Templates/&lt;folder&gt;</code> ·
           <a href="https://github.com/Jagadish-467/Website-Templates" target="_blank" rel="noreferrer">GitHub ↗</a> ·
-          <a href="#top">Back to top ↑</a>
+          <a href="#top" data-scroll="top">Back to top ↑</a>
         </div>
       </footer>
     </div>
@@ -1700,6 +1700,34 @@
         updateCoverflow();
       });
 
+      // Touch / pointer swipe on 3D coverflow
+      (() => {
+        const vp = document.getElementById("cfViewport");
+        let startX = null;
+        vp.addEventListener("pointerdown", (e) => { startX = e.clientX; });
+        vp.addEventListener("pointerup", (e) => {
+          if (startX === null) return;
+          const dx = e.clientX - startX;
+          startX = null;
+          if (Math.abs(dx) > 48) {
+            cfIndex = (cfIndex + (dx < 0 ? 1 : -1) + FEATURED.length) % FEATURED.length;
+            updateCoverflow();
+          }
+        });
+      })();
+
+      // Clean smooth scrolling without polluting URL hash
+      document.addEventListener("click", (e) => {
+        const link = e.target.closest("[data-scroll], .brand[href='#top']");
+        if (!link) return;
+        const targetId = link.dataset.scroll || "top";
+        const el = document.getElementById(targetId);
+        if (el) {
+          e.preventDefault();
+          el.scrollIntoView({ behavior: "smooth" });
+        }
+      });
+
       updateCoverflow();
 
       // Catalog Grid / List + Filter + Search
@@ -1948,6 +1976,14 @@
         } else if (e.key === "/" && document.activeElement !== searchInput && !modal.classList.contains("open")) {
           e.preventDefault();
           searchInput.focus();
+        } else if (!modal.classList.contains("open") && document.activeElement !== searchInput) {
+          if (e.key === "ArrowRight") {
+            cfIndex = (cfIndex + 1) % FEATURED.length;
+            updateCoverflow();
+          } else if (e.key === "ArrowLeft") {
+            cfIndex = (cfIndex - 1 + FEATURED.length) % FEATURED.length;
+            updateCoverflow();
+          }
         }
       });
 
