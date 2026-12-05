@@ -3,100 +3,111 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>3DWeb — Curated Interactive Web &amp; 3D Templates</title>
+    <title>3D &amp; Interactive Web Templates — Spatial Showcase</title>
+    <meta
+      name="description"
+      content="18 self-contained 3D, WebGL2, shader, and kinetic motion web templates. Live interactive previews, source code, and recreation prompts."
+    />
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23a78bfa'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2309090f'/%3E%3Cpath d='M32 14L48 23v18L32 50 16 41V23z' fill='none' stroke='url(%23g)' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M32 32l16-9M32 32v18M32 32L16 23' fill='none' stroke='url(%23g)' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' opacity='.85'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f5f5f7'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2307070b'/%3E%3Cpath d='M32 10 L52 21.5 L52 42.5 L32 54 L12 42.5 L12 21.5 Z' fill='none' stroke='url(%23g)' stroke-width='2.5' stroke-linejoin='round'/%3E%3Cpath d='M32 10 L32 32 M32 32 L52 21.5 M32 32 L12 21.5 M32 32 L32 54' fill='none' stroke='url(%23g)' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
     <style>
       :root {
-        --bg: #070709;
-        --surface: #0e0e13;
-        --surface-2: #14141b;
-        --border: rgba(255, 255, 255, 0.08);
-        --border-hover: rgba(255, 255, 255, 0.2);
+        --bg: #060609;
+        --bg-elev: #0d0d13;
+        --surface: rgba(255, 255, 255, 0.032);
+        --surface-strong: rgba(255, 255, 255, 0.06);
+        --border: rgba(255, 255, 255, 0.09);
+        --border-bright: rgba(255, 255, 255, 0.22);
         --text: #f5f5f7;
-        --muted: #8a8a98;
-        --accent: #c4b5fd;
-        --sans: "Inter", system-ui, -apple-system, sans-serif;
-        --serif: "Instrument Serif", Georgia, serif;
-        --mono: "JetBrains Mono", ui-monospace, monospace;
+        --text-muted: #9a9aa6;
+        --text-dim: #5e5e6b;
+        --accent: #a78bfa;
+        --accent-2: #38bdf8;
+        --spot-color: #f59e0b;
+        --ease: cubic-bezier(0.22, 1, 0.36, 1);
       }
 
-      * {
+      *,
+      *::before,
+      *::after {
         box-sizing: border-box;
-        margin: 0;
-        padding: 0;
       }
 
       html {
         scroll-behavior: smooth;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: clip;
       }
 
       body {
-        font-family: var(--sans);
-        background: var(--bg);
-        color: var(--text);
-        -webkit-font-smoothing: antialiased;
+        margin: 0;
         min-height: 100vh;
-        overflow-x: hidden;
+        background: var(--bg);
+        position: relative;
       }
 
       @media (pointer: fine) {
-        body, a, button, input {
-          cursor: none !important;
+        body,
+        a,
+        button,
+        input {
+          cursor: none;
         }
       }
 
-      /* Subtle Dot Matrix & Top Spotlight */
-      .bg-ambient {
+      /* Ambient Interactive Canvas + Subtle Film Grain */
+      #ambientCanvas {
         position: fixed;
         inset: 0;
+        width: 100%;
+        height: 100%;
         z-index: 0;
         pointer-events: none;
-        background:
-          radial-gradient(ellipse 70% 45% at 50% -8%, rgba(167, 139, 250, 0.14), transparent 70%),
-          radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-        background-size: 100% 100%, 28px 28px;
+        opacity: 0.9;
       }
 
-      /* Scroll Progress Hairline */
+      .noise-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        opacity: 0.032;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+
       .scroll-progress {
         position: fixed;
         top: 0;
         left: 0;
-        right: 0;
         height: 2px;
-        z-index: 100;
-        background: linear-gradient(90deg, #a78bfa, #f5f5f7);
-        transform-origin: 0 50%;
-        transform: scaleX(0);
+        width: 0%;
+        background: linear-gradient(90deg, var(--accent), var(--accent-2), #f472b6);
+        z-index: 120;
         pointer-events: none;
+        transition: width 80ms linear;
       }
 
-      /* Custom Minimal Orbit Cursor */
+      /* Custom Kinetic Cursor */
       .cursor {
         position: fixed;
-        top: 0;
-        left: 0;
-        z-index: 150;
+        inset: 0;
         pointer-events: none;
+        z-index: 200;
         opacity: 0;
-        transition: opacity 0.25s ease;
-        display: none;
-      }
-
-      @media (pointer: fine) {
-        .cursor {
-          display: block;
-        }
+        transition: opacity 0.2s ease;
       }
 
       .cursor.is-visible {
@@ -105,389 +116,727 @@
 
       .cursor-dot {
         position: fixed;
-        top: 0;
-        left: 0;
-        width: 6px;
-        height: 6px;
+        width: 7px;
+        height: 7px;
         border-radius: 50%;
         background: #fff;
         transform: translate(-50%, -50%);
-        transition: transform 0.16s ease, opacity 0.16s ease;
+        transition: transform 0.2s var(--ease), opacity 0.2s ease;
+        mix-blend-mode: difference;
       }
 
       .cursor-orbit {
         position: fixed;
-        top: 0;
-        left: 0;
-        width: 30px;
-        height: 30px;
+        width: 34px;
+        height: 34px;
         border-radius: 50%;
         border: 1px solid rgba(255, 255, 255, 0.35);
         transform: translate(-50%, -50%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
         transition:
-          width 0.26s cubic-bezier(0.22, 1, 0.36, 1),
-          height 0.26s cubic-bezier(0.22, 1, 0.36, 1),
-          border-color 0.25s,
-          background 0.25s;
-        display: grid;
-        place-items: center;
+          width 0.28s var(--ease),
+          height 0.28s var(--ease),
+          background 0.28s var(--ease),
+          border-color 0.28s var(--ease);
+        backdrop-filter: blur(2px);
       }
 
       .cursor-label {
-        font-family: var(--mono);
+        font-family: "JetBrains Mono", monospace;
         font-size: 9px;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: #070709;
         font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: #060609;
         opacity: 0;
-        transition: opacity 0.18s;
+        transform: scale(0.8);
+        transition: opacity 0.2s ease, transform 0.2s var(--ease);
+        white-space: nowrap;
       }
 
       .cursor.is-hover .cursor-dot {
         opacity: 0;
-        transform: translate(-50%, -50%) scale(0);
       }
 
       .cursor.is-hover .cursor-orbit {
-        width: 54px;
-        height: 54px;
-        background: rgba(245, 245, 247, 0.92);
-        border-color: transparent;
+        width: 68px;
+        height: 28px;
+        border-radius: 999px;
+        background: #f5f5f7;
+        border-color: #f5f5f7;
       }
 
       .cursor.is-hover .cursor-label {
         opacity: 1;
+        transform: scale(1);
       }
 
-      /* Top Navigation */
-      .nav-wrap {
-        position: sticky;
-        top: 0;
-        z-index: 50;
-        border-bottom: 1px solid var(--border);
-        background: rgba(7, 7, 9, 0.78);
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
-      }
-
-      .nav {
-        max-width: 1360px;
+      /* Layout Shell */
+      .shell {
+        position: relative;
+        z-index: 2;
+        max-width: 1380px;
         margin: 0 auto;
-        padding: 14px 28px;
+        padding: 0 28px;
+      }
+
+      /* Floating Top Navbar */
+      .topbar {
+        position: sticky;
+        top: 16px;
+        z-index: 60;
+        margin: 16px auto 0;
+        max-width: 1324px;
+        padding: 10px 14px 10px 20px;
+        border-radius: 999px;
+        background: rgba(12, 12, 18, 0.68);
+        backdrop-filter: blur(20px) saturate(160%);
+        -webkit-backdrop-filter: blur(20px) saturate(160%);
+        border: 1px solid var(--border);
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 16px;
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
       }
 
       .brand {
         display: inline-flex;
         align-items: center;
         gap: 10px;
-        color: var(--text);
         text-decoration: none;
-        font-weight: 600;
-        font-size: 14.5px;
-        letter-spacing: -0.02em;
+        color: var(--text);
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 14px;
+        letter-spacing: -0.01em;
       }
 
-      .nav-right {
+      .brand-mark {
+        width: 26px;
+        height: 26px;
+        border-radius: 8px;
+        background: linear-gradient(135deg, rgba(167, 139, 250, 0.25), rgba(56, 189, 248, 0.18));
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        display: grid;
+        place-items: center;
+      }
+
+      .brand-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #34d399;
+        box-shadow: 0 0 12px #34d399;
+        animation: pulseDot 2.4s ease-in-out infinite;
+      }
+
+      @keyframes pulseDot {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.45;
+          transform: scale(0.8);
+        }
+      }
+
+      .nav-links {
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: 24px;
       }
 
+      .nav-link {
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 500;
+        transition: color 0.2s ease;
+      }
+
+      .nav-link:hover {
+        color: var(--text);
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      /* Buttons */
       .btn-pill {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
-        padding: 8px 15px;
+        justify-content: center;
+        gap: 7px;
+        height: 36px;
+        padding: 0 16px;
         border-radius: 999px;
         border: 1px solid var(--border);
-        background: rgba(255, 255, 255, 0.03);
+        background: rgba(255, 255, 255, 0.04);
         color: var(--text);
         font-family: inherit;
-        font-size: 12.5px;
+        font-size: 13px;
         font-weight: 500;
         text-decoration: none;
-        transition: background 0.2s, border-color 0.2s, transform 0.2s;
+        transition:
+          transform 0.25s var(--ease),
+          background 0.25s ease,
+          border-color 0.25s ease,
+          box-shadow 0.25s ease;
       }
 
       .btn-pill:hover {
-        background: rgba(255, 255, 255, 0.09);
-        border-color: var(--border-hover);
         transform: translateY(-1px);
+        background: rgba(255, 255, 255, 0.09);
+        border-color: var(--border-bright);
       }
 
       .btn-pill--solid {
-        background: var(--text);
-        color: #070709;
-        border-color: transparent;
+        background: #f5f5f7;
+        color: #060609;
+        border-color: #f5f5f7;
         font-weight: 600;
       }
 
       .btn-pill--solid:hover {
         background: #ffffff;
-        opacity: 0.92;
+        border-color: #ffffff;
+        box-shadow: 0 8px 28px rgba(255, 255, 255, 0.2);
       }
 
-      /* Container */
-      .wrap {
-        position: relative;
-        z-index: 1;
-        max-width: 1360px;
-        margin: 0 auto;
-        padding: 0 28px 96px;
+      .btn-pill--lg {
+        height: 46px;
+        padding: 0 24px;
+        font-size: 14px;
       }
 
-      /* Editorial Hero */
+      /* Hero Section */
       .hero {
-        padding: 72px 0 48px;
+        padding: 72px 0 42px;
         display: grid;
-        grid-template-columns: 1.25fr 0.75fr;
-        gap: 32px;
-        align-items: end;
-        border-bottom: 1px solid var(--border);
-        margin-bottom: 42px;
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+        align-items: center;
+        gap: 56px;
       }
 
-      .eyebrow {
+      .hero-eyebrow {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
-        font-family: var(--mono);
+        gap: 10px;
+        padding: 6px 14px 6px 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--border);
+        font-family: "JetBrains Mono", monospace;
         font-size: 11px;
-        letter-spacing: 0.14em;
+        letter-spacing: 0.06em;
         text-transform: uppercase;
-        color: var(--muted);
-        margin-bottom: 18px;
-        opacity: 0;
-        transform: translateY(10px);
-        animation: rise 0.65s 0.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        color: var(--text-muted);
+        margin-bottom: 24px;
       }
 
-      .eyebrow i {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: #34d399;
-        display: inline-block;
-      }
-
-      h1 {
-        font-size: clamp(40px, 5.6vw, 74px);
-        font-weight: 600;
-        line-height: 1.02;
+      .hero-title {
+        margin: 0;
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: clamp(44px, 5.6vw, 80px);
+        line-height: 0.96;
         letter-spacing: -0.04em;
-        opacity: 0;
-        filter: blur(8px);
-        transform: translateY(18px);
-        animation: titleIn 0.8s 0.12s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       }
 
-      h1 em {
-        font-family: var(--serif);
-        font-style: italic;
+      .hero-title .line {
+        display: block;
+        overflow: hidden;
+      }
+
+      .hero-title .line-inner {
+        display: inline-block;
+        animation: riseUp 0.9s var(--ease) backwards;
+      }
+
+      .hero-title .line:nth-child(2) .line-inner {
+        animation-delay: 0.1s;
+      }
+
+      .hero-title .line:nth-child(3) .line-inner {
+        animation-delay: 0.2s;
+      }
+
+      .hero-title .serif-italic {
+        font-family: "Instrument Serif", Georgia, serif;
         font-weight: 400;
-        color: var(--accent);
-        padding-right: 4px;
+        font-style: italic;
+        font-size: 1.12em;
+        letter-spacing: -0.02em;
+        background: linear-gradient(120deg, #ffffff 10%, #c4b5fd 55%, #7dd3fc 95%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        padding-right: 6px;
       }
 
-      .hero-right {
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
-        opacity: 0;
-        transform: translateY(14px);
-        animation: rise 0.7s 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      @keyframes riseUp {
+        from {
+          opacity: 0;
+          transform: translateY(105%);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
       }
 
       .hero-sub {
-        color: var(--muted);
-        font-size: 15px;
+        margin: 24px 0 32px;
+        max-width: 540px;
+        font-size: 17px;
         line-height: 1.65;
+        color: var(--text-muted);
       }
 
-      .hero-actions {
+      .hero-cta {
         display: flex;
         flex-wrap: wrap;
-        gap: 10px;
-      }
-
-      /* Featured Spotlight */
-      .spotlight {
-        display: grid;
-        grid-template-columns: 1.35fr 1fr;
-        gap: 28px;
         align-items: center;
-        padding: 20px;
-        margin-bottom: 44px;
-        border-radius: 22px;
-        border: 1px solid var(--border);
-        background: var(--surface);
-        transition: border-color 0.3s;
+        gap: 12px;
+        margin-bottom: 36px;
       }
 
-      .spotlight:hover {
-        border-color: var(--border-hover);
+      .hero-metrics {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        max-width: 480px;
+        padding-top: 24px;
+        border-top: 1px solid var(--border);
       }
 
-      .spot-media {
+      .metric-val {
+        font-family: "Syne", sans-serif;
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: -0.03em;
+      }
+
+      .metric-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: var(--text-dim);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-top: 2px;
+      }
+
+      /* Interactive 3D Spatial Deck (Hero Right) */
+      .hero-stage {
         position: relative;
-        aspect-ratio: 16 / 9.5;
-        border-radius: 14px;
+        height: 460px;
+        perspective: 1400px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         overflow: hidden;
-        background: #050507;
-        border: 1px solid var(--border);
       }
 
-      .spot-media img {
+      .stage-glow {
+        position: absolute;
+        width: 420px;
+        height: 420px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(139, 92, 246, 0.28) 0%, rgba(56, 189, 248, 0.12) 45%, transparent 72%);
+        filter: blur(42px);
+        pointer-events: none;
+        transition: background 0.6s ease;
+      }
+
+      .deck {
+        position: relative;
+        width: 100%;
+        max-width: 520px;
+        height: 360px;
+        transform-style: preserve-3d;
+        transition: transform 0.25s var(--ease);
+      }
+
+      .deck-card {
+        position: absolute;
+        inset: 0;
+        border-radius: 22px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: #0e0e14;
+        box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);
+        transition:
+          transform 0.65s var(--ease),
+          opacity 0.55s ease,
+          filter 0.55s ease,
+          border-color 0.3s ease;
+        user-select: none;
+      }
+
+      .deck-card img {
         width: 100%;
         height: 100%;
         object-fit: cover;
         display: block;
-        transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
       }
 
-      .spotlight:hover .spot-media img {
-        transform: scale(1.025);
-      }
-
-      .spot-info {
+      .deck-card-meta {
+        position: absolute;
+        inset: auto 0 0 0;
+        padding: 48px 20px 18px;
+        background: linear-gradient(to top, rgba(6, 6, 9, 0.94) 15%, rgba(6, 6, 9, 0.45) 65%, transparent);
         display: flex;
-        flex-direction: column;
-        gap: 14px;
-        padding: 6px;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 12px;
       }
 
-      .spot-label {
-        font-family: var(--mono);
-        font-size: 11px;
+      .deck-card-tag {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.08em;
         text-transform: uppercase;
-        letter-spacing: 0.14em;
-        color: var(--accent);
+        color: #c4b5fd;
+        margin-bottom: 4px;
+      }
+
+      .deck-card-title {
+        font-family: "Syne", sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .deck-controls {
+        position: absolute;
+        bottom: 6px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: rgba(12, 12, 18, 0.78);
+        border: 1px solid var(--border);
+        backdrop-filter: blur(12px);
+        z-index: 10;
+      }
+
+      .deck-btn {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--text);
+        display: grid;
+        place-items: center;
+        font-size: 13px;
+        transition: background 0.2s ease;
+      }
+
+      .deck-btn:hover {
+        background: rgba(255, 255, 255, 0.14);
+      }
+
+      .deck-counter {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: var(--text-muted);
+        min-width: 44px;
+        text-align: center;
+      }
+
+      /* Kinetic Marquee */
+      .marquee-wrap {
+        margin: 18px 0 56px;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        padding: 14px 0;
+        overflow: hidden;
+        mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+      }
+
+      .marquee-track {
+        display: flex;
+        width: max-content;
+        gap: 32px;
+        animation: marquee 42s linear infinite;
+      }
+
+      .marquee-wrap:hover .marquee-track {
+        animation-play-state: paused;
+      }
+
+      .marquee-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        color: var(--text-muted);
+        text-decoration: none;
+        white-space: nowrap;
+        transition: color 0.2s ease;
+      }
+
+      .marquee-item:hover {
+        color: var(--text);
+      }
+
+      .marquee-sep {
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+
+      @keyframes marquee {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* Featured Spotlight Cinema Banner */
+      .spotlight {
+        position: relative;
+        margin-bottom: 64px;
+        border-radius: 26px;
+        border: 1px solid var(--border);
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
+        padding: 28px;
+        overflow: hidden;
+        transition: border-color 0.3s ease;
+      }
+
+      .spotlight::before {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        border-radius: inherit;
+        background: radial-gradient(650px circle at 82% 50%, color-mix(in srgb, var(--spot-color) 20%, transparent), transparent 65%);
+        pointer-events: none;
+        transition: background 0.6s ease;
+      }
+
+      .spotlight-grid {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+        gap: 36px;
+        align-items: center;
+      }
+
+      .spot-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--spot-color);
+        margin-bottom: 14px;
       }
 
       .spot-title {
-        font-size: clamp(24px, 2.4vw, 32px);
-        font-weight: 600;
+        margin: 0 0 12px;
+        font-family: "Syne", sans-serif;
+        font-size: clamp(26px, 3vw, 38px);
+        font-weight: 700;
+        line-height: 1.08;
         letter-spacing: -0.03em;
-        line-height: 1.15;
       }
 
       .spot-desc {
-        color: var(--muted);
-        font-size: 14.5px;
-        line-height: 1.6;
+        margin: 0 0 22px;
+        font-size: 15px;
+        line-height: 1.65;
+        color: var(--text-muted);
       }
 
-      .spot-foot {
+      .spot-tags {
         display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 26px;
+      }
+
+      .tag {
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.03);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: var(--text-muted);
+      }
+
+      .spot-actions {
+        display: flex;
+        flex-wrap: wrap;
         align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        margin-top: 8px;
+        gap: 10px;
       }
 
       .spot-dots {
         display: flex;
-        gap: 6px;
+        align-items: center;
+        gap: 8px;
+        margin-top: 26px;
       }
 
-      .s-dot {
-        width: 18px;
+      .spot-dot {
         height: 4px;
+        width: 24px;
         border-radius: 999px;
         border: none;
-        background: rgba(255, 255, 255, 0.16);
-        transition: width 0.28s, background 0.28s;
+        padding: 0;
+        background: rgba(255, 255, 255, 0.15);
+        transition: width 0.35s var(--ease), background 0.35s ease;
       }
 
-      .s-dot.active {
-        width: 34px;
-        background: var(--text);
+      .spot-dot.active {
+        width: 48px;
+        background: var(--spot-color);
       }
 
-      /* Filter & Search Bar */
-      .controls {
+      .spot-visual {
+        position: relative;
+        aspect-ratio: 16 / 10;
+        border-radius: 18px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: #08080c;
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+      }
+
+      .spot-visual img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.7s var(--ease), opacity 0.35s ease;
+      }
+
+      .spot-visual:hover img {
+        transform: scale(1.03);
+      }
+
+      /* Sticky Command Dock (Filters + Search + View Switch) */
+      .command-dock {
+        position: sticky;
+        top: 78px;
+        z-index: 45;
+        margin-bottom: 28px;
+        padding: 10px 14px;
+        border-radius: 18px;
+        background: rgba(11, 11, 16, 0.78);
+        backdrop-filter: blur(18px) saturate(150%);
+        -webkit-backdrop-filter: blur(18px) saturate(150%);
+        border: 1px solid var(--border);
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 14px;
-        margin-bottom: 28px;
-        padding: 8px 10px;
-        border-radius: 16px;
-        border: 1px solid var(--border);
-        background: var(--surface);
+        gap: 12px;
       }
 
-      .filters {
+      .filter-bar {
         position: relative;
-        display: flex;
-        flex-wrap: wrap;
+        display: inline-flex;
+        align-items: center;
         gap: 4px;
+        padding: 4px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--border);
       }
 
       .filter-indicator {
         position: absolute;
-        top: 0;
-        left: 0;
-        height: 100%;
-        border-radius: 10px;
-        background: var(--text);
-        transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), width 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        top: 4px;
+        bottom: 4px;
+        left: 4px;
+        border-radius: 999px;
+        background: #f5f5f7;
+        transition: transform 0.32s var(--ease), width 0.32s var(--ease);
         z-index: 0;
-        pointer-events: none;
       }
 
       .filter-btn {
         position: relative;
         z-index: 1;
-        padding: 8px 14px;
-        border-radius: 10px;
         border: none;
         background: transparent;
-        color: var(--muted);
+        color: var(--text-muted);
         font-family: inherit;
-        font-size: 13px;
+        font-size: 12.5px;
         font-weight: 500;
-        transition: color 0.2s;
-      }
-
-      .filter-btn:hover {
-        color: var(--text);
+        padding: 7px 14px;
+        border-radius: 999px;
+        transition: color 0.2s ease;
       }
 
       .filter-btn.active {
-        color: #070709;
+        color: #060609;
         font-weight: 600;
       }
 
-      .search-wrap {
-        position: relative;
+      .dock-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
         flex: 1;
-        max-width: 280px;
-        min-width: 200px;
+        justify-content: flex-end;
       }
 
-      .search {
+      .search-box {
+        position: relative;
+        flex: 0 1 280px;
+      }
+
+      .search-box input {
         width: 100%;
-        padding: 9px 36px 9px 14px;
-        border-radius: 10px;
+        height: 36px;
+        padding: 0 38px 0 34px;
+        border-radius: 999px;
         border: 1px solid var(--border);
-        background: rgba(255, 255, 255, 0.03);
+        background: rgba(255, 255, 255, 0.04);
         color: var(--text);
         font-family: inherit;
         font-size: 13px;
         outline: none;
-        transition: border-color 0.2s, background 0.2s;
+        transition: border-color 0.2s ease, background 0.2s ease;
       }
 
-      .search:focus {
-        border-color: var(--border-hover);
-        background: rgba(255, 255, 255, 0.06);
+      .search-box input:focus {
+        border-color: var(--border-bright);
+        background: rgba(255, 255, 255, 0.07);
+      }
+
+      .search-icon {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-dim);
+        font-size: 13px;
+        pointer-events: none;
       }
 
       .search-kbd {
@@ -495,36 +844,82 @@
         right: 10px;
         top: 50%;
         transform: translateY(-50%);
-        font-family: var(--mono);
-        font-size: 11px;
-        color: var(--muted);
-        border: 1px solid var(--border);
-        padding: 1px 6px;
+        padding: 2px 6px;
         border-radius: 5px;
+        border: 1px solid var(--border);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        color: var(--text-dim);
         pointer-events: none;
+      }
+
+      .view-toggle {
+        display: inline-flex;
+        padding: 3px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .view-btn {
+        border: none;
+        background: transparent;
+        color: var(--text-muted);
+        padding: 5px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 500;
+        transition: background 0.2s ease, color 0.2s ease;
+      }
+
+      .view-btn.active {
+        background: rgba(255, 255, 255, 0.12);
+        color: var(--text);
+      }
+
+      /* Gallery Header Meta */
+      .gallery-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 18px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11.5px;
+        color: var(--text-dim);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
       }
 
       /* Gallery Grid */
       .grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-        gap: 24px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+        margin-bottom: 96px;
+      }
+
+      .grid.is-list {
+        grid-template-columns: 1fr;
+        gap: 14px;
       }
 
       .card {
+        --mx: 50%;
+        --my: 50%;
+        position: relative;
+        border-radius: 20px;
+        border: 1px solid var(--border);
+        background: var(--bg-elev);
+        overflow: hidden;
         display: flex;
         flex-direction: column;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 18px;
-        overflow: hidden;
         opacity: 0;
-        transform: translateY(20px);
+        transform: translateY(24px);
         transition:
-          opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-          transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-          border-color 0.25s,
-          box-shadow 0.3s;
+          opacity 0.6s var(--ease),
+          transform 0.6s var(--ease),
+          border-color 0.3s ease,
+          box-shadow 0.35s var(--ease);
       }
 
       .card.visible {
@@ -532,18 +927,49 @@
         transform: translateY(0);
       }
 
+      .card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(420px circle at var(--mx) var(--my), rgba(167, 139, 250, 0.14), transparent 50%);
+        opacity: 0;
+        transition: opacity 0.35s ease;
+        pointer-events: none;
+        z-index: 0;
+      }
+
       .card:hover {
+        border-color: var(--border-bright);
         transform: translateY(-4px);
-        border-color: var(--border-hover);
-        box-shadow: 0 24px 56px -16px rgba(0, 0, 0, 0.75);
+        box-shadow: 0 26px 64px rgba(0, 0, 0, 0.55);
+      }
+
+      .card:hover::before {
+        opacity: 1;
+      }
+
+      .grid.is-list .card {
+        flex-direction: row;
+        align-items: center;
+        padding: 12px;
+        gap: 22px;
       }
 
       .thumb {
         position: relative;
         aspect-ratio: 16 / 10;
+        background: #08080c;
         overflow: hidden;
-        background: #050507;
         border-bottom: 1px solid var(--border);
+        z-index: 1;
+      }
+
+      .grid.is-list .thumb {
+        width: 240px;
+        flex-shrink: 0;
+        border-radius: 12px;
+        border-bottom: none;
+        border: 1px solid var(--border);
       }
 
       .thumb img {
@@ -551,34 +977,34 @@
         height: 100%;
         object-fit: cover;
         display: block;
-        transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+        transition: transform 0.65s var(--ease), opacity 0.45s ease;
       }
 
-      .thumb img.alt-img {
+      .thumb .alt-img {
         position: absolute;
         inset: 0;
         opacity: 0;
       }
 
-      .card:hover .thumb img.main-img {
-        transform: scale(1.04);
+      .card:hover .thumb .main-img {
+        transform: scale(1.045);
       }
 
-      .card:hover .thumb img.alt-img {
+      .card:hover .thumb .alt-img {
         opacity: 1;
-        transform: scale(1.04);
+        transform: scale(1.045);
       }
 
       .thumb-overlay {
         position: absolute;
         inset: 0;
-        background: linear-gradient(to top, rgba(7, 7, 9, 0.72) 0%, transparent 45%);
-        opacity: 0;
-        transition: opacity 0.25s;
+        padding: 14px;
         display: flex;
         align-items: flex-end;
         justify-content: space-between;
-        padding: 12px;
+        background: linear-gradient(to top, rgba(6, 6, 9, 0.85) 0%, transparent 55%);
+        opacity: 0;
+        transition: opacity 0.25s ease;
       }
 
       .card:hover .thumb-overlay {
@@ -586,197 +1012,210 @@
       }
 
       .thumb-chip {
-        padding: 5px 11px;
+        padding: 6px 12px;
         border-radius: 999px;
-        background: rgba(10, 10, 14, 0.86);
-        backdrop-filter: blur(8px);
-        border: 1px solid rgba(255, 255, 255, 0.16);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        background: rgba(12, 12, 18, 0.82);
+        backdrop-filter: blur(10px);
         color: #fff;
         font-size: 11.5px;
         font-weight: 500;
         text-decoration: none;
-        transition: background 0.2s, color 0.2s;
+        transition: background 0.2s ease;
       }
 
       .thumb-chip:hover {
-        background: #fff;
-        color: #070709;
+        background: #f5f5f7;
+        color: #060609;
       }
 
       .card-body {
+        position: relative;
+        z-index: 1;
+        padding: 20px;
         display: flex;
         flex-direction: column;
         flex: 1;
-        padding: 18px 20px 20px;
-        gap: 10px;
+      }
+
+      .grid.is-list .card-body {
+        padding: 8px 10px 8px 0;
       }
 
       .card-head {
         display: flex;
-        align-items: baseline;
+        align-items: flex-start;
         justify-content: space-between;
-        gap: 10px;
+        gap: 12px;
+        margin-bottom: 8px;
       }
 
       .card-title {
-        font-size: 16.5px;
-        font-weight: 600;
+        margin: 0;
+        font-family: "Syne", sans-serif;
+        font-size: 17px;
+        font-weight: 700;
         letter-spacing: -0.02em;
+        line-height: 1.25;
       }
 
       .card-num {
-        font-family: var(--mono);
+        font-family: "JetBrains Mono", monospace;
         font-size: 11px;
-        color: var(--muted);
+        color: var(--text-dim);
+        padding-top: 2px;
       }
 
       .card-desc {
+        margin: 0 0 16px;
         font-size: 13.5px;
-        color: var(--muted);
         line-height: 1.55;
+        color: var(--text-muted);
+        flex: 1;
       }
 
       .tags {
         display: flex;
         flex-wrap: wrap;
         gap: 6px;
-        margin-top: 2px;
-      }
-
-      .tag {
-        font-size: 11px;
-        font-weight: 500;
-        padding: 3px 9px;
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.045);
-        border: 1px solid var(--border);
-        color: #cfcfe0;
+        margin-bottom: 16px;
       }
 
       .actions {
         display: flex;
+        align-items: center;
         gap: 8px;
-        margin-top: auto;
-        padding-top: 12px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
       }
 
       .btn {
-        flex: 1;
-        text-align: center;
-        padding: 8px 10px;
-        border-radius: 9px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 34px;
+        padding: 0 13px;
+        border-radius: 10px;
+        font-family: inherit;
         font-size: 12.5px;
         font-weight: 500;
         text-decoration: none;
-        border: none;
-        font-family: inherit;
-        transition: background 0.18s, opacity 0.18s, transform 0.15s;
-      }
-
-      .btn:active {
-        transform: scale(0.98);
+        border: 1px solid var(--border);
+        transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease);
       }
 
       .btn-primary {
-        background: var(--text);
-        color: #070709;
+        background: #f5f5f7;
+        color: #060609;
+        border-color: #f5f5f7;
         font-weight: 600;
+        flex: 1;
       }
 
       .btn-primary:hover {
-        opacity: 0.9;
+        background: #ffffff;
+        transform: translateY(-1px);
       }
 
       .btn-secondary {
-        background: rgba(255, 255, 255, 0.05);
+        background: rgba(255, 255, 255, 0.04);
         color: var(--text);
-        border: 1px solid var(--border);
       }
 
       .btn-secondary:hover {
         background: rgba(255, 255, 255, 0.1);
+        border-color: var(--border-bright);
       }
 
       .empty {
         grid-column: 1 / -1;
         text-align: center;
-        padding: 64px 20px;
-        color: var(--muted);
-        font-size: 15px;
+        padding: 64px 24px;
+        border-radius: 20px;
+        border: 1px dashed var(--border);
+        color: var(--text-muted);
       }
 
-      /* Quick Preview Modal */
+      /* Quick View Modal */
       .modal {
         position: fixed;
         inset: 0;
-        z-index: 90;
-        display: none;
+        z-index: 150;
+        background: rgba(4, 4, 7, 0.82);
+        backdrop-filter: blur(18px);
+        display: flex;
         align-items: center;
         justify-content: center;
-        padding: 20px;
-        background: rgba(3, 3, 5, 0.84);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
+        padding: 24px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.28s ease;
       }
 
       .modal.open {
-        display: flex;
-        animation: fadeIn 0.2s ease;
+        opacity: 1;
+        pointer-events: auto;
       }
 
       .modal-card {
-        width: 100%;
-        max-width: 1120px;
-        background: #0d0d12;
-        border: 1px solid var(--border-hover);
-        border-radius: 20px;
-        overflow: hidden;
-        box-shadow: 0 32px 96px rgba(0, 0, 0, 0.85);
+        width: min(1240px, 100%);
+        height: min(86vh, 860px);
+        border-radius: 22px;
+        border: 1px solid var(--border-bright);
+        background: #0b0b10;
         display: flex;
         flex-direction: column;
+        overflow: hidden;
+        transform: translateY(14px) scale(0.985);
+        transition: transform 0.35s var(--ease);
+        box-shadow: 0 40px 120px rgba(0, 0, 0, 0.78);
+      }
+
+      .modal.open .modal-card {
+        transform: translateY(0) scale(1);
       }
 
       .modal-bar {
+        padding: 12px 18px;
+        border-bottom: 1px solid var(--border);
         display: flex;
-        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
         gap: 12px;
-        padding: 13px 18px;
-        border-bottom: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.02);
       }
 
       .modal-title {
-        font-size: 14.5px;
-        font-weight: 600;
-        letter-spacing: -0.01em;
+        font-family: "Syne", sans-serif;
+        font-size: 15px;
+        font-weight: 700;
       }
 
-      .vp-switcher {
+      .modal-tabs {
         display: inline-flex;
-        gap: 4px;
         padding: 3px;
         border-radius: 999px;
+        background: rgba(255, 255, 255, 0.04);
         border: 1px solid var(--border);
-        background: rgba(255, 255, 255, 0.03);
       }
 
-      .vp-btn, .tab-btn {
-        padding: 5px 11px;
-        border-radius: 999px;
+      .modal-tab,
+      .vp-btn {
         border: none;
         background: transparent;
-        color: var(--muted);
+        color: var(--text-muted);
         font-family: inherit;
-        font-size: 11.5px;
+        font-size: 12px;
         font-weight: 500;
-        transition: all 0.2s;
+        padding: 5px 12px;
+        border-radius: 999px;
+        transition: background 0.2s ease, color 0.2s ease;
       }
 
-      .vp-btn.active, .tab-btn.active {
-        background: var(--text);
-        color: #070709;
-        font-weight: 600;
+      .modal-tab.active,
+      .vp-btn.active {
+        background: #f5f5f7;
+        color: #060609;
       }
 
       .modal-actions {
@@ -786,30 +1225,27 @@
       }
 
       .modal-frame-wrap {
-        position: relative;
-        width: 100%;
-        height: min(66vh, 660px);
-        background: #050507;
+        flex: 1;
         display: flex;
         justify-content: center;
+        background: #050507;
         overflow: hidden;
       }
 
       .modal-frame {
         width: 100%;
         height: 100%;
-        border: 0;
-        background: #050507;
-        transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        border: none;
+        background: #000;
+        transition: width 0.35s var(--ease);
       }
 
       .prompt-pane {
         display: none;
-        width: 100%;
-        height: 100%;
+        flex: 1;
         overflow: auto;
-        padding: 24px;
-        background: #08080c;
+        padding: 28px;
+        background: #09090d;
       }
 
       .prompt-pane.active {
@@ -817,272 +1253,303 @@
       }
 
       .prompt-pane pre {
-        font-family: var(--mono);
-        font-size: 12.5px;
-        line-height: 1.65;
-        color: #d8d8e6;
+        margin: 0;
         white-space: pre-wrap;
         word-break: break-word;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 13px;
+        line-height: 1.7;
+        color: #d4d4dc;
       }
 
       .modal-foot {
+        padding: 10px 18px;
+        border-top: 1px solid var(--border);
         display: flex;
-        flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
         gap: 12px;
-        padding: 12px 18px;
-        border-top: 1px solid var(--border);
-        font-size: 12.5px;
-        color: var(--muted);
+        background: rgba(255, 255, 255, 0.02);
       }
 
       .degit-box {
-        display: inline-flex;
+        display: flex;
         align-items: center;
-        gap: 8px;
-        padding: 5px 10px;
-        border-radius: 8px;
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid var(--border);
-        font-family: var(--mono);
-        font-size: 11.5px;
-        color: var(--text);
+        gap: 10px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        color: var(--text-muted);
       }
 
-      .copy-btn {
-        padding: 3px 8px;
-        border-radius: 6px;
-        border: 1px solid var(--border);
-        background: rgba(255, 255, 255, 0.08);
-        color: #fff;
-        font-family: inherit;
-        font-size: 11px;
-      }
-
-      .copy-btn:hover {
-        background: rgba(255, 255, 255, 0.16);
-      }
-
-      footer {
-        margin-top: 80px;
-        padding-top: 28px;
+      /* Footer */
+      .footer {
         border-top: 1px solid var(--border);
+        padding: 40px 0 56px;
         display: flex;
         flex-wrap: wrap;
+        align-items: center;
         justify-content: space-between;
-        gap: 12px;
-        color: var(--muted);
+        gap: 16px;
+        color: var(--text-dim);
         font-size: 13px;
       }
 
-      footer a {
-        color: var(--text);
+      .footer a {
+        color: var(--text-muted);
         text-decoration: none;
       }
 
-      footer a:hover {
-        text-decoration: underline;
+      .footer a:hover {
+        color: var(--text);
       }
 
-      @keyframes fadeIn {
-        from { opacity: 0; }
-        to { opacity: 1; }
-      }
-      @keyframes rise {
-        to { opacity: 1; transform: translateY(0); }
-      }
-      @keyframes titleIn {
-        to { opacity: 1; filter: blur(0); transform: translateY(0); }
-      }
-
-      @media (max-width: 960px) {
+      /* Responsive */
+      @media (max-width: 1080px) {
         .hero {
           grid-template-columns: 1fr;
-          padding: 48px 0 36px;
+          gap: 36px;
+          padding-top: 44px;
         }
-        .spotlight {
+        .hero-stage {
+          height: 390px;
+        }
+        .spotlight-grid {
           grid-template-columns: 1fr;
+        }
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
         }
       }
 
-      @media (max-width: 640px) {
-        .wrap {
-          padding: 0 16px 72px;
+      @media (max-width: 720px) {
+        .shell {
+          padding: 0 16px;
         }
-        .nav {
-          padding: 12px 16px;
+        .topbar {
+          margin: 12px 12px 0;
+          padding: 8px 10px 8px 14px;
+        }
+        .nav-links {
+          display: none;
+        }
+        .hero-stage {
+          height: 320px;
+        }
+        .deck {
+          height: 240px;
+        }
+        .filter-bar {
+          max-width: 100%;
+          overflow-x: auto;
+          scrollbar-width: none;
+        }
+        .filter-bar::-webkit-scrollbar {
+          display: none;
+        }
+        .filter-btn {
+          white-space: nowrap;
+        }
+        .modal-bar {
+          flex-wrap: wrap;
         }
         .grid {
           grid-template-columns: 1fr;
         }
-        .search-wrap {
-          max-width: 100%;
+        .grid.is-list .card {
+          flex-direction: column;
+          align-items: stretch;
         }
-        .vp-switcher {
-          display: none;
+        .grid.is-list .thumb {
+          width: 100%;
         }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after {
-          animation-duration: 0.01ms !important;
-          transition-duration: 0.01ms !important;
+        .command-dock {
+          position: static;
         }
-        .card {
-          opacity: 1;
-          transform: none;
+        .dock-right {
+          width: 100%;
         }
-        .cursor {
-          display: none !important;
+        .search-box {
+          flex: 1;
         }
       }
     </style>
   </head>
   <body>
-    <div class="bg-ambient" aria-hidden="true"></div>
-    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+    <div class="noise-overlay" aria-hidden="true"></div>
+    <div class="scroll-progress" id="scrollProgress"></div>
+
     <div class="cursor" id="cursor" aria-hidden="true">
+      <div class="cursor-dot" id="cursorDot"></div>
       <div class="cursor-orbit" id="cursorOrbit">
         <span class="cursor-label" id="cursorLabel">View</span>
       </div>
-      <div class="cursor-dot" id="cursorDot"></div>
     </div>
 
-    <div class="nav-wrap">
-      <nav class="nav">
-        <a class="brand" href="./" data-cursor="Home">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="url(#navCube)" stroke-width="2" stroke-linejoin="round">
-            <defs>
-              <linearGradient id="navCube" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#a78bfa" />
-                <stop offset="100%" stop-color="#38bdf8" />
-              </linearGradient>
-            </defs>
-            <path d="M12 2l9 5v10l-9 5-9-5V7z" />
-            <path d="M12 12l9-5M12 12v10M12 12L3 7" />
-          </svg>
-          <span>3DWeb Templates</span>
-        </a>
-        <div class="nav-right">
-          <button class="btn-pill" id="randomBtn" type="button" data-cursor="Lucky">✦ Random</button>
-          <a
-            class="btn-pill btn-pill--solid"
-            href="https://github.com/Jagadish-467/Website-Templates"
-            target="_blank"
-            rel="noreferrer"
-            data-cursor="Repo"
-          >
-            GitHub ↗
-          </a>
-        </div>
-      </nav>
-    </div>
+    <nav class="topbar" aria-label="Primary navigation">
+      <a class="brand" href="#top" data-cursor="Home">
+        <span class="brand-mark"><span class="brand-dot"></span></span>
+        <span>3DWeb Studio</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="#spotlight" data-cursor="Jump">Featured</a>
+        <a class="nav-link" href="#catalog" data-cursor="Jump">Catalog</a>
+        <a class="nav-link" href="https://github.com/Jagadish-467/Website-Templates" target="_blank" rel="noreferrer" data-cursor="GitHub">GitHub ↗</a>
+      </div>
+      <div class="nav-actions">
+        <button class="btn-pill" id="randomBtn" type="button" data-cursor="Roll">Surprise Me</button>
+        <a class="btn-pill btn-pill--solid" href="#catalog" data-cursor="Browse">Explore 18</a>
+      </div>
+    </nav>
 
-    <div class="wrap">
+    <div class="shell" id="top">
       <header class="hero">
         <div>
-          <div class="eyebrow">
-            <i></i>
+          <div class="hero-eyebrow">
+            <span class="brand-dot"></span>
             <span id="countBadge">18 Live Templates · Self-Contained</span>
           </div>
-          <h1>Curated <em>interactive</em><br />web &amp; 3D templates</h1>
-        </div>
-        <div class="hero-right">
+          <h1 class="hero-title">
+            <span class="line"><span class="line-inner">Spatial Web</span></span>
+            <span class="line"><span class="line-inner"><span class="serif-italic">Crafted</span> in</span></span>
+            <span class="line"><span class="line-inner">Real-Time.</span></span>
+          </h1>
           <p class="hero-sub">
-            Every template lives in its own folder with full React, Three.js, or WebGL2 source code, live preview, and exact recreation prompt.
+            A curated gallery of 18 production-ready 3D, WebGL2, shader, and kinetic scroll templates.
+            Every piece ships with its own live build, source directory, and recreation prompt.
           </p>
-          <div class="hero-actions">
-            <a class="btn-pill btn-pill--solid" href="#collection" data-cursor="Browse">Browse All 18 ↓</a>
-            <button class="btn-pill" id="heroSurpriseBtn" type="button" data-cursor="Launch">Surprise Me ↗</button>
+          <div class="hero-cta">
+            <a class="btn-pill btn-pill--solid btn-pill--lg" href="#catalog" data-cursor="Explore">Browse All Templates</a>
+            <button class="btn-pill btn-pill--lg" id="heroSurpriseBtn" type="button" data-cursor="Launch">Launch Random Demo ↗</button>
+          </div>
+          <div class="hero-metrics">
+            <div>
+              <div class="metric-val">18</div>
+              <div class="metric-label">Live Builds</div>
+            </div>
+            <div>
+              <div class="metric-val">60fps</div>
+              <div class="metric-label">WebGL2 / Motion</div>
+            </div>
+            <div>
+              <div class="metric-val">1 Cmd</div>
+              <div class="metric-label">npx degit ready</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-stage" id="heroStage">
+          <div class="stage-glow" id="stageGlow"></div>
+          <div class="deck" id="heroDeck"></div>
+          <div class="deck-controls">
+            <button class="deck-btn" id="deckPrev" type="button" aria-label="Previous featured template" data-cursor="Prev">←</button>
+            <span class="deck-counter" id="deckCounter">01 / 05</span>
+            <button class="deck-btn" id="deckNext" type="button" aria-label="Next featured template" data-cursor="Next">→</button>
           </div>
         </div>
       </header>
+    </div>
 
-      <!-- Featured Spotlight -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track" id="marqueeTrack"></div>
+    </div>
+
+    <div class="shell">
       <section class="spotlight" id="spotlight" aria-label="Featured template spotlight">
-        <div class="spot-media">
-          <img id="spotImg" src="./melto-icecream-template/screenshots/preview.png" alt="Featured template" />
-        </div>
-        <div class="spot-info">
-          <span class="spot-label">Featured Experience</span>
-          <h2 class="spot-title" id="spotTitle">Melto — Wrapped Ice Cream Cones</h2>
-          <p class="spot-desc" id="spotDesc">
-            Travelling Three.js 3D cone pack, 180° step flips, ingredient storm, and 3-pack builder.
-          </p>
-          <div class="tags" id="spotTags"></div>
-          <div class="spot-foot">
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button class="btn-pill btn-pill--solid" id="spotPreviewBtn" type="button" data-cursor="View">Quick View</button>
-              <a class="btn-pill" id="spotLiveBtn" href="./melto-icecream-template/" data-cursor="Open">Open Live ↗</a>
+        <div class="spotlight-grid">
+          <div>
+            <div class="spot-kicker">
+              <span class="brand-dot" style="background: var(--spot-color); box-shadow: 0 0 12px var(--spot-color);"></span>
+              <span id="spotKicker">Featured Showcase · 01 / 05</span>
+            </div>
+            <h2 class="spot-title" id="spotTitle">Melto — Wrapped Ice Cream Cones</h2>
+            <p class="spot-desc" id="spotDesc"></p>
+            <div class="spot-tags" id="spotTags"></div>
+            <div class="spot-actions">
+              <a class="btn-pill btn-pill--solid" id="spotLiveBtn" href="#" data-cursor="Open">Open Live Demo ↗</a>
+              <button class="btn-pill" id="spotPreviewBtn" type="button" data-cursor="View">Quick View</button>
+              <button class="btn-pill" id="spotPromptBtn" type="button" data-cursor="Prompt">Read Prompt</button>
             </div>
             <div class="spot-dots" id="spotDots"></div>
+          </div>
+          <div class="spot-visual" id="spotVisual" data-cursor="View">
+            <img id="spotImg" src="./melto-icecream-template/screenshots/preview.png" alt="Featured template preview" />
           </div>
         </div>
       </section>
 
-      <div class="controls" id="collection">
-        <div class="filters" id="filters">
-          <div class="filter-indicator" id="filterIndicator"></div>
-          <button class="filter-btn active" data-filter="all">All</button>
-          <button class="filter-btn" data-filter="3d">3D &amp; WebGL</button>
-          <button class="filter-btn" data-filter="motion">Scroll &amp; Motion</button>
-          <button class="filter-btn" data-filter="video">Video &amp; Media</button>
+      <section id="catalog" aria-label="Template catalog">
+        <div class="command-dock">
+          <div class="filter-bar" role="tablist" aria-label="Filter templates by category">
+            <div class="filter-indicator" id="filterIndicator"></div>
+            <button class="filter-btn active" type="button" data-filter="all">All (18)</button>
+            <button class="filter-btn" type="button" data-filter="3d">3D &amp; WebGL</button>
+            <button class="filter-btn" type="button" data-filter="motion">Motion &amp; Scroll</button>
+            <button class="filter-btn" type="button" data-filter="video">Video &amp; Shaders</button>
+          </div>
+          <div class="dock-right">
+            <div class="search-box">
+              <span class="search-icon">⌕</span>
+              <input id="search" type="search" placeholder="Search Three.js, shaders, scroll..." aria-label="Search templates" />
+              <span class="search-kbd">/</span>
+            </div>
+            <div class="view-toggle" role="group" aria-label="Layout mode">
+              <button class="view-btn active" type="button" data-view="grid" id="viewGridBtn">Grid</button>
+              <button class="view-btn" type="button" data-view="list" id="viewListBtn">List</button>
+            </div>
+          </div>
         </div>
-        <div class="search-wrap">
-          <input
-            type="search"
-            id="search"
-            class="search"
-            placeholder="Search templates..."
-            aria-label="Search templates"
-          />
-          <span class="search-kbd">/</span>
+
+        <div class="gallery-meta">
+          <span id="resultsCount">Showing 18 of 18 templates</span>
+          <span>Hover cards for section preview · Press / to search</span>
         </div>
-      </div>
 
-      <main class="grid" id="grid"></main>
+        <main class="grid" id="grid"></main>
+      </section>
 
-      <footer>
-        <span>Built by <a href="https://github.com/Jagadish-467" target="_blank" rel="noreferrer">Jagadish</a></span>
-        <span>Single-repo collection · Code, screenshot, README &amp; prompt per template</span>
+      <footer class="footer">
+        <div>
+          <strong>3DWeb Studio</strong> — 18 self-contained interactive templates.
+        </div>
+        <div>
+          Clone any folder with <code>npx degit Jagadish-467/Website-Templates/&lt;folder&gt;</code> ·
+          <a href="https://github.com/Jagadish-467/Website-Templates" target="_blank" rel="noreferrer">GitHub ↗</a> ·
+          <a href="#top">Back to top ↑</a>
+        </div>
       </footer>
     </div>
 
-    <!-- Quick Preview Modal -->
+    <!-- Quick View Modal -->
     <div class="modal" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-card">
         <div class="modal-bar">
           <span class="modal-title" id="modalTitle">Template Preview</span>
-          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-            <div class="vp-switcher" id="modeSwitcher">
-              <button class="tab-btn active" type="button" data-mode="live">Live</button>
-              <button class="tab-btn" type="button" data-mode="prompt">Prompt</button>
-            </div>
-            <div class="vp-switcher" id="vpSwitcher">
-              <button class="vp-btn active" type="button" data-width="100%">Desktop</button>
-              <button class="vp-btn" type="button" data-width="768px">Tablet</button>
-              <button class="vp-btn" type="button" data-width="390px">Mobile</button>
-            </div>
+          <div class="modal-tabs" role="tablist">
+            <button class="modal-tab active" type="button" data-tab="live">Live Preview</button>
+            <button class="modal-tab" type="button" data-tab="prompt">Recreation Prompt</button>
           </div>
           <div class="modal-actions">
-            <button class="btn-pill" id="copyPromptBtn" type="button" style="display:none">Copy Prompt</button>
+            <button class="vp-btn active" type="button" data-width="100%">Desktop</button>
+            <button class="vp-btn" type="button" data-width="768px">Tablet</button>
+            <button class="vp-btn" type="button" data-width="390px">Mobile</button>
             <a class="btn-pill btn-pill--solid" id="modalFullLink" href="#">Open Fullscreen ↗</a>
-            <button class="btn-pill" id="modalClose" type="button">✕</button>
+            <button class="btn-pill" id="modalClose" type="button" aria-label="Close modal">✕</button>
           </div>
         </div>
-        <div class="modal-frame-wrap">
+        <div class="modal-frame-wrap" id="livePane">
           <iframe class="modal-frame" id="modalFrame" title="Live template preview"></iframe>
-          <div class="prompt-pane" id="promptPane">
-            <pre id="promptText">Loading prompt...</pre>
-          </div>
+        </div>
+        <div class="prompt-pane" id="promptPane">
+          <pre id="promptText">Loading prompt...</pre>
         </div>
         <div class="modal-foot">
-          <span>Download just this template:</span>
           <div class="degit-box">
-            <span id="degitCmd">npx degit Jagadish-467/Website-Templates/bee-template my-app</span>
-            <button class="copy-btn" id="copyDegitBtn" type="button">Copy</button>
+            <span>Clone:</span>
+            <code id="degitCmd">npx degit Jagadish-467/Website-Templates/bee-template my-app</code>
+            <button class="btn-pill" id="copyDegitBtn" type="button">Copy</button>
           </div>
+          <button class="btn-pill" id="copyPromptBtn" type="button">Copy Prompt</button>
         </div>
       </div>
     </div>
@@ -1097,6 +1564,7 @@
           tags: ["Three.js", "React 19", "Tailwind"],
           cat: ["3d", "motion"],
           hasSection: true,
+          accent: "#f59e0b",
         },
         {
           id: "melto-icecream-template",
@@ -1105,21 +1573,24 @@
           tags: ["Three.js", "WebGL", "React 19"],
           cat: ["3d", "motion"],
           hasSection: true,
+          accent: "#fb7185",
         },
         {
           id: "noche-viva-template",
           title: "Noche Viva — Havana After Dark",
           desc: "WebGL2 splitting colonial facade revealing an 8-piece street that shifts from daylight to neon night on scroll.",
           tags: ["WebGL2", "Shaders", "React 19"],
-          cat: ["3d", "motion"],
+          cat: ["3d", "motion", "video"],
           hasSection: true,
+          accent: "#f97316",
         },
         {
           id: "glass-template",
           title: "Facet — Designed in Glass",
           desc: "Live-cut smoked glass WebGL shards with cursor glow, shatter physics, and homography.",
           tags: ["Three.js", "WebGL", "Shaders"],
-          cat: ["3d"],
+          cat: ["3d", "video"],
+          accent: "#38bdf8",
         },
         {
           id: "iris-template",
@@ -1127,6 +1598,7 @@
           desc: "Interactive 3D robot mascot whose head, visor eyes, and pupils track your cursor.",
           tags: ["Three.js", "Bloom", "React 19"],
           cat: ["3d"],
+          accent: "#a78bfa",
         },
         {
           id: "card-template",
@@ -1185,7 +1657,7 @@
           id: "mostar-template",
           title: "Mostar City — Transition Showcase",
           desc: "Choreographed layered parallax scroll journey with infinite sights slider.",
-          tags: ["Parallax", "Scroll", "React 19"],
+          tags: ["Parallax", "Scroll", "Vanilla JS"],
           cat: ["motion"],
           hasSection: true,
         },
@@ -1234,149 +1706,151 @@
         "iris-template",
       ].map((id) => TEMPLATES.find((t) => t.id === id));
 
+      // Populate kinetic marquee
+      const marqueeTrack = document.getElementById("marqueeTrack");
+      const marqueeHtml = TEMPLATES.map(
+        (t) => `<a class="marquee-item" href="./${t.id}/"><span class="marquee-sep"></span><span>${t.title}</span></a>`
+      ).join("");
+      marqueeTrack.innerHTML = marqueeHtml + marqueeHtml;
+
+      // Hero 3D Deck
+      const heroDeck = document.getElementById("heroDeck");
+      const heroStage = document.getElementById("heroStage");
+      const stageGlow = document.getElementById("stageGlow");
+      const deckCounter = document.getElementById("deckCounter");
+      let deckIndex = 0;
+
+      heroDeck.innerHTML = FEATURED.map(
+        (t, idx) => `
+          <div class="deck-card" data-deck-idx="${idx}" data-cursor="Preview">
+            <img src="./${t.id}/screenshots/preview.png" alt="${t.title}" />
+            <div class="deck-card-meta">
+              <div>
+                <div class="deck-card-tag">${t.tags.join(" · ")}</div>
+                <div class="deck-card-title">${t.title}</div>
+              </div>
+              <span class="thumb-chip">Quick View</span>
+            </div>
+          </div>
+        `
+      ).join("");
+
+      function updateDeck() {
+        const cards = heroDeck.querySelectorAll(".deck-card");
+        const total = cards.length;
+        cards.forEach((card, i) => {
+          const offset = (i - deckIndex + total) % total;
+          if (offset === 0) {
+            card.style.transform = "translate3d(0, 0, 40px) scale(1)";
+            card.style.opacity = "1";
+            card.style.zIndex = "5";
+            card.style.filter = "brightness(1)";
+          } else if (offset === 1) {
+            card.style.transform = "translate3d(34px, 16px, -40px) rotate(2.5deg) scale(0.94)";
+            card.style.opacity = "0.78";
+            card.style.zIndex = "4";
+            card.style.filter = "brightness(0.75)";
+          } else if (offset === 2) {
+            card.style.transform = "translate3d(64px, 30px, -110px) rotate(5deg) scale(0.88)";
+            card.style.opacity = "0.48";
+            card.style.zIndex = "3";
+            card.style.filter = "brightness(0.55)";
+          } else {
+            card.style.transform = "translate3d(-30px, 16px, -140px) rotate(-2deg) scale(0.84)";
+            card.style.opacity = "0";
+            card.style.zIndex = "1";
+          }
+        });
+        deckCounter.textContent = `${String(deckIndex + 1).padStart(2, "0")} / 0${total}`;
+        const cur = FEATURED[deckIndex];
+        stageGlow.style.background = `radial-gradient(circle, ${cur.accent || "#8b5cf6"}44 0%, rgba(56, 189, 248, 0.12) 48%, transparent 72%)`;
+      }
+
+      heroDeck.addEventListener("click", () => {
+        openPreview(FEATURED[deckIndex].id, "live");
+      });
+
+      document.getElementById("deckPrev").addEventListener("click", (e) => {
+        e.stopPropagation();
+        deckIndex = (deckIndex - 1 + FEATURED.length) % FEATURED.length;
+        updateDeck();
+      });
+
+      document.getElementById("deckNext").addEventListener("click", (e) => {
+        e.stopPropagation();
+        deckIndex = (deckIndex + 1) % FEATURED.length;
+        updateDeck();
+      });
+
+      heroStage.addEventListener("pointermove", (e) => {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const r = heroStage.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        heroDeck.style.transform = `rotateY(${nx * 14}deg) rotateX(${-ny * 10}deg)`;
+      });
+
+      heroStage.addEventListener("pointerleave", () => {
+        heroDeck.style.transform = "rotateY(0deg) rotateX(0deg)";
+      });
+
+      updateDeck();
+      setInterval(() => {
+        deckIndex = (deckIndex + 1) % FEATURED.length;
+        updateDeck();
+      }, 5200);
+
+      // Spotlight Logic
+      let spotIndex = 0;
+      const spotKicker = document.getElementById("spotKicker");
+      const spotTitle = document.getElementById("spotTitle");
+      const spotDesc = document.getElementById("spotDesc");
+      const spotTags = document.getElementById("spotTags");
+      const spotLiveBtn = document.getElementById("spotLiveBtn");
+      const spotPreviewBtn = document.getElementById("spotPreviewBtn");
+      const spotPromptBtn = document.getElementById("spotPromptBtn");
+      const spotImg = document.getElementById("spotImg");
+      const spotVisual = document.getElementById("spotVisual");
+      const spotDots = document.getElementById("spotDots");
+
+      function renderSpotlight(idx) {
+        spotIndex = idx;
+        const t = FEATURED[idx];
+        document.documentElement.style.setProperty("--spot-color", t.accent || "#a78bfa");
+        spotKicker.textContent = `Featured Showcase · 0${idx + 1} / 0${FEATURED.length}`;
+        spotTitle.textContent = t.title;
+        spotDesc.textContent = t.desc;
+        spotTags.innerHTML = t.tags.map((tag) => `<span class="tag">${tag}</span>`).join("");
+        spotLiveBtn.href = `./${t.id}/`;
+        spotImg.src = `./${t.id}/screenshots/preview.png`;
+        spotImg.alt = t.title;
+        spotPreviewBtn.onclick = () => openPreview(t.id, "live");
+        spotPromptBtn.onclick = () => openPreview(t.id, "prompt");
+        spotVisual.onclick = () => openPreview(t.id, "live");
+        spotDots.innerHTML = FEATURED.map(
+          (_, i) =>
+            `<button class="spot-dot ${i === idx ? "active" : ""}" type="button" aria-label="Feature ${i + 1}" onclick="renderSpotlight(${i})"></button>`
+        ).join("");
+      }
+
+      setInterval(() => {
+        renderSpotlight((spotIndex + 1) % FEATURED.length);
+      }, 6500);
+
+      // Catalog Grid / List + Filter + Search
       const grid = document.getElementById("grid");
       const searchInput = document.getElementById("search");
       const filterBtns = document.querySelectorAll(".filter-btn");
       const filterIndicator = document.getElementById("filterIndicator");
       const countBadge = document.getElementById("countBadge");
-      const modal = document.getElementById("previewModal");
-      const modalTitle = document.getElementById("modalTitle");
-      const modalFrame = document.getElementById("modalFrame");
-      const modalFullLink = document.getElementById("modalFullLink");
-      const promptPane = document.getElementById("promptPane");
-      const promptText = document.getElementById("promptText");
-      const copyPromptBtn = document.getElementById("copyPromptBtn");
-      const vpSwitcher = document.getElementById("vpSwitcher");
-      const degitCmd = document.getElementById("degitCmd");
-      const copyDegitBtn = document.getElementById("copyDegitBtn");
-      const scrollProgress = document.getElementById("scrollProgress");
+      const resultsCount = document.getElementById("resultsCount");
       let activeFilter = "all";
-      let currentModalId = "";
-      let spotIndex = 0;
-
-      function renderSpotlight(idx) {
-        spotIndex = (idx + FEATURED.length) % FEATURED.length;
-        const t = FEATURED[spotIndex];
-        document.getElementById("spotImg").src = `./${t.id}/screenshots/preview.png`;
-        document.getElementById("spotTitle").textContent = t.title;
-        document.getElementById("spotDesc").textContent = t.desc;
-        document.getElementById("spotTags").innerHTML = t.tags
-          .map((tag) => `<span class="tag">${tag}</span>`)
-          .join("");
-        document.getElementById("spotLiveBtn").href = `./${t.id}/`;
-        document.getElementById("spotPreviewBtn").onclick = () => openPreview(t.id);
-        document.getElementById("spotDots").innerHTML = FEATURED.map(
-          (_, i) => `<button class="s-dot ${i === spotIndex ? "active" : ""}" type="button" data-spot="${i}" aria-label="Show featured ${i + 1}"></button>`
-        ).join("");
-      }
-
-      document.getElementById("spotDots").addEventListener("click", (e) => {
-        const b = e.target.closest("[data-spot]");
-        if (b) renderSpotlight(Number(b.dataset.spot));
-      });
-
-      let spotPaused = false;
-      document.getElementById("spotlight").addEventListener("mouseenter", () => (spotPaused = true));
-      document.getElementById("spotlight").addEventListener("mouseleave", () => (spotPaused = false));
-      setInterval(() => {
-        if (!spotPaused && !modal.classList.contains("open")) renderSpotlight(spotIndex + 1);
-      }, 5000);
-
-      window.addEventListener(
-        "scroll",
-        () => {
-          const max = document.documentElement.scrollHeight - window.innerHeight;
-          const p = max > 0 ? window.scrollY / max : 0;
-          scrollProgress.style.transform = `scaleX(${Math.min(1, Math.max(0, p))})`;
-        },
-        { passive: true }
-      );
 
       function moveIndicator(btn) {
         if (!btn) return;
         filterIndicator.style.width = `${btn.offsetWidth}px`;
-        filterIndicator.style.transform = `translateX(${btn.offsetLeft}px)`;
+        filterIndicator.style.transform = `translateX(${btn.offsetLeft - 4}px)`;
       }
-
-      function setModalMode(mode) {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.mode === mode));
-        if (mode === "prompt") {
-          modalFrame.style.display = "none";
-          vpSwitcher.style.display = "none";
-          promptPane.classList.add("active");
-          copyPromptBtn.style.display = "inline-flex";
-          promptText.textContent = "Loading prompt...";
-          fetch(`./${currentModalId}/prompt.md`)
-            .then((r) => (r.ok ? r.text() : Promise.reject()))
-            .then((txt) => (promptText.textContent = txt))
-            .catch(() => (promptText.textContent = `View prompt on GitHub: ${REPO_BASE}/blob/main/${currentModalId}/prompt.md`));
-        } else {
-          promptPane.classList.remove("active");
-          copyPromptBtn.style.display = "none";
-          modalFrame.style.display = "block";
-          vpSwitcher.style.display = "";
-        }
-      }
-
-      function openPreview(templateId, initialMode = "live") {
-        const t = TEMPLATES.find((item) => item.id === templateId);
-        if (!t) return;
-        currentModalId = t.id;
-        modalTitle.textContent = t.title;
-        modalFrame.src = `./${t.id}/`;
-        modalFullLink.href = `./${t.id}/`;
-        degitCmd.textContent = `npx degit Jagadish-467/Website-Templates/${t.id} my-app`;
-        setModalMode(initialMode);
-        modal.classList.add("open");
-        document.body.style.overflow = "hidden";
-      }
-
-      function closePreview() {
-        modal.classList.remove("open");
-        modalFrame.src = "about:blank";
-        document.body.style.overflow = "";
-      }
-
-      document.getElementById("modalClose").addEventListener("click", closePreview);
-      modal.addEventListener("click", (e) => {
-        if (e.target === modal) closePreview();
-      });
-
-      document.querySelectorAll(".tab-btn").forEach((btn) => {
-        btn.addEventListener("click", () => setModalMode(btn.dataset.mode));
-      });
-
-      document.querySelectorAll(".vp-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll(".vp-btn").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          modalFrame.style.width = btn.dataset.width;
-        });
-      });
-
-      copyPromptBtn.addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(promptText.textContent);
-          copyPromptBtn.textContent = "Copied!";
-          setTimeout(() => (copyPromptBtn.textContent = "Copy Prompt"), 1500);
-        } catch {}
-      });
-
-      copyDegitBtn.addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(degitCmd.textContent);
-          copyDegitBtn.textContent = "Copied!";
-          setTimeout(() => (copyDegitBtn.textContent = "Copy"), 1500);
-        } catch {}
-      });
-
-      function launchRandom() {
-        const t = TEMPLATES[Math.floor(Math.random() * TEMPLATES.length)];
-        openPreview(t.id);
-      }
-
-      document.getElementById("randomBtn").addEventListener("click", launchRandom);
-      document.getElementById("heroSurpriseBtn").addEventListener("click", launchRandom);
 
       function observeCards() {
         const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1391,7 +1865,7 @@
                 }
               });
             },
-            { threshold: 0.08, rootMargin: "40px" }
+            { threshold: 0.06, rootMargin: "40px" }
           );
           cards.forEach((c) => io.observe(c));
         } else {
@@ -1412,7 +1886,8 @@
           return matchesCat && matchesQ;
         });
 
-        countBadge.textContent = `${items.length} Live Template${items.length === 1 ? "" : "s"} · Self-Contained`;
+        countBadge.textContent = `${TEMPLATES.length} Live Templates · Self-Contained`;
+        resultsCount.textContent = `Showing ${items.length} of ${TEMPLATES.length} templates`;
 
         if (!items.length) {
           grid.innerHTML = `<div class="empty">No templates matched "${q}". Try clearing the search or filter.</div>`;
@@ -1445,9 +1920,10 @@
                 ${t.tags.map((tag) => `<span class="tag">${tag}</span>`).join("")}
               </div>
               <div class="actions">
-                <a class="btn btn-primary" href="./${t.id}/" data-cursor="Open">Live Demo</a>
-                <a class="btn btn-secondary" href="${REPO_BASE}/tree/main/${t.id}" target="_blank" rel="noreferrer" data-cursor="Code">Code</a>
+                <a class="btn btn-primary" href="./${t.id}/" data-cursor="Open">Live Demo ↗</a>
+                <button class="btn btn-secondary" type="button" data-preview="${t.id}" data-cursor="View">Preview</button>
                 <button class="btn btn-secondary" type="button" data-prompt="${t.id}" data-cursor="Prompt">Prompt</button>
+                <a class="btn btn-secondary" href="${REPO_BASE}/tree/main/${t.id}" target="_blank" rel="noreferrer" data-cursor="Code">Code</a>
               </div>
             </div>
           </article>
@@ -1457,6 +1933,116 @@
 
         observeCards();
       }
+
+      // Card mouse specular highlight
+      grid.addEventListener("pointermove", (e) => {
+        const card = e.target.closest(".card");
+        if (!card) return;
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+        card.style.setProperty("--my", `${e.clientY - r.top}px`);
+      });
+
+      // View toggle
+      const viewGridBtn = document.getElementById("viewGridBtn");
+      const viewListBtn = document.getElementById("viewListBtn");
+      viewGridBtn.addEventListener("click", () => {
+        grid.classList.remove("is-list");
+        viewGridBtn.classList.add("active");
+        viewListBtn.classList.remove("active");
+      });
+      viewListBtn.addEventListener("click", () => {
+        grid.classList.add("is-list");
+        viewListBtn.classList.add("active");
+        viewGridBtn.classList.remove("active");
+      });
+
+      // Modal Logic
+      const modal = document.getElementById("previewModal");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalFrame = document.getElementById("modalFrame");
+      const modalFullLink = document.getElementById("modalFullLink");
+      const livePane = document.getElementById("livePane");
+      const promptPane = document.getElementById("promptPane");
+      const promptText = document.getElementById("promptText");
+      const degitCmd = document.getElementById("degitCmd");
+      const copyPromptBtn = document.getElementById("copyPromptBtn");
+      const copyDegitBtn = document.getElementById("copyDegitBtn");
+
+      function setModalTab(tab) {
+        document.querySelectorAll(".modal-tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+        if (tab === "prompt") {
+          livePane.style.display = "none";
+          promptPane.classList.add("active");
+        } else {
+          livePane.style.display = "flex";
+          promptPane.classList.remove("active");
+        }
+      }
+
+      async function openPreview(id, tab = "live") {
+        const t = TEMPLATES.find((x) => x.id === id);
+        if (!t) return;
+        modalTitle.textContent = t.title;
+        modalFullLink.href = `./${t.id}/`;
+        degitCmd.textContent = `npx degit Jagadish-467/Website-Templates/${t.id} my-${t.id}`;
+        modalFrame.src = `./${t.id}/`;
+        setModalTab(tab);
+        modal.classList.add("open");
+        promptText.textContent = "Loading prompt...";
+        try {
+          const res = await fetch(`./${t.id}/prompt.md`);
+          promptText.textContent = res.ok ? await res.text() : "No prompt.md found for this template.";
+        } catch {
+          promptText.textContent = "Unable to load prompt.md.";
+        }
+      }
+
+      function closePreview() {
+        modal.classList.remove("open");
+        modalFrame.src = "about:blank";
+      }
+
+      document.getElementById("modalClose").addEventListener("click", closePreview);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closePreview();
+      });
+
+      document.querySelectorAll(".modal-tab").forEach((btn) => {
+        btn.addEventListener("click", () => setModalTab(btn.dataset.tab));
+      });
+
+      document.querySelectorAll(".vp-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".vp-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          modalFrame.style.width = btn.dataset.width;
+        });
+      });
+
+      copyPromptBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(promptText.textContent);
+          copyPromptBtn.textContent = "Copied!";
+          setTimeout(() => (copyPromptBtn.textContent = "Copy Prompt"), 1500);
+        } catch {}
+      });
+
+      copyDegitBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(degitCmd.textContent);
+          copyDegitBtn.textContent = "Copied!";
+          setTimeout(() => (copyDegitBtn.textContent = "Copy"), 1500);
+        } catch {}
+      });
+
+      function launchRandom() {
+        const t = TEMPLATES[Math.floor(Math.random() * TEMPLATES.length)];
+        openPreview(t.id, "live");
+      }
+
+      document.getElementById("randomBtn").addEventListener("click", launchRandom);
+      document.getElementById("heroSurpriseBtn").addEventListener("click", launchRandom);
 
       document.addEventListener("click", (e) => {
         const previewBtn = e.target.closest("[data-preview]");
@@ -1490,6 +2076,96 @@
         moveIndicator(document.querySelector(".filter-btn.active"));
       });
 
+      // Scroll progress hairline
+      const scrollProgress = document.getElementById("scrollProgress");
+      window.addEventListener(
+        "scroll",
+        () => {
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+          scrollProgress.style.width = `${pct}%`;
+        },
+        { passive: true }
+      );
+
+      // Ambient Interactive Spatial Particle + Aurora Field
+      (() => {
+        const canvas = document.getElementById("ambientCanvas");
+        const ctx = canvas.getContext("2d");
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let w = 0;
+        let h = 0;
+        let dpr = 1;
+        const mouse = { x: 0.5, y: 0.35, tx: 0.5, ty: 0.35 };
+
+        function resize() {
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          w = window.innerWidth;
+          h = window.innerHeight;
+          canvas.width = w * dpr;
+          canvas.height = h * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        const stars = Array.from({ length: 64 }, () => ({
+          x: Math.random(),
+          y: Math.random(),
+          r: 0.7 + Math.random() * 1.5,
+          vx: (Math.random() - 0.5) * 0.00018,
+          vy: (Math.random() - 0.5) * 0.00018,
+          a: 0.16 + Math.random() * 0.42,
+        }));
+
+        window.addEventListener(
+          "pointermove",
+          (e) => {
+            mouse.tx = e.clientX / Math.max(w, 1);
+            mouse.ty = e.clientY / Math.max(h, 1);
+          },
+          { passive: true }
+        );
+
+        resize();
+        window.addEventListener("resize", resize);
+
+        function draw() {
+          mouse.x += (mouse.tx - mouse.x) * 0.05;
+          mouse.y += (mouse.ty - mouse.y) * 0.05;
+          ctx.clearRect(0, 0, w, h);
+
+          // Soft spatial aurora blobs
+          const g1 = ctx.createRadialGradient(w * (0.25 + mouse.x * 0.15), h * (0.18 + mouse.y * 0.1), 0, w * 0.3, h * 0.2, Math.max(w, h) * 0.55);
+          g1.addColorStop(0, "rgba(139, 92, 246, 0.13)");
+          g1.addColorStop(1, "rgba(6, 6, 9, 0)");
+          ctx.fillStyle = g1;
+          ctx.fillRect(0, 0, w, h);
+
+          const g2 = ctx.createRadialGradient(w * (0.8 - mouse.x * 0.12), h * 0.32, 0, w * 0.78, h * 0.32, Math.max(w, h) * 0.5);
+          g2.addColorStop(0, "rgba(56, 189, 248, 0.09)");
+          g2.addColorStop(1, "rgba(6, 6, 9, 0)");
+          ctx.fillStyle = g2;
+          ctx.fillRect(0, 0, w, h);
+
+          // Drifting particles
+          for (const s of stars) {
+            if (!reduced) {
+              s.x = (s.x + s.vx + 1) % 1;
+              s.y = (s.y + s.vy + 1) % 1;
+            }
+            const px = s.x * w + (mouse.x - 0.5) * 28 * s.r;
+            const py = s.y * h + (mouse.y - 0.5) * 28 * s.r;
+            ctx.beginPath();
+            ctx.arc(px, py, s.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(220, 220, 245, ${s.a})`;
+            ctx.fill();
+          }
+
+          if (!reduced) requestAnimationFrame(draw);
+        }
+
+        draw();
+      })();
+
       // Custom Minimal Orbit Cursor
       (() => {
         const cursor = document.getElementById("cursor");
@@ -1516,7 +2192,7 @@
             cursorDot.style.left = `${e.clientX}px`;
             cursorDot.style.top = `${e.clientY}px`;
 
-            const hoverTarget = e.target.closest("a, button, [data-preview], [data-prompt]");
+            const hoverTarget = e.target.closest("a, button, [data-preview], [data-prompt], [data-cursor]");
             if (hoverTarget) {
               cursor.classList.add("is-hover");
               cursorLabel.textContent = hoverTarget.dataset.cursor || "View";
