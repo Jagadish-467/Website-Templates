@@ -6,6 +6,7 @@ dist/
 build/
 .next/
 out/
+_site/
 
 # Environment variables (keep .env.example)
 .env

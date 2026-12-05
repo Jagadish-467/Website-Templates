@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+rm -rf _site
+mkdir -p _site
+cp index.html _site/index.html
+
+for dir in *-template; do
+  if [ -f "$dir/package.json" ]; then
+    echo "=== Building $dir ==="
+    (
+      cd "$dir"
+      if [ ! -d "node_modules" ]; then
+        npm install --no-audit --no-fund
+      fi
+      npx vite build --base="/$dir/"
+    )
+    mkdir -p "_site/$dir"
+    cp -r "$dir/dist/." "_site/$dir/"
+    if [ -d "$dir/screenshots" ]; then
+      mkdir -p "_site/$dir/screenshots"
+      cp -r "$dir/screenshots/." "_site/$dir/screenshots/"
+    fi
+  fi
+done
+
+echo "=== Build complete: _site/ ready ==="
